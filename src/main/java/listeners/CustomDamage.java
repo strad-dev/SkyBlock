@@ -386,7 +386,7 @@ public class CustomDamage implements Listener {
 	 * <p><b>Mobs get the enchant retune only.</b> They can't crit and their damage isn't always a vanilla swing, so the
 	 * delta is just added, like the old Sharpness patch.
 	 */
-	private static double rebuildMelee(LivingEntity attacker, LivingEntity target, double vanillaDamage, boolean crit) {
+	private static double rebuildMelee(LivingEntity attacker, LivingEntity target, double vanillaDamage, boolean crit, boolean vanillaCrit) {
 		ItemStack weapon = attacker.getEquipment() == null ? null : attacker.getEquipment().getItemInMainHand();
 		if(weapon == null) return vanillaDamage;
 
@@ -416,10 +416,10 @@ public class CustomDamage implements Listener {
 		double vanillaEnchant = scale * (net.minecraft.world.item.enchantment.EnchantmentHelper.modifyDamage(
 				level, sp.getWeaponItem(), nmsTarget, source, attributeDamage) - attributeDamage);
 
-		// 1. the blow with no enchants and no crit. Vanilla's crit is ours minus sprint, so the caller's
-		// answer settles it.
+		// 1. the blow with no enchants and no crit. Vanilla's own answer, not ours minus sprint: canCrit drops
+		// !onGround(), so landing with fallDistance left over undid a crit vanilla never applied.
 		double base = vanillaDamage - vanillaEnchant;
-		if(crit && !p.isSprinting()) {
+		if(vanillaCrit) {
 			base /= 1.5; // vanilla's crit, which it applied to this part alone
 		}
 
@@ -466,15 +466,15 @@ public class CustomDamage implements Listener {
 	}
 
 	/**
-	 * {@code dir}: horizontal unit vector, damager to target. First hit this tick keeps half the target's momentum, like
-	 * vanilla; a same-tick Terminator volley ({@code termStack}) adds on, keeping one hit's pop. Vertical pop only when
+	 * {@code dir}: horizontal unit vector, damager to target. First hit this tick keeps 15% of the target's momentum
+	 * (vanilla's sprint hit keeps 25%); a same-tick Terminator volley ({@code termStack}) adds on, keeping one hit's pop. Vertical pop only when
 	 * grounded; an airborne target keeps its Y, like vanilla, so mid-air hits don't cancel a fall or jump.
 	 */
 	static Vector knockbackVelocity(Vector old, Vector dir, double horizontal, double vertical, boolean onGround, boolean termStack) {
 		if(termStack) {
 			return new Vector(old.getX() + dir.getX() * horizontal, onGround ? Math.max(old.getY(), vertical) : old.getY(), old.getZ() + dir.getZ() * horizontal);
 		}
-		return new Vector(old.getX() * 0.5 + dir.getX() * horizontal, onGround ? vertical : old.getY(), old.getZ() * 0.5 + dir.getZ() * horizontal);
+		return new Vector(old.getX() * 0.15 + dir.getX() * horizontal, onGround ? vertical : old.getY(), old.getZ() * 0.15 + dir.getZ() * horizontal);
 	}
 
 	private static final double ARMOR_CURVE_K = 5;
@@ -942,8 +942,9 @@ public class CustomDamage implements Listener {
 				if(dotColour != null) {
 					misc.DamageNumbers.show(damagee, finalDamage, dotColour, numberFor, damager);
 				} else {
-					boolean critNumber = data.isCrit || data.e instanceof EntityDamageByEntityEvent byEntity
-							&& byEntity.getDamager() instanceof AbstractArrow arrow && arrow.isCritical();
+					// An i-frame upgrade lands only what it beats the last blow by: not a crit's number.
+					boolean critNumber = !upgrade && (data.isCrit || data.e instanceof EntityDamageByEntityEvent byEntity
+							&& byEntity.getDamager() instanceof AbstractArrow arrow && arrow.isCritical());
 					misc.DamageNumbers.show(damagee, finalDamage, critNumber, numberFor, damager);
 				}
 			}
@@ -1919,7 +1920,7 @@ public class CustomDamage implements Listener {
 					boolean crit = false;
 					if(e.getCause() == DamageCause.ENTITY_ATTACK && damager instanceof LivingEntity attacker) {
 						crit = damager instanceof Player p && canCrit(p, entity);
-						e.setDamage(rebuildMelee(attacker, entity, e.getDamage(), crit));
+						e.setDamage(rebuildMelee(attacker, entity, e.getDamage(), crit, e.isCritical()));
 					}
 
 					// Crit rides on DamageData, not a second getFallDistance() test: it's already priced in above, and

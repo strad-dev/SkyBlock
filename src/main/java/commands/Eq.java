@@ -260,7 +260,7 @@ public class Eq implements CommandExecutor, Listener {
 	@javax.annotation.Nullable
 	private static Double abilityDamage(Player p, ItemStack held) {
 		manhunt.ManhuntTier tier = manhunt.ManhuntTier.of(held);
-		if(tier != null) return tier.implosionDamage();
+		if(tier != null) return items.weapons.ManhuntHyperion.implosionDamage(p, held);
 		return switch(Utils.firstLorePlain(held)) {
 			case Scylla.ID -> Scylla.implosionDamage(p, held);
 			case "skyblock/combat/terminator" ->

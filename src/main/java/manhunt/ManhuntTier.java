@@ -12,19 +12,20 @@ import java.util.Map;
 
 /**
  * Manhunt Hyperion upgrade ladder, Stick to Netherite; Netherite crafts into a real
- * {@code skyblock/combat/scylla}. Every number the item quotes lives here so lore can't drift.
+ * {@code skyblock/combat/scylla}. Every number the item quotes lives here so lore can't drift, except the
+ * implosion, a share of melee damage ({@link items.weapons.ManhuntHyperion#IMPLOSION_SHARE}).
  * A rung IS its material; all share one lore id, which is also why the SkyBlock id comes from
  * {@link #skyblockId()} and not a row in {@link misc.SkyblockId}'s {@code IDS} (all eight would collide).
  */
 public enum ManhuntTier {
-	BASE(Material.STICK, "", Rarity.COMMON,                            0, 0.5, 25, 1, 0.00, 200, 0.5, 7,  160, 150, 0),
-	WOOD(Material.WOODEN_SWORD, "Wooden", Rarity.COMMON,               8, 2.5, 25, 3, 0.05, 200, 1.5, 7,  160, 200, 10),
-	STONE(Material.STONE_SWORD, "Stone", Rarity.UNCOMMON,              8, 3.5, 25, 4, 0.06, 200, 2,   7,  160, 250, 12),
-	COPPER(Material.COPPER_SWORD, "Copper", Rarity.UNCOMMON,           6, 3.5, 25, 4, 0.06, 180, 2,   8,  160, 350, 14),
-	IRON(Material.IRON_SWORD, "Iron", Rarity.RARE,                     4, 4.5, 20, 5, 0.07, 180, 2.5, 8,  140, 350, 16),
-	GOLD(Material.GOLDEN_SWORD, "Golden", Rarity.RARE,                 4, 4.5, 20, 5, 0.07, 160, 2.5, 9,  140, 450, 18),
-	DIAMOND(Material.DIAMOND_SWORD, "Diamond", Rarity.EPIC,            2, 5.5, 20, 6, 0.08, 160, 3,   9,  120, 450, 20),
-	NETHERITE(Material.NETHERITE_SWORD, "Netherite", Rarity.LEGENDARY, 1, 6.5, 20, 8, 0.10, 150, 3.5, 10, 100, 600, 25);
+	BASE(Material.STICK, "", Rarity.COMMON,                            0, 0,    25, 1, 0.00, 200, 7,  160, 150, 0),
+	WOOD(Material.WOODEN_SWORD, "Wooden", Rarity.COMMON,               8, 2.75, 25, 3, 0.05, 200, 7,  160, 200, 10),
+	STONE(Material.STONE_SWORD, "Stone", Rarity.UNCOMMON,              8, 3.75, 25, 4, 0.06, 200, 7,  160, 250, 12),
+	COPPER(Material.COPPER_SWORD, "Copper", Rarity.UNCOMMON,           6, 3.75, 25, 4, 0.06, 180, 8,  160, 350, 14),
+	IRON(Material.IRON_SWORD, "Iron", Rarity.RARE,                     4, 4.75, 20, 5, 0.07, 180, 8,  140, 350, 16),
+	GOLD(Material.GOLDEN_SWORD, "Golden", Rarity.RARE,                 4, 4.75, 20, 5, 0.07, 160, 9,  140, 450, 18),
+	DIAMOND(Material.DIAMOND_SWORD, "Diamond", Rarity.EPIC,            2, 5.75, 20, 6, 0.08, 160, 9,  120, 450, 20),
+	NETHERITE(Material.NETHERITE_SWORD, "Netherite", Rarity.LEGENDARY, 1, 6.75, 20, 8, 0.10, 150, 10, 100, 600, 25);
 
 	/** Full Hyperion's regen and cap. */
 	public static final int FULL_TICKS_PER_MANA = 80;
@@ -52,14 +53,13 @@ public enum ManhuntTier {
 	private final double absorption;
 	private final double damageReduction;
 	private final int cooldown;
-	private final double implosionDamage;
 	private final double radius;
 	private final int ticksPerMana;
 	private final int maxIntelligence;
 	private final int enchantability;
 
 	ManhuntTier(Material material, String prefix, Rarity rank, int swordsToUpgrade, double damage, int manaCost,
-				double absorption, double damageReduction, int cooldown, double implosionDamage,
+				double absorption, double damageReduction, int cooldown,
 				double radius, int ticksPerMana, int maxIntelligence, int enchantability) {
 		this.material = material;
 		this.prefix = prefix;
@@ -70,7 +70,6 @@ public enum ManhuntTier {
 		this.absorption = absorption;
 		this.damageReduction = damageReduction;
 		this.cooldown = cooldown;
-		this.implosionDamage = implosionDamage;
 		this.radius = radius;
 		this.ticksPerMana = ticksPerMana;
 		this.maxIntelligence = maxIntelligence;
@@ -137,11 +136,6 @@ public enum ManhuntTier {
 	/** Ticks between Wither Impacts. Full Hyperion has none. */
 	public int cooldown() {
 		return cooldown;
-	}
-
-	/** Flat. Only the full Hyperion scales off melee damage. */
-	public double implosionDamage() {
-		return implosionDamage;
 	}
 
 	/** Implosion radius. Teleport stays a flat 10 on every rung (or none, shadow-warp off): players build muscle memory around it. */

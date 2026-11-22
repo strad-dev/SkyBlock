@@ -43,7 +43,6 @@ class ManhuntTierTest {
 	@DisplayName("every upgrade only helps: offence and pool up, costs and waits down")
 	void monotonic() {
 		rising("damage", ManhuntTier::damage);
-		rising("implosion damage", ManhuntTier::implosionDamage);
 		rising("radius", ManhuntTier::radius);
 		rising("absorption", ManhuntTier::absorption);
 		rising("damage reduction", ManhuntTier::damageReduction);

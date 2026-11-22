@@ -179,13 +179,13 @@ class DamageRulesTest {
 		}
 
 		@Test
-		@DisplayName("velocity: keeps half the target's momentum, pops only on the ground")
+		@DisplayName("velocity: keeps 15% of the target's momentum, pops only on the ground")
 		void velocity() {
 			Vector dir = new Vector(1, 0, 0);
 			Vector grounded = CustomDamage.knockbackVelocity(new Vector(1, 0, 1), dir, 0.4, 0.4, true, false);
-			assertEquals(0.9, grounded.getX(), EPS);
+			assertEquals(0.55, grounded.getX(), EPS);
 			assertEquals(0.4, grounded.getY(), EPS);
-			assertEquals(0.5, grounded.getZ(), EPS);
+			assertEquals(0.15, grounded.getZ(), EPS);
 			Vector airborne = CustomDamage.knockbackVelocity(new Vector(0, -0.3, 0), dir, 0.4, 0.4, false, false);
 			assertEquals(-0.3, airborne.getY(), EPS);
 		}

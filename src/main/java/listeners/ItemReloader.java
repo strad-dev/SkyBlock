@@ -139,17 +139,80 @@ public class ItemReloader implements Listener {
 		if(e.getPlayer() instanceof Player p) sweepNextTick(p);
 	}
 
+	@EventHandler(priority = org.bukkit.event.EventPriority.HIGHEST, ignoreCancelled = true)
+	public void onInventoryOpen(org.bukkit.event.inventory.InventoryOpenEvent e) {
+		if(!(e.getPlayer() instanceof Player p)) return;
+		org.bukkit.inventory.Inventory top = e.getView().getTopInventory();
+		if(top instanceof org.bukkit.inventory.MerchantInventory merchant) {
+			if(merchant.getMerchant() instanceof org.bukkit.entity.AbstractVillager villager) rebuildTrades(villager, p);
+			return;
+		}
+		Object holder = top.getHolder(false);
+		if(!(holder instanceof org.bukkit.inventory.BlockInventoryHolder || holder instanceof org.bukkit.block.DoubleChest
+				|| holder instanceof org.bukkit.entity.Entity)) return;
+		for(int i = 0; i < top.getSize(); i++) {
+			ItemStack current = top.getItem(i);
+			ItemStack rebuilt = rebuild(current, p);
+			if(rebuilt != null && !rebuilt.equals(current)) top.setItem(i, rebuilt);
+		}
+	}
+
+	private static void rebuildTrades(org.bukkit.entity.AbstractVillager villager, Player p) {
+		for(int i = 0; i < villager.getRecipeCount(); i++) {
+			org.bukkit.inventory.MerchantRecipe old = villager.getRecipe(i);
+			ItemStack rebuilt = rebuild(old.getResult(), p);
+			if(rebuilt == null || rebuilt.equals(old.getResult())) continue;
+			org.bukkit.inventory.MerchantRecipe fresh = new org.bukkit.inventory.MerchantRecipe(rebuilt, old.getUses(),
+					old.getMaxUses(), old.hasExperienceReward(), old.getVillagerExperience(), old.getPriceMultiplier(),
+					old.getDemand(), old.getSpecialPrice(), old.shouldIgnoreDiscounts());
+			fresh.setIngredients(old.getIngredients());
+			villager.setRecipe(i, fresh);
+		}
+	}
+
+	@EventHandler(priority = org.bukkit.event.EventPriority.MONITOR, ignoreCancelled = true)
+	public void onPotionEffect(org.bukkit.event.entity.EntityPotionEffectEvent e) {
+		if(!(e.getEntity() instanceof Player p)) return;
+		org.bukkit.potion.PotionEffectType type = e.getModifiedType();
+		if(type.equals(org.bukkit.potion.PotionEffectType.STRENGTH) || type.equals(org.bukkit.potion.PotionEffectType.WEAKNESS)) sweepNextTick(p);
+	}
+
+	private static final Set<String> GIVING_COMMANDS = Set.of("give", "item", "loot", "attribute");
+
+	@EventHandler(priority = org.bukkit.event.EventPriority.MONITOR, ignoreCancelled = true)
+	public void onPlayerCommand(org.bukkit.event.player.PlayerCommandPreprocessEvent e) {
+		if(givesItems(e.getMessage())) sweepEveryoneNextTick();
+	}
+
+	@EventHandler(priority = org.bukkit.event.EventPriority.MONITOR, ignoreCancelled = true)
+	public void onServerCommand(org.bukkit.event.server.ServerCommandEvent e) {
+		if(givesItems(e.getCommand())) sweepEveryoneNextTick();
+	}
+
+	static boolean givesItems(String command) {
+		String[] tokens = command.trim().toLowerCase(java.util.Locale.ROOT).split("\\s+");
+		for(int i = 0; i < tokens.length; i++) {
+			if(i > 0 && !tokens[i - 1].equals("run")) continue;
+			String root = tokens[i].startsWith("/") ? tokens[i].substring(1) : tokens[i];
+			if(root.startsWith("minecraft:")) root = root.substring("minecraft:".length());
+			if(GIVING_COMMANDS.contains(root)) return true;
+		}
+		return false;
+	}
+
+	private static void sweepEveryoneNextTick() {
+		for(Player p : org.bukkit.Bukkit.getOnlinePlayers()) sweepNextTick(p);
+	}
+
 	/**
-	 * Stamps the crafting grid's result. It comes from the recipe, not an inventory, so a vanilla craft sat there
-	 * unstamped until clicked into a slot, after the player had seen the wrong texture.
-	 *
-	 * <p>Only {@code dressVanilla}: a custom result already has its id from {@code getItem()}, and rebuilding it
-	 * would fight {@code ManhuntListener.onPrepareCraft}, which writes the upgrade result on this event.
+	 * Rebuilds the crafting grid's result. It comes from the recipe, not an inventory, so a vanilla craft sat there
+	 * unstamped until clicked into a slot, after the player had seen the wrong texture. HIGHEST: after
+	 * {@code KeepEnchantsOnCraft}'s enchants and {@code ManhuntListener}'s upgrade result.
 	 */
-	@EventHandler
+	@EventHandler(priority = org.bukkit.event.EventPriority.HIGHEST)
 	public void onPrepareCraft(PrepareItemCraftEvent e) {
-		ItemStack stamped = dressVanilla(e.getInventory().getResult());
-		if(stamped != null) e.getInventory().setResult(stamped);
+		ItemStack rebuilt = rebuildResult(e.getInventory().getResult(), e.getView().getPlayer());
+		if(rebuilt != null) e.getInventory().setResult(rebuilt);
 	}
 
 	/** Anvil, smithing and grindstone results carry the input's lore (Sharpness added, diamond -> netherite). After
@@ -166,8 +229,8 @@ public class ItemReloader implements Listener {
 			e.setResult(null);
 			return;
 		}
-		ItemStack dressed = dressVanilla(e.getResult());
-		if(dressed != null) e.setResult(dressed);
+		ItemStack rebuilt = rebuildResult(e.getResult(), e.getView().getPlayer());
+		if(rebuilt != null) e.setResult(rebuilt);
 	}
 
 	/** Enchanting-table result, relored in the table. A tick late: the enchants land after the event. */
@@ -437,8 +500,14 @@ public class ItemReloader implements Listener {
 		}
 		newItem.setAmount(item.getAmount());
 		keepAnvilName(item, newItem);
+		keepTrim(item, newItem);
 		Utils.enchantsBelowStats(newItem);
 		return newItem;
+	}
+
+	private static void keepTrim(ItemStack old, ItemStack fresh) {
+		io.papermc.paper.datacomponent.item.ItemArmorTrim trim = old.getData(io.papermc.paper.datacomponent.DataComponentTypes.TRIM);
+		if(trim != null) fresh.setData(io.papermc.paper.datacomponent.DataComponentTypes.TRIM, trim);
 	}
 
 	private static void keepAnvilName(ItemStack old, ItemStack fresh) {

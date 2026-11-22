@@ -24,12 +24,25 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Hyperion on its {@link ManhuntTier} rung's numbers. Shares {@link Scylla#witherImpact}. Differences: flat
- * implosion damage, a per-rung ability cooldown, and a hit cooldown ({@link #ATTACK_SPEED}); the real one has none.
+ * Hyperion on its {@link ManhuntTier} rung's numbers. Shares {@link Scylla#witherImpact}. Differences: a smaller
+ * implosion share, a per-rung ability cooldown, and a hit cooldown ({@link #ATTACK_SPEED}); the real one has none.
  */
 public class ManhuntHyperion implements AbilityItem {
+	/** Share of the wielder's melee damage the implosion deals. */
+	public static final double IMPLOSION_SHARE = 0.50;
+
 	/** Full charge in 10 ticks, a hurt player's i-frames: every hit as they expire lands full, spam clicks don't. */
-	public static final double ATTACK_SPEED = 2;
+	public static final double ATTACK_SPEED = 1.85;
+
+	/** Lore figure and what {@link #onRightClick} pays. */
+	public static double implosionDamage(@Nullable Player p, ItemStack weapon) {
+		return Utils.meleeDamageWith(p, weapon) * IMPLOSION_SHARE;
+	}
+
+	/** The Stick swings like a fist. */
+	public static double attackSpeed(ManhuntTier tier) {
+		return tier == ManhuntTier.BASE ? Utils.BASE_ATTACK_SPEED : ATTACK_SPEED;
+	}
 
 	public static ItemStack getItem() {
 		return getItem(ManhuntTier.BASE);
@@ -49,18 +62,19 @@ public class ManhuntHyperion implements AbilityItem {
 		// Any modifier replaces the sword's defaults: damage is base 1 + this rung, not the vanilla sword too.
 		data.addAttributeModifier(Attribute.ATTACK_DAMAGE, new AttributeModifier(
 				new NamespacedKey(Plugin.getInstance(), "manhuntHyperionDmg"), tier.damage(), AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.MAINHAND));
-		// Adds to the player's base 4, like a vanilla sword's -2.4: every rung lands on exactly ATTACK_SPEED.
+		// Adds to the player's base 4, like a vanilla sword's -2.4: every rung lands on exactly attackSpeed(tier).
 		data.addAttributeModifier(Attribute.ATTACK_SPEED, new AttributeModifier(
-				new NamespacedKey(Plugin.getInstance(), "manhuntHyperionSpeed"), ATTACK_SPEED - Utils.BASE_ATTACK_SPEED, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.MAINHAND));
+				new NamespacedKey(Plugin.getInstance(), "manhuntHyperionSpeed"), attackSpeed(tier) - Utils.BASE_ATTACK_SPEED, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.MAINHAND));
 		data.addItemFlags(ItemFlag.HIDE_UNBREAKABLE, ItemFlag.HIDE_ATTRIBUTES);
 		item.setItemMeta(data);
 		item.addUnsafeEnchantments(enchants);
+		double implosion = implosionDamage(p, item);
 
 		List<Component> lore = new ArrayList<>();
 		lore.add(Utils.mm(ManhuntTier.ID));
 		lore.add(Utils.mm(""));
 		List<Component> stats = Utils.statLore(data, enchants);
-		Utils.addAttackSpeedLore(stats, ATTACK_SPEED);
+		Utils.addAttackSpeedLore(stats, attackSpeed(tier));
 		lore.addAll(stats);
 		lore.addAll(Utils.bonusDamageLore(enchants));
 		lore.add(Utils.mm(""));
@@ -69,7 +83,7 @@ public class ManhuntHyperion implements AbilityItem {
 		lore.addAll(MinecraftFont.wrapLore(
 				(Manhunt.shadowWarp() ? "<gray>Teleport <green>10 blocks<gray> ahead of you.  Then implode" : "<gray>Implode")
 				+ ", dealing <red>"
-				+ Utils.tenthNumber(tier.implosionDamage()) + " damage <gray>to enemies within <green>"
+				+ Utils.tenthNumber(implosion) + " damage <gray>to enemies within <green>"
 				+ Utils.damageNumber(tier.radius()) + " blocks<gray>.  Also reduces damage taken by <red>"
 				+ Utils.percent(tier.damageReduction()) + "<gray> and grants an Absorption Shield with <red>"
 				+ Utils.damageNumber(tier.absorption()) + " HP <gray>for <green>5<gray> seconds."));
@@ -106,7 +120,8 @@ public class ManhuntHyperion implements AbilityItem {
 
 		// Sign comes from argument order: stats that improve by falling (regen ticks, cost) show a minus.
 		delta(out, "Damage", "red", next.damage() - tier.damage(), "");
-		delta(out, "Implosion Damage", "red", next.implosionDamage() - tier.implosionDamage(), "");
+		delta(out, "Attack Speed", "red", attackSpeed(next) - attackSpeed(tier), "");
+		delta(out, "Implosion Damage", "red", (next.damage() - tier.damage()) * IMPLOSION_SHARE, "");
 		delta(out, "Implosion Radius", "green", next.radius() - tier.radius(), " blocks");
 		delta(out, "Absorption HP", "red", next.absorption() - tier.absorption(), "");
 		delta(out, "Damage Reduction", "red", (tier.damageReduction() - next.damageReduction()) * 100, "%");
@@ -133,11 +148,12 @@ public class ManhuntHyperion implements AbilityItem {
 	public boolean onRightClick(Player p) {
 		ManhuntTier tier = ManhuntTier.of(p.getInventory().getItemInMainHand());
 		if(tier == null) return false;
+		double implosion = implosionDamage(p, p.getInventory().getItemInMainHand());
 		// Teleport is 10 on every rung, same as the full Hyperion, or none with shadow-warp off. A player can be
 		// imploded once a second across all attackers; 0 damage is witherImpact's skip signal, so they're left
 		// out, not hit for 0.
 		return Scylla.witherImpact(p, Manhunt.shadowWarp() ? 10 : 0, tier.radius(), tier.absorption(), tier.damageReduction(),
-				entity -> Manhunt.claimImplosion(entity) ? tier.implosionDamage() : 0);
+				entity -> Manhunt.claimImplosion(entity) ? implosion : 0);
 	}
 
 	@Override
