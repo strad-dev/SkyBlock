@@ -212,7 +212,7 @@ public class BetterAnvil implements Listener {
 				int materialCost = menu != null ? menu.repairItemCountCost : 0;
 				boolean creative = player.getGameMode() == org.bukkit.GameMode.CREATIVE;
 				if(creative || player.getLevel() >= cost) {
-					player.setItemOnCursor(result);
+					if(!deliver(e, player, result)) return;
 					ItemStack material = e.getInventory().getItem(1);
 					e.getInventory().setItem(0, null);
 					if(materialCost > 0 && material != null && material.getAmount() > materialCost) {
@@ -233,6 +233,41 @@ public class BetterAnvil implements Listener {
 		}
 
 		Utils.scheduleTask(player::updateInventory, 1);
+	}
+
+	private static boolean deliver(InventoryClickEvent e, Player player, ItemStack result) {
+		org.bukkit.inventory.PlayerInventory inventory = player.getInventory();
+		switch(e.getClick()) {
+			case LEFT, RIGHT -> player.setItemOnCursor(result);
+			case SHIFT_LEFT, SHIFT_RIGHT -> {
+				if(!fits(inventory, result)) return false;
+				inventory.addItem(result.clone());
+			}
+			case NUMBER_KEY -> {
+				ItemStack slot = inventory.getItem(e.getHotbarButton());
+				if(slot != null && !slot.isEmpty()) return false;
+				inventory.setItem(e.getHotbarButton(), result);
+			}
+			case SWAP_OFFHAND -> {
+				if(!inventory.getItemInOffHand().isEmpty()) return false;
+				inventory.setItemInOffHand(result);
+			}
+			case DROP, CONTROL_DROP -> player.getWorld().dropItem(player.getEyeLocation(), result).setVelocity(player.getLocation().getDirection().multiply(0.3));
+			default -> {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	private static boolean fits(org.bukkit.inventory.PlayerInventory inventory, ItemStack item) {
+		int room = 0;
+		for(ItemStack slot : inventory.getStorageContents()) {
+			if(slot == null || slot.isEmpty()) room += item.getMaxStackSize();
+			else if(slot.isSimilar(item)) room += Math.max(0, slot.getMaxStackSize() - slot.getAmount());
+			if(room >= item.getAmount()) return true;
+		}
+		return false;
 	}
 
 	private ItemStack handleBookToItem(ItemStack item, ItemStack book) {

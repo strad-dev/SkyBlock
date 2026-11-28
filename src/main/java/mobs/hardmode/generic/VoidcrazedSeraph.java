@@ -10,7 +10,6 @@ import misc.Utils;
 import mobs.CustomMob;
 import net.kyori.adventure.title.Title;
 import net.minecraft.world.entity.EntityReference;
-import net.minecraft.world.entity.monster.EnderMan;
 import org.bukkit.*;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.block.Block;
@@ -49,7 +48,7 @@ public class VoidcrazedSeraph implements CustomMob {
 		Utils.scheduleTask(() -> dissonance(enderman), 20);
 		Utils.scheduleTask(() -> yangGlyph(enderman), 600);
 
-		EnderMan nmsEnderman = ((CraftEnderman) enderman).getHandle();
+		net.minecraft.world.entity.monster.Enderman nmsEnderman = ((CraftEnderman) enderman).getHandle();
 		nmsEnderman.setPersistentAngerEndTime(2147483647);
 		nmsEnderman.setPersistentAngerTarget(EntityReference.of(p.getUniqueId()));
 		return newName;

@@ -12,6 +12,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.BuiltinStructures;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -22,11 +23,13 @@ import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStruct
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.PriorityQueue;
 import java.util.Set;
+import java.util.function.Supplier;
 
 public final class StructureFinder {
 	/** Same radius as /locate, in grid cells. */
@@ -34,7 +37,52 @@ public final class StructureFinder {
 
 	private static final int MIN_OCEAN_FLOOR_Y = 41;
 
-	public record Found(String type, BlockPos pos, double distance, StructureStart start) {}
+	public static final class Found {
+		private final String type;
+		private final String structureId;
+		private final BlockPos pos;
+		private final double distance;
+		private final boolean nearestOfType;
+		private Supplier<StructureStart> lazy;
+		private StructureStart start;
+
+		Found(String type, String structureId, BlockPos pos, double distance, Supplier<StructureStart> lazy, boolean nearestOfType) {
+			this.type = type;
+			this.structureId = structureId;
+			this.pos = pos;
+			this.distance = distance;
+			this.lazy = lazy;
+			this.nearestOfType = nearestOfType;
+		}
+
+		public String type() {
+			return type;
+		}
+
+		public String structureId() {
+			return structureId;
+		}
+
+		public BlockPos pos() {
+			return pos;
+		}
+
+		public double distance() {
+			return distance;
+		}
+
+		public boolean nearestOfType() {
+			return nearestOfType;
+		}
+
+		public StructureStart start() {
+			if(lazy != null) {
+				start = lazy.get();
+				lazy = null;
+			}
+			return start;
+		}
+	}
 
 	private record Grid(RandomSpreadStructurePlacement spread, Map<Holder<Structure>, String> structures) {}
 
@@ -49,6 +97,7 @@ public final class StructureFinder {
 	private final long seed;
 	private final List<Grid> grids = new ArrayList<>();
 	private final int[] next;
+	private final Set<String> typesFound = new HashSet<>();
 	private final PriorityQueue<Cell> cells = new PriorityQueue<>(Comparator.comparingDouble(Cell::distSq));
 
 	public StructureFinder(StructureWorld world, double x, double z, double maxDistance) {
@@ -98,8 +147,11 @@ public final class StructureFinder {
 			if(cell != null && (pick == -1 || cell.distSq() <= closest * closest)) {
 				cells.poll();
 				for(Map.Entry<Holder<Structure>, String> entry : cell.grid().structures().entrySet()) {
-					StructureStart start = world.startAt(entry.getKey().value(), cell.grid().spread(), cell.chunk());
-					if(start != null && reasonableHeight(entry.getKey(), entry.getValue(), start)) return new Found(entry.getValue(), cell.pos(), Math.sqrt(cell.distSq()), start);
+					Supplier<StructureStart> lazy = world.lazyStartAt(entry.getKey().value(), cell.grid().spread(), cell.chunk());
+					if(lazy != null && reasonableHeight(entry.getKey(), entry.getValue(), lazy)) {
+						String id = entry.getKey().unwrapKey().map(k -> k.identifier().toString()).orElse("");
+						return new Found(entry.getValue(), id, cell.pos(), Math.sqrt(cell.distSq()), lazy, typesFound.add(entry.getValue()));
+					}
 				}
 				continue;
 			}
@@ -125,13 +177,13 @@ public final class StructureFinder {
 		}
 	}
 
-	private boolean reasonableHeight(Holder<Structure> structure, String type, StructureStart start) {
-		BoundingBox box = start.getBoundingBox();
+	private boolean reasonableHeight(Holder<Structure> structure, String type, Supplier<StructureStart> lazy) {
 		if(structure.is(BuiltinStructures.RUINED_PORTAL_OCEAN) || structure.is(BuiltinStructures.SHIPWRECK)) {
+			BoundingBox box = lazy.get().getBoundingBox();
 			return shallowOcean(box.getCenter().getX(), box.getCenter().getZ());
 		}
-		if(type.equals(LootRule.RUINED_PORTAL.type)) return box.maxY() >= world.generator().getSeaLevel();
-		if(type.equals(LootRule.OCEAN_RUIN.type) && start.getPieces().getFirst() instanceof TemplateStructurePiece ruin) {
+		if(type.equals(LootRule.RUINED_PORTAL.type)) return lazy.get().getBoundingBox().maxY() >= world.generator().getSeaLevel();
+		if(type.equals(LootRule.OCEAN_RUIN.type) && lazy.get().getPieces().getFirst() instanceof TemplateStructurePiece ruin) {
 			return shallowOcean(ruin.templatePosition().getX(), ruin.templatePosition().getZ());
 		}
 		return true;
@@ -140,8 +192,8 @@ public final class StructureFinder {
 	private boolean shallowOcean(int x, int z) {
 		int floor = world.generator().getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, world.heightAccessor(), world.randomState());
 		if(floor < MIN_OCEAN_FLOOR_Y) return false;
-		Holder<Biome> biome = world.generator().getBiomeSource().getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(floor),
-				QuartPos.fromBlock(z), world.randomState().sampler());
+		Holder<Biome> biome = world.generator().getBiomeSource().createResolver(world.randomState().createClimateSampler(SamplerContext.EMPTY_UNCACHED))
+				.getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(floor), QuartPos.fromBlock(z));
 		return !biome.is(BiomeTags.IS_DEEP_OCEAN);
 	}
 
@@ -157,6 +209,13 @@ public final class StructureFinder {
 		name(out, structures, LootRule.SHIPWRECK.type, BuiltinStructures.SHIPWRECK, BuiltinStructures.SHIPWRECK_BEACHED);
 		name(out, structures, LootRule.VILLAGE.type, BuiltinStructures.VILLAGE_PLAINS, BuiltinStructures.VILLAGE_DESERT,
 				BuiltinStructures.VILLAGE_SAVANNA, BuiltinStructures.VILLAGE_SNOWY, BuiltinStructures.VILLAGE_TAIGA);
+		name(out, structures, LootRule.ABANDONED_CAMP.type, BuiltinStructures.ABANDONED_CAMP_BAMBOO_JUNGLE, BuiltinStructures.ABANDONED_CAMP_BIRCH_FOREST,
+				BuiltinStructures.ABANDONED_CAMP_CHERRY_GROVE, BuiltinStructures.ABANDONED_CAMP_DAPPLED_FOREST, BuiltinStructures.ABANDONED_CAMP_FLOWER_FOREST,
+				BuiltinStructures.ABANDONED_CAMP_FOREST, BuiltinStructures.ABANDONED_CAMP_MEADOW, BuiltinStructures.ABANDONED_CAMP_OLD_GROWTH_BIRCH_FOREST,
+				BuiltinStructures.ABANDONED_CAMP_OLD_GROWTH_PINE_TAIGA, BuiltinStructures.ABANDONED_CAMP_OLD_GROWTH_SPRUCE_TAIGA,
+				BuiltinStructures.ABANDONED_CAMP_PALE_GARDEN, BuiltinStructures.ABANDONED_CAMP_SAVANNA, BuiltinStructures.ABANDONED_CAMP_SNOWY_TAIGA,
+				BuiltinStructures.ABANDONED_CAMP_SPARSE_JUNGLE, BuiltinStructures.ABANDONED_CAMP_SWAMP, BuiltinStructures.ABANDONED_CAMP_TAIGA,
+				BuiltinStructures.ABANDONED_CAMP_WINDSWEPT_FOREST, BuiltinStructures.ABANDONED_CAMP_WOODED_BADLANDS);
 		return out;
 	}
 

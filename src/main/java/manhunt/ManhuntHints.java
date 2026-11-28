@@ -55,7 +55,7 @@ public final class ManhuntHints {
 			if(fallback != null) tell(p, at, fallback);
 			return;
 		}
-		LootRule rule = LootRule.of(found.type());
+		LootRule rule = LootRule.of(found);
 		if(rule == null || !inRange && rule.tierOne()) {
 			if(!inRange) {
 				tell(p, at, found);

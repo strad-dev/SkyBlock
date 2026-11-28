@@ -320,6 +320,7 @@ public final class Manhunt {
 		KITTED.clear();
 		BOOKS.clear();
 		LAST_IMPLOSION.clear();
+		STICK_HITS.clear();
 		hideLocatorBar();
 		ManhuntPiglins.demoteLoaded();
 		for(Player p : Bukkit.getOnlinePlayers()) {
@@ -340,6 +341,7 @@ public final class Manhunt {
 		KITTED.clear();
 		BOOKS.clear();
 		LAST_IMPLOSION.clear();
+		STICK_HITS.clear();
 		restoreLocatorBar();
 		for(Player p : Bukkit.getOnlinePlayers()) {
 			removeManhuntItems(p, true, true);
@@ -474,6 +476,23 @@ public final class Manhunt {
 		Long last = LAST_IMPLOSION.get(victim.getUniqueId());
 		if(last != null && now - last < IMPLOSION_IMMUNITY_TICKS) return false;
 		LAST_IMPLOSION.put(victim.getUniqueId(), now);
+		return true;
+	}
+
+	// ---- stick hits -----------------------------------------------------------------------------------
+
+	/** Landed hits on Speedrunners per Hunter still on the Stick. Not persisted. */
+	private static final Map<UUID, Integer> STICK_HITS = new HashMap<>();
+
+	/**
+	 * Whether this melee hit pays its +1 mana. A Hunter on the Stick is paid every N hits, N = online Hunters, so a
+	 * pack of Sticks can't out-regen the Speedrunner it swarms. Counts, so call once per landed hit.
+	 */
+	public static boolean claimMeleeIntel(Player p) {
+		if(!active() || isSpeedrunner(p) || rung(p) > ManhuntTier.BASE.ordinal()) return true;
+		int hits = STICK_HITS.merge(p.getUniqueId(), 1, Integer::sum);
+		if(hits < onlineHunters().size()) return false;
+		STICK_HITS.remove(p.getUniqueId());
 		return true;
 	}
 

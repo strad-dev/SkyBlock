@@ -962,7 +962,8 @@ public class CustomDamage implements Listener {
 			// teammates punch each other in a corner and out-regen anyone actually playing.
 			if(finalDamage > 0 && type == DamageType.MELEE && damager instanceof Player p
 					&& (!manhunt.Manhunt.active()
-							|| (damagee instanceof Player victim && manhunt.Manhunt.opposingTeams(p, victim)))) {
+							|| (damagee instanceof Player victim && manhunt.Manhunt.opposingTeams(p, victim)))
+					&& manhunt.Manhunt.claimMeleeIntel(p)) {
 				try {
 					Score score = Plugin.getIntelligence(p);
 					if(score.getScore() < Plugin.maxIntelligence(p)) {
@@ -1485,11 +1486,11 @@ public class CustomDamage implements Listener {
 
 		if(victim instanceof Player player) {
 			ServerPlayer serverPlayer = ((CraftPlayer) player).getHandle();
-			net.minecraft.world.entity.Entity nmsKiller = attacker != null ? ((CraftEntity) attacker).getHandle() : null;
+			net.minecraft.world.entity.Entity nmsKiller = attacker != null ? ((CraftEntity) attacker).getHandle() : serverPlayer.getKillCredit();
 
 			if(wasKilled) {
 				// 4. ENTITY_KILLED_PLAYER - Player death
-				CriteriaTriggers.ENTITY_KILLED_PLAYER.trigger(serverPlayer, nmsKiller, nmsSource);
+				if(nmsKiller != null) CriteriaTriggers.ENTITY_KILLED_PLAYER.trigger(serverPlayer, nmsKiller, nmsSource);
 
 				// 7. USED_TOTEM - Already handled in your existing totem logic
 				// (Keep your existing totem advancement trigger)
@@ -1891,15 +1892,6 @@ public class CustomDamage implements Listener {
 				if(!inIFrames(entity, e.getDamager()) || e.getDamager() instanceof AbstractArrow || entity instanceof Player || bonusBolt) {
 					Entity damager = e.getDamager();
 					uncurl(entity, e);
-
-					// 26.2 takes amount/4 + min(amount, 1) off every blow not on the dragon's HEAD, neck included, and the
-					// neck is what an aimed hit usually connects with. 26.3 counts the neck as head; this puts a neck hit
-					// back to full. MELEE ONLY: DragonNeck records the part off the swing event, so an arrow on the neck
-					// stays quartered and the 4x is a melee reward. Before rebuildMelee, so it gets the same figure as a
-					// head hit. BACKPORT - delete with DragonNeck on 26.3.
-					if(entity instanceof EnderDragon) {
-						e.setDamage(DragonNeck.unquarter(damager, e.getDamage()));
-					}
 
 					// Normalize custom boss damage to remove vanilla difficulty scaling
 					// Easy = 0.5x, Normal = 1x, Hard = 1.5x

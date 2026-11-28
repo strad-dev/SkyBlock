@@ -722,6 +722,24 @@ public class Utils {
 		return Math.max(0, limit);
 	}
 
+	private static final double PLAYER_HALF_WIDTH = 0.3;
+
+	public static Location keepInsideBorder(Location l) {
+		WorldBorder border = l.getWorld().getWorldBorder();
+		double half = border.getSize() / 2 - PLAYER_HALF_WIDTH;
+		if(half <= 1) return l;
+		Location centre = border.getCenter();
+		l.setX(inward(l.getX(), centre.getX(), half));
+		l.setZ(inward(l.getZ(), centre.getZ(), half));
+		return l;
+	}
+
+	private static double inward(double value, double centre, double half) {
+		while(value - centre > half) value -= 1;
+		while(centre - value > half) value += 1;
+		return value;
+	}
+
 	/** One axis of {@link #borderDistance}: the blocks travelled before this pair of walls is reached. */
 	private static double borderAxis(double offset, double towards, double half, double distance) {
 		if(towards == 0) return distance; // parallel to these two walls, so they are never reached
@@ -1087,7 +1105,7 @@ public class Utils {
 	private static boolean overridesUseWithoutItem(Class<?> c) {
 		for(; c != null && c != net.minecraft.world.level.block.state.BlockBehaviour.class; c = c.getSuperclass()) {
 			if(c == net.minecraft.world.level.block.FenceBlock.class
-					|| c == net.minecraft.world.level.block.RedStoneWireBlock.class) return false;
+					|| c == net.minecraft.world.level.block.RedstoneWireBlock.class) return false;
 			try {
 				c.getDeclaredMethod("useWithoutItem", net.minecraft.world.level.block.state.BlockState.class,
 						net.minecraft.world.level.Level.class, net.minecraft.core.BlockPos.class,

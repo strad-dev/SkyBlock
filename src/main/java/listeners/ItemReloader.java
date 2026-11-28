@@ -56,6 +56,7 @@ public class ItemReloader implements Listener {
 	public static void sweep(Player p) {
 		if(!p.getItemOnCursor().isEmpty()) return;
 		PlayerInventory inventory = p.getInventory();
+		boolean creative = p.getGameMode() == org.bukkit.GameMode.CREATIVE;
 		boolean changed = false;
 
 		for(int i = 0; i < inventory.getSize(); i++) {
@@ -63,11 +64,14 @@ public class ItemReloader implements Listener {
 			ItemStack rebuilt = rebuild(current, p);
 			if(rebuilt != null && !rebuilt.equals(current)) {
 				inventory.setItem(i, rebuilt);
+				// Creative cursor is client-only: updateInventory's full resend carries the server's empty one and wiped it.
+				if(creative) ((org.bukkit.craftbukkit.entity.CraftPlayer) p).getHandle().connection.send(
+					new net.minecraft.network.protocol.game.ClientboundSetPlayerInventoryPacket(i, org.bukkit.craftbukkit.inventory.CraftItemStack.asNMSCopy(rebuilt)));
 				changed = true;
 			}
 		}
 
-		if(changed) p.updateInventory();
+		if(changed && !creative) p.updateInventory();
 	}
 
 	private static final Set<UUID> queued = new HashSet<>();

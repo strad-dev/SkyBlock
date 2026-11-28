@@ -54,6 +54,7 @@ public class CustomItems implements Listener {
 		doNotKill.add(EntityType.CHEST_MINECART);
 		doNotKill.add(EntityType.COMMAND_BLOCK_MINECART);
 		doNotKill.add(EntityType.COPPER_GOLEM);
+		doNotKill.add(EntityType.CUSHION);
 		doNotKill.add(EntityType.DARK_OAK_BOAT);
 		doNotKill.add(EntityType.DARK_OAK_CHEST_BOAT);
 		doNotKill.add(EntityType.DONKEY);
@@ -89,6 +90,8 @@ public class CustomItems implements Listener {
 		doNotKill.add(EntityType.OCELOT);
 		doNotKill.add(EntityType.PAINTING);
 		doNotKill.add(EntityType.PARROT);
+		doNotKill.add(EntityType.POPLAR_BOAT);
+		doNotKill.add(EntityType.POPLAR_CHEST_BOAT);
 		doNotKill.add(EntityType.SHULKER_BULLET);
 		doNotKill.add(EntityType.SKELETON_HORSE);
 		doNotKill.add(EntityType.SMALL_FIREBALL);

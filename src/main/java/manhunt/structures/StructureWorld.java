@@ -10,6 +10,8 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
 
+import java.util.function.Supplier;
+
 public interface StructureWorld {
 	RegistryAccess registryAccess();
 
@@ -22,4 +24,9 @@ public interface StructureWorld {
 	LevelHeightAccessor heightAccessor();
 
 	StructureStart startAt(Structure structure, StructurePlacement placement, ChunkPos chunk);
+
+	default Supplier<StructureStart> lazyStartAt(Structure structure, StructurePlacement placement, ChunkPos chunk) {
+		StructureStart start = startAt(structure, placement, chunk);
+		return start == null ? null : () -> start;
+	}
 }

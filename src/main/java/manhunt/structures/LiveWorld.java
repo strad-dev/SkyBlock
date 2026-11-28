@@ -2,7 +2,6 @@ package manhunt.structures;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.RegistryAccess;
-import net.minecraft.core.SectionPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -60,7 +59,7 @@ public record LiveWorld(ServerLevel level) implements StructureWorld {
 		StructureCheckResult result = level.structureManager().checkStructurePresence(chunk, structure, placement, false);
 		if(result == StructureCheckResult.START_NOT_PRESENT) return null;
 		ChunkAccess access = level.getChunk(chunk.x(), chunk.z(), ChunkStatus.STRUCTURE_STARTS);
-		StructureStart start = level.structureManager().getStartForStructure(SectionPos.bottomOf(access), structure, access);
+		StructureStart start = level.structureManager().getStartForStructure(structure, access);
 		return start != null && start.isValid() ? start : null;
 	}
 

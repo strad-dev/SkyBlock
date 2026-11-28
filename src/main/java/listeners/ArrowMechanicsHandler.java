@@ -93,11 +93,11 @@ public class ArrowMechanicsHandler implements Listener {
 
 					serverPlayer.setOnGround(false);
 					p.setVelocity(direction);
-					// Send the motion packet NOW. Waiting for hurtMarked ships it on the player's next aiStep, a tick
+					// Send the motion packet NOW. Waiting for syncVelocity ships it on the player's next aiStep, a tick
 					// late (this fires in the windcharge's tick, after the player's), so the first-tick rise is lost.
 					// Immediate send matches Hypixel (full 0.5 on tick 1).
 					serverPlayer.connection.send(new ClientboundSetEntityMotionPacket(serverPlayer));
-					serverPlayer.hurtMarked = false;
+					serverPlayer.syncVelocity = false;
 				}
 			}
 		}
