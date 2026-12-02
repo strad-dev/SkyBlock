@@ -1,10 +1,30 @@
 entries:
-  - slot: 12
+  - slot: 15
     item: minecraft:crafting_table
-    title: "How to Get"
-    text:
-      - "Craft it with 7 Diamonds, a Wand of Restoration in the middle and Revenant Viscera bottom middle."
-  - slot: 14
+    title: "Crafting Recipe"
+  - slot: 23
+    item: minecraft:diamond
+  - slot: 24
+    item: minecraft:diamond
+  - slot: 25
+    item: minecraft:diamond
+  - slot: 32
+    item: minecraft:diamond
+  - slot: 33
+    link: wand_of_restoration
+  - slot: 34
+    item: minecraft:diamond
+  - slot: 41
+    item: minecraft:diamond
+  - slot: 42
+    link: revenant_viscera
+  - slot: 43
+    item: minecraft:diamond
+  - slot: 20
+    item: minecraft:writable_book
+    title: "Item Stats"
+    stats: true
+  - slot: 19
     item: minecraft:golden_apple
     title: "How it Works"
     text:

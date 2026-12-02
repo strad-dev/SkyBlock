@@ -1,18 +1,26 @@
 entries:
-  - slot: 11
-    item: minecraft:crafting_table
-    title: "How to Get"
-    text:
-      - "Craft it with 3 Revenant Viscera on top, 2 Nether Stars on each side of the middle and bottom rows, Netherite Leggings in the middle and a Necromancer's Brooch bottom middle."
-  - slot: 13
-    item: minecraft:rotten_flesh
-    title: "Ingredients"
-    text:
-      - "Viscera drop from Revenant Horror (base 5%) and Atoned Horror (base 25%). Looting raises both."
-      - ""
-      - "The Brooch drops from the Giant."
   - slot: 15
+    item: minecraft:crafting_table
+    title: "Crafting Recipe"
+  - slot: 23
+    link: revenant_viscera
+  - slot: 24
+    link: revenant_viscera
+  - slot: 25
+    link: revenant_viscera
+  - slot: 32
+    item: minecraft:nether_star
+  - slot: 33
     item: minecraft:netherite_leggings
-    title: "Stats"
-    text:
-      - "More attack damage than Goldor's Leggings, but less armor."
+  - slot: 34
+    item: minecraft:nether_star
+  - slot: 41
+    item: minecraft:nether_star
+  - slot: 42
+    link: necromancers_brooch
+  - slot: 43
+    item: minecraft:nether_star
+  - slot: 20
+    item: minecraft:writable_book
+    title: "Item Stats"
+    stats: true

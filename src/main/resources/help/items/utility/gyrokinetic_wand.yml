@@ -1,17 +1,37 @@
 entries:
-  - slot: 11
+  - slot: 15
     item: minecraft:crafting_table
-    title: "How to Get"
-    text:
-      - "Craft it with 6 Null Ovoids in the side columns, Obsidian top middle, Purple Concrete in the middle and Purple Stained Glass bottom middle."
-  - slot: 13
+    title: "Crafting Recipe"
+  - slot: 23
+    link: null_ovoid
+  - slot: 24
+    item: minecraft:obsidian
+  - slot: 25
+    link: null_ovoid
+  - slot: 32
+    link: null_ovoid
+  - slot: 33
+    item: minecraft:purple_concrete
+  - slot: 34
+    link: null_ovoid
+  - slot: 41
+    link: null_ovoid
+  - slot: 42
+    item: minecraft:purple_stained_glass
+  - slot: 43
+    link: null_ovoid
+  - slot: 20
+    item: minecraft:writable_book
+    title: "Item Stats"
+    stats: true
+  - slot: 19
     item: minecraft:purple_concrete
     title: "How it Works"
     text:
       - "Left click on a block up to 25 blocks away. Every mob within 10 blocks is pulled in over 0.5 seconds, then held at the rift for the rest of 3 seconds."
       - ""
       - "It costs 50 mana and has a 30 second cooldown."
-  - slot: 15
+  - slot: 21
     item: minecraft:wither_skeleton_skull
     title: "Limits"
     text:

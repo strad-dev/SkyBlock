@@ -1,17 +1,28 @@
 entries:
-  - slot: 11
+  - slot: 15
+    item: minecraft:crafting_table
+    title: "Crafting Recipe"
+  - slot: 23
+    item: minecraft:netherite_sword
+  - slot: 33
+    link: diamond_manhunt_hyperion
+  - slot: 20
+    item: minecraft:writable_book
+    title: "Item Stats"
+    stats: true
+  - slot: 19
     item: minecraft:netherite_sword
     title: "How to Get"
     text:
       - "Craft the Diamond Manhunt Hyperion with 1 netherite sword, in any arrangement."
       - ""
       - "Enchantments on your Hyperion carry over."
-  - slot: 13
+  - slot: 21
     item: minecraft:enchanted_book
     title: "Enchanting"
     text:
       - "Enchantability is 25, the best on the ladder."
-  - slot: 15
+  - slot: 28
     item: minecraft:lapis_lazuli
     title: "Notes"
     text:

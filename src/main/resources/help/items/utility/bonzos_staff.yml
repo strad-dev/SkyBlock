@@ -11,3 +11,7 @@ entries:
       - "The Wind Charge pops where it lands. It only launches you if the impact is within 4 blocks of you, away from the impact point."
       - ""
       - "The pop breaks no blocks and pushes no other entities. It costs 1 mana and has no cooldown."
+  - slot: 20
+    item: minecraft:writable_book
+    title: "Item Stats"
+    stats: true

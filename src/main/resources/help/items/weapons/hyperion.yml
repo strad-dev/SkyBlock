@@ -1,12 +1,30 @@
 entries:
-  - slot: 11
+  - slot: 15
     item: minecraft:crafting_table
-    title: "How to Get"
-    text:
-      - "Craft it with Shadow Warp, Implosion and Wither Shield on the top row, a Netherite Sword in the middle between two Nether Stars, and Necron's Handle bottom middle between two Nether Stars."
-      - ""
-      - "The scrolls and the Handle are rare drops from the Wither Lords, and the hard mode Wither King drops all of them."
-  - slot: 13
+    title: "Crafting Recipe"
+  - slot: 23
+    link: shadow_warp
+  - slot: 24
+    link: implosion
+  - slot: 25
+    link: wither_shield
+  - slot: 32
+    item: minecraft:nether_star
+  - slot: 33
+    item: minecraft:netherite_sword
+  - slot: 34
+    item: minecraft:nether_star
+  - slot: 41
+    item: minecraft:nether_star
+  - slot: 42
+    link: necrons_handle
+  - slot: 43
+    item: minecraft:nether_star
+  - slot: 20
+    item: minecraft:writable_book
+    title: "Item Stats"
+    stats: true
+  - slot: 19
     item: minecraft:ender_pearl
     title: "Wither Impact"
     text:
@@ -15,7 +33,7 @@ entries:
       - "The explosion deals <red>60%</red> of your normal melee damage with the sword (enchantments and Strength included). Against Withers, 4 is added first, so they take a bit more. Smite and Bane count for matching mobs."
       - ""
       - "It costs 15 mana and has no cooldown. Fall damage is reset on teleport."
-  - slot: 15
+  - slot: 21
     item: minecraft:shield
     title: "Wither Shield"
     text:

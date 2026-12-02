@@ -1,18 +1,33 @@
 entries:
-  - slot: 11
+  - slot: 15
     item: minecraft:crafting_table
-    title: "How to Get"
-    text:
-      - "Craft it with 4 Nether Stars in the corners, Storm's Secrets top middle, a Stone Sword in the middle between two Concentrated Stone, and the Remnant of the Giant's Sword bottom middle."
-  - slot: 13
+    title: "Crafting Recipe"
+  - slot: 23
+    item: minecraft:nether_star
+  - slot: 24
+    link: storms_secrets
+  - slot: 25
+    item: minecraft:nether_star
+  - slot: 32
+    link: concentrated_stone
+  - slot: 33
+    item: minecraft:stone_sword
+  - slot: 34
+    link: concentrated_stone
+  - slot: 41
+    item: minecraft:nether_star
+  - slot: 42
+    link: remnant_of_the_giants_sword
+  - slot: 43
+    item: minecraft:nether_star
+  - slot: 20
+    item: minecraft:writable_book
+    title: "Item Stats"
+    stats: true
+  - slot: 19
     item: minecraft:stone_sword
     title: "How it Works"
     text:
       - "No ability. It has high base damage, no attack cooldown and <green>+2 blocks</green> of reach."
       - ""
       - "Unlike the Hyperion, it works with normal melee only."
-  - slot: 15
-    item: minecraft:stone
-    title: "Ingredients"
-    text:
-      - "Concentrated Stone is a rare drop from mining stone. Storm's Secrets are a rare drop from Storm, and the hard mode Wither King always drops them."

@@ -20,6 +20,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
+import java.util.function.BooleanSupplier;
 import java.util.logging.Logger;
 
 public final class HelpContent {
@@ -28,11 +29,11 @@ public final class HelpContent {
 	public static final int FIRST_SLOT = 9;
 	public static final int LAST_SLOT = 44;
 
-	public record Entry(int page, int slot, Material item, @Nullable String iconPage, String title, List<String> text, boolean locked) {}
+	public record Entry(int page, int slot, Material item, @Nullable String iconPage, String title, List<String> text, boolean locked, @Nullable String link, boolean stats) {}
 
 	private record Content(List<Entry> entries, int pages) {}
 
-	private record Leaf(HelpPage page, String path) {}
+	private record Leaf(HelpPage page, String path, BooleanSupplier visible) {}
 
 	private static final Content EMPTY = new Content(List.of(), 1);
 	private static final Map<HelpPage, Content> CONTENT = new IdentityHashMap<>();
@@ -42,7 +43,7 @@ public final class HelpContent {
 		Logger log = plugin.getLogger();
 		CONTENT.clear();
 		BY_ID.clear();
-		index(HelpTree.ROOT, "", log);
+		index(HelpTree.ROOT, "", () -> true, log);
 
 		Set<String> expected = new HashSet<>();
 		for (Leaf leaf : BY_ID.values()) {
@@ -80,16 +81,17 @@ public final class HelpContent {
 		return title.toLowerCase().replace("'", "").replaceAll("[^a-z0-9]+", "_").replaceAll("^_|_$", "");
 	}
 
-	private static void index(HelpPage page, String path, Logger log) {
+	private static void index(HelpPage page, String path, BooleanSupplier parentVisible, Logger log) {
+		BooleanSupplier visible = () -> parentVisible.getAsBoolean() && page.visible().getAsBoolean();
 		if (page.isLeaf()) {
 			String id = id(page.title());
-			if (BY_ID.put(id, new Leaf(page, path + id)) != null) {
+			if (BY_ID.put(id, new Leaf(page, path + id, visible)) != null) {
 				log.warning("Help: two pages have the id \"" + id + "\"; links go to the last one.");
 			}
 			return;
 		}
 		String childPath = page == HelpTree.ROOT ? "" : path + id(page.title()) + "/";
-		for (HelpPage child : page.children()) index(child, childPath, log);
+		for (HelpPage child : page.children()) index(child, childPath, visible, log);
 	}
 
 	private static Content parse(String resource, YamlConfiguration yml, Logger log) {
@@ -134,7 +136,13 @@ public final class HelpContent {
 			if (map.get("text") instanceof List<?> lines) for (Object line : lines) text.add(line == null ? "" : line.toString());
 			else if (map.get("text") instanceof String line) text.add(line);
 			boolean locked = Boolean.TRUE.equals(map.get("locked"));
-			entries.add(new Entry(page, slot, item, iconPage, title, List.copyOf(text), locked));
+			String link = map.get("link") instanceof String l ? l : null;
+			if (link != null && !BY_ID.containsKey(link)) {
+				log.warning("Help: " + where + " links to unknown page \"" + link + "\".");
+				link = null;
+			}
+			if (link != null && !map.containsKey("item")) iconPage = link;
+			entries.add(new Entry(page, slot, item, iconPage, title, List.copyOf(text), locked, link, Boolean.TRUE.equals(map.get("stats"))));
 			pages = Math.max(pages, page);
 		}
 		return new Content(List.copyOf(entries), pages);
@@ -142,6 +150,18 @@ public final class HelpContent {
 
 	static List<Entry> entries(HelpPage page, int pageIndex) {
 		return CONTENT.getOrDefault(page, EMPTY).entries().stream().filter(e -> e.page() == pageIndex + 1).toList();
+	}
+
+	@Nullable
+	static HelpPage link(Entry entry) {
+		Leaf leaf = entry.link() == null ? null : BY_ID.get(entry.link());
+		return leaf != null && leaf.visible().getAsBoolean() ? leaf.page() : null;
+	}
+
+	static String fallbackTitle(Entry entry) {
+		String id = entry.link() != null ? entry.link() : entry.iconPage();
+		Leaf leaf = id == null ? null : BY_ID.get(id);
+		return leaf == null ? "" : leaf.page().title();
 	}
 
 	static ItemStack icon(Entry entry, Player player) {

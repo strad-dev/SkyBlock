@@ -1,13 +1,26 @@
 entries:
-  - slot: 12
+  - slot: 15
     item: minecraft:crafting_table
-    title: "How to Get"
-    text:
-      - "Craft it with 7 Nether Stars around the edge, Netherite Leggings in the middle and Goldor's Secrets bottom middle."
-  - slot: 14
+    title: "Crafting Recipe"
+  - slot: 23
+    item: minecraft:nether_star
+  - slot: 24
+    item: minecraft:nether_star
+  - slot: 25
+    item: minecraft:nether_star
+  - slot: 32
+    item: minecraft:nether_star
+  - slot: 33
     item: minecraft:netherite_leggings
-    title: "Stats"
-    text:
-      - "Pure defense: <gold>9</gold> armor and extra knockback resistance."
-      - ""
-      - "The Necromancer Lord Leggings trade armor for more damage."
+  - slot: 34
+    item: minecraft:nether_star
+  - slot: 41
+    item: minecraft:nether_star
+  - slot: 42
+    link: goldors_secrets
+  - slot: 43
+    item: minecraft:nether_star
+  - slot: 20
+    item: minecraft:writable_book
+    title: "Item Stats"
+    stats: true

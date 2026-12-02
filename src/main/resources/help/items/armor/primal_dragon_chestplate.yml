@@ -1,15 +1,30 @@
 entries:
-  - slot: 11
-    item: minecraft:crafting_table
-    title: "How to Get"
-    text:
-      - "Craft it with 6 Null Ovoids around the edges, an Ancient Dragon Egg top middle, a Netherite Chestplate in the middle and a Judgement Core bottom middle."
-  - slot: 13
-    item: minecraft:dragon_egg
-    title: "Ingredients"
-    text:
-      - "The Egg, Core and Ovoids come from Ender Dragon fights. See each ingredient page for the source and chance."
   - slot: 15
+    item: minecraft:crafting_table
+    title: "Crafting Recipe"
+  - slot: 23
+    link: null_ovoid
+  - slot: 24
+    link: ancient_dragon_egg
+  - slot: 25
+    link: null_ovoid
+  - slot: 32
+    link: null_ovoid
+  - slot: 33
+    item: minecraft:netherite_chestplate
+  - slot: 34
+    link: null_ovoid
+  - slot: 41
+    link: null_ovoid
+  - slot: 42
+    link: judgement_core
+  - slot: 43
+    link: null_ovoid
+  - slot: 20
+    item: minecraft:writable_book
+    title: "Item Stats"
+    stats: true
+  - slot: 19
     item: minecraft:elytra
     title: "No Flying"
     text:

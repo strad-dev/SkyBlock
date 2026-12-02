@@ -37,13 +37,14 @@ public class CustomDrops implements Listener {
 		if(p != null) {
 			lootingLevel = Math.min(5, p.getInventory().getItemInMainHand().getEnchantmentLevel(Enchantment.LOOTING));
 		}
-		double rngLootingBonus = 1.0;
+		double rngLootingBonus;
 		switch(lootingLevel) {
+			case 0 -> rngLootingBonus = 1.0;
 			case 1 -> rngLootingBonus = 1.15;
 			case 2 -> rngLootingBonus = 1.30;
 			case 3 -> rngLootingBonus = 1.50;
 			case 4 -> rngLootingBonus = 1.70;
-			case 5 -> rngLootingBonus = 2.00;
+			default -> rngLootingBonus = 2.00;
 		}
 		World world = died.getWorld();
 		Random random = Random.of(world);

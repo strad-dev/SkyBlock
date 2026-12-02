@@ -1,11 +1,12 @@
 package help;
 
 import io.papermc.paper.datacomponent.DataComponentTypes;
-import io.papermc.paper.datacomponent.item.TooltipDisplay;
 import misc.MinecraftFont;
 import misc.Menus;
 import misc.Utils;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.TextDecoration;
+import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -16,7 +17,9 @@ import org.bukkit.event.inventory.InventoryDragEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 
+import javax.annotation.Nullable;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
@@ -61,18 +64,18 @@ public class HelpMenu implements Listener {
 		for (int i = 0; i < 9; i++) gui.setItem(i, filler);
 		for (int i = 45; i < SIZE; i++) gui.setItem(i, filler);
 
-		gui.setItem(HEADER, page.icon().apply(player));
+		gui.setItem(HEADER, brief(page.icon().apply(player).clone()));
 
 		if (page.isLeaf()) {
 			boolean unlocked = page.unlockedFor(player);
 			for (HelpContent.Entry entry : HelpContent.entries(page, frame.pageIndex())) {
-				gui.setItem(entry.slot(), entry(entry, unlocked, player));
+				gui.setItem(entry.slot(), entry(entry, page, unlocked, player));
 			}
 		} else {
 			List<HelpPage> children = page.visibleChildren();
 			int start = frame.pageIndex() * CATEGORY_BODY_SIZE;
 			for (int i = start; i < Math.min(start + CATEGORY_BODY_SIZE, children.size()); i++) {
-				gui.setItem(BODY_START + i - start, children.get(i).icon().apply(player));
+				gui.setItem(BODY_START + i - start, brief(children.get(i).icon().apply(player).clone()));
 			}
 		}
 
@@ -89,24 +92,58 @@ public class HelpMenu implements Listener {
 		return Math.max(1, (page.visibleChildren().size() + CATEGORY_BODY_SIZE - 1) / CATEGORY_BODY_SIZE);
 	}
 
-	private static ItemStack entry(HelpContent.Entry entry, boolean unlocked, Player player) {
+	private static ItemStack entry(HelpContent.Entry entry, HelpPage page, boolean unlocked, Player player) {
+		ItemStack item = HelpContent.icon(entry, player);
+		Component rarity = rarityLine(item);
 		List<Component> lore = new ArrayList<>();
-		if (entry.locked() && !unlocked) {
+		if (HelpContent.link(entry) != null) {
+			if (rarity != null) {
+				lore.add(rarity);
+				lore.add(Component.empty());
+			}
+			lore.add(Utils.mm("<yellow>Click to view!"));
+		} else if (entry.locked() && !unlocked) {
 			lore.add(Utils.mm("<red>Kill this boss first!"));
+		} else if (entry.text().isEmpty() && !entry.stats()) {
+			if (rarity != null) lore.add(rarity);
 		} else {
+			if (entry.stats()) {
+				ItemMeta pageItem = page.icon().apply(player).getItemMeta();
+				if (pageItem != null) lore.addAll(Utils.statLore(pageItem));
+				if (!entry.text().isEmpty()) lore.add(Component.empty());
+			}
 			for (String paragraph : entry.text()) {
 				if (paragraph.isEmpty()) lore.add(Component.empty());
 				else lore.addAll(MinecraftFont.wrapLore("<gray>" + paragraph));
 			}
 		}
-		ItemStack item = HelpContent.icon(entry, player);
 		item.editMeta(meta -> {
-			meta.displayName(Utils.mm("<yellow>" + entry.title()));
+			if (!entry.title().isEmpty()) meta.displayName(Utils.mm("<yellow>" + entry.title()));
+			else if (!meta.hasDisplayName()) {
+				String fallback = HelpContent.fallbackTitle(entry);
+				Component name = fallback.isEmpty() ? item.effectiveName() : Component.text(fallback);
+				meta.displayName(Utils.msg("<" + Utils.rarityColour(item) + "><name>", Placeholder.component("name", name))
+						.decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE));
+			}
 			meta.lore(lore);
 		});
-		item.setData(DataComponentTypes.TOOLTIP_DISPLAY, TooltipDisplay.tooltipDisplay().addHiddenComponents(
-				DataComponentTypes.ATTRIBUTE_MODIFIERS, DataComponentTypes.ENCHANTMENTS,
-				DataComponentTypes.STORED_ENCHANTMENTS, DataComponentTypes.UNBREAKABLE));
+		return hideExtras(item);
+	}
+
+	@Nullable
+	private static Component rarityLine(ItemStack item) {
+		List<Component> own = item.lore();
+		return own == null || own.isEmpty() ? null : own.getLast();
+	}
+
+	private static ItemStack brief(ItemStack item) {
+		Component rarity = rarityLine(item);
+		item.editMeta(meta -> meta.lore(rarity == null ? null : List.of(rarity)));
+		return hideExtras(item);
+	}
+
+	private static ItemStack hideExtras(ItemStack item) {
+		Utils.hideInTooltip(item, DataComponentTypes.ATTRIBUTE_MODIFIERS, DataComponentTypes.ENCHANTMENTS, DataComponentTypes.UNBREAKABLE);
 		return item;
 	}
 
@@ -145,7 +182,12 @@ public class HelpMenu implements Listener {
 			open(player, new Frame(page, frame.pageIndex() - 1), holder.history);
 		} else if (slot == NEXT_PAGE && frame.pageIndex() + 1 < pageCount(page)) {
 			open(player, new Frame(page, frame.pageIndex() + 1), holder.history);
-		} else if (!page.isLeaf() && slot >= BODY_START && slot < BODY_START + CATEGORY_BODY_SIZE) {
+		} else if (page.isLeaf()) {
+			for (HelpContent.Entry entry : HelpContent.entries(page, frame.pageIndex())) {
+				HelpPage target = entry.slot() == slot ? HelpContent.link(entry) : null;
+				if (target != null) go(player, holder, target);
+			}
+		} else if (slot >= BODY_START && slot < BODY_START + CATEGORY_BODY_SIZE) {
 			List<HelpPage> children = page.visibleChildren();
 			int index = start + slot - BODY_START;
 			if (index < children.size()) go(player, holder, children.get(index));

@@ -3,7 +3,7 @@ entries:
     item: minecraft:rotten_flesh
     title: "How to Get"
     text:
-      - "Dropped by Revenant Horror (<gold>2%</gold>, Smite VI) and Atoned Horror (<gold>10%</gold>, Smite VII). Looting raises both."
+      - "Dropped by the Revenant Horror, <gold>2%</gold> base chance. Looting raises it."
       - ""
       - "There is no recipe and no chest source."
   - slot: 12

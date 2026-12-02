@@ -125,7 +125,14 @@ public class CustomMining implements Listener {
 			boolean dropDouble = Utils.firstLorePlain(itemInHand).contains("skyblock/combat/divan_pickaxe");
 			int fortune = itemInHand.getItemMeta().getEnchantLevel(Enchantment.FORTUNE);
 
-			double fortuneMulti = 1 + 0.25 * fortune;
+			double fortuneMulti;
+			switch(fortune) {
+				case 0 -> fortuneMulti = 1;
+				case 1 -> fortuneMulti = 1.2;
+				case 2 -> fortuneMulti = 1.4;
+				case 3 -> fortuneMulti = 1.6;
+				default -> fortuneMulti = 2;
+			}
 			ItemStack item;
 			Location dropLocation = e.getBlock().getLocation().add(0.5, 0.5, 0.5);
 			switch(b.getType()) {

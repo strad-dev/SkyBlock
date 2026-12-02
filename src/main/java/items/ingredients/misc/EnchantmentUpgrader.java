@@ -1,11 +1,12 @@
 package items.ingredients.misc;
 
+import io.papermc.paper.datacomponent.DataComponentTypes;
 import items.ingredients.Ingredients;
 import misc.SkyblockId;
 import misc.Utils;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
-import org.bukkit.inventory.ItemFlag;
+import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
@@ -13,17 +14,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class EnchantmentUpgrader implements Ingredients {
-	// HIDE_ADDITIONAL_TOOLTIP is deprecated on 26.2 (moved to tooltip_display), but no component hides a
-	// smithing template's "Applies to / Ingredients" lines, so keep the flag, which still works.
-	@SuppressWarnings("deprecation")
+	// Paper wearing the template's model: a real template prints "Applies to / Ingredients" from its item code, which
+	// no tooltip component hides, and would work as a netherite upgrade in a smithing table.
 	public static ItemStack getItem() {
-		ItemStack upgrader = new ItemStack(Material.NETHERITE_UPGRADE_SMITHING_TEMPLATE);
+		ItemStack upgrader = new ItemStack(Material.PAPER);
 
 		ItemMeta data = upgrader.getItemMeta();
 		data.setEnchantmentGlintOverride(true);
-		data.setUnbreakable(true);
 		data.displayName(Utils.mm("<gold><bold>Exceedingly Rare Enchantment Upgrader"));
-		data.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS, ItemFlag.HIDE_UNBREAKABLE, ItemFlag.HIDE_ARMOR_TRIM, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
 
 		List<Component> lore = new ArrayList<>();
 		lore.add(Utils.mm("skyblock/ingredient/enchantment_upgrader"));
@@ -35,6 +33,7 @@ public class EnchantmentUpgrader implements Ingredients {
 
 		data.lore(lore);
 		upgrader.setItemMeta(data);
+		upgrader.setData(DataComponentTypes.ITEM_MODEL, NamespacedKey.minecraft("netherite_upgrade_smithing_template"));
 
 		return SkyblockId.stamp(upgrader);
 	}

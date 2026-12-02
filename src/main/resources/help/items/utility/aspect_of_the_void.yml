@@ -1,17 +1,37 @@
 entries:
-  - slot: 11
+  - slot: 15
     item: minecraft:crafting_table
-    title: "How to Get"
-    text:
-      - "Craft it with a Netherite Shovel in the middle, surrounded by 8 Tessellated Ender Pearls."
-  - slot: 13
+    title: "Crafting Recipe"
+  - slot: 23
+    link: tessellated_ender_pearl
+  - slot: 24
+    link: tessellated_ender_pearl
+  - slot: 25
+    link: tessellated_ender_pearl
+  - slot: 32
+    link: tessellated_ender_pearl
+  - slot: 33
+    item: minecraft:netherite_shovel
+  - slot: 34
+    link: tessellated_ender_pearl
+  - slot: 41
+    link: tessellated_ender_pearl
+  - slot: 42
+    link: tessellated_ender_pearl
+  - slot: 43
+    link: tessellated_ender_pearl
+  - slot: 20
+    item: minecraft:writable_book
+    title: "Item Stats"
+    stats: true
+  - slot: 19
     item: minecraft:ender_pearl
     title: "Instant Transmission"
     text:
       - "Right click hops you 12 blocks forward. Walls stop you, and if the spot is blocked it looks up to 10 blocks higher for room."
       - ""
       - "It costs 1 mana, has no cooldown and cancels your fall."
-  - slot: 15
+  - slot: 21
     item: minecraft:ender_eye
     title: "Ether Transmission"
     text:

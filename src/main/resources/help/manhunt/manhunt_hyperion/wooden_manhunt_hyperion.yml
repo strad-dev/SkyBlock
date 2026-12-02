@@ -1,17 +1,42 @@
 entries:
-  - slot: 11
+  - slot: 15
+    item: minecraft:crafting_table
+    title: "Crafting Recipe"
+  - slot: 23
+    item: minecraft:wooden_sword
+  - slot: 24
+    item: minecraft:wooden_sword
+  - slot: 25
+    item: minecraft:wooden_sword
+  - slot: 32
+    item: minecraft:wooden_sword
+  - slot: 33
+    link: manhunt_hyperion
+  - slot: 34
+    item: minecraft:wooden_sword
+  - slot: 41
+    item: minecraft:wooden_sword
+  - slot: 42
+    item: minecraft:wooden_sword
+  - slot: 43
+    item: minecraft:wooden_sword
+  - slot: 20
+    item: minecraft:writable_book
+    title: "Item Stats"
+    stats: true
+  - slot: 19
     item: minecraft:wooden_sword
     title: "How to Get"
     text:
       - "Craft the Stick Hyperion with 8 wooden swords, in any arrangement. Any wooden swords work."
       - ""
       - "Enchantments on your Stick carry over, and books or an anvil can add more."
-  - slot: 13
+  - slot: 21
     item: minecraft:enchanted_book
     title: "Enchanting"
     text:
       - "Enchantability is 10. The Stick has none, so this is the first rung the enchanting table works on."
-  - slot: 15
+  - slot: 28
     item: minecraft:lapis_lazuli
     title: "Notes"
     text:

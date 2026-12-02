@@ -13,3 +13,7 @@ entries:
       - "Enemies that are already frozen are skipped. Players in creative or spectator are not affected."
       - ""
       - "Frozen mobs take 10% more damage and deal 15% less. Costs 8 mana, cooldown 5 seconds."
+  - slot: 20
+    item: minecraft:writable_book
+    title: "Item Stats"
+    stats: true

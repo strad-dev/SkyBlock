@@ -1,17 +1,30 @@
 entries:
-  - slot: 11
+  - slot: 15
+    item: minecraft:crafting_table
+    title: "Crafting Recipe"
+  - slot: 23
+    item: minecraft:diamond_sword
+  - slot: 24
+    item: minecraft:diamond_sword
+  - slot: 33
+    link: golden_manhunt_hyperion
+  - slot: 20
+    item: minecraft:writable_book
+    title: "Item Stats"
+    stats: true
+  - slot: 19
     item: minecraft:diamond_sword
     title: "How to Get"
     text:
       - "Craft the Golden Manhunt Hyperion with 2 diamond swords, in any arrangement."
       - ""
       - "Enchantments on your Hyperion carry over."
-  - slot: 13
+  - slot: 21
     item: minecraft:enchanted_book
     title: "Enchanting"
     text:
       - "Enchantability is 20."
-  - slot: 15
+  - slot: 28
     item: minecraft:lapis_lazuli
     title: "Notes"
     text:

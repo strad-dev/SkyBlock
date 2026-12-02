@@ -1,19 +1,17 @@
 entries:
-  - slot: 10
+  - slot: 19
     item: minecraft:chest
     title: "How to Get"
     text:
-      - "Looting IV books appear in loot chests, <gold>0.5%</gold> of them."
-      - ""
-      - "Looting V is crafted: two Looting IV books plus an Enchantment Upgrader."
-  - slot: 12
+      - "Found in loot chests, <gold>0.5%</gold> of them."
+  - slot: 20
     item: minecraft:ender_pearl
     title: "Drop Chances"
     text:
       - "Rare custom drops have their chance multiplied: I = <gold>1.15x</gold>, II = <gold>1.3x</gold>, III = <gold>1.5x</gold>, IV = <gold>1.7x</gold>, V = <gold>2x</gold>."
       - ""
       - "Levels above V count as V. Some drops also gain extra items per level, like string from spiders."
-  - slot: 14
+  - slot: 21
     item: minecraft:anvil
     title: "Anvil Cost"
     text:

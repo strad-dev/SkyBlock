@@ -1,18 +1,18 @@
 entries:
   - slot: 10
-    item: minecraft:spider_eye
+    item: minecraft:rotten_flesh
     title: "How to Get"
     text:
-      - "Dropped by Tarantula Broodfather (<gold>2%</gold>, Bane VI) and Primordial Broodfather (<gold>10%</gold>, Bane VII). Looting raises both."
+      - "Dropped by the Atoned Horror, <gold>10%</gold> base chance. Looting raises it."
       - ""
       - "There is no recipe and no chest source."
   - slot: 12
     item: minecraft:diamond_sword
     title: "Damage"
     text:
-      - "Extra damage against spiders and other arthropods, added on top of Sharpness: V = <gold>2.75</gold>, VI = <gold>3.3</gold>, VII = <gold>4</gold>."
+      - "Extra damage against undead, added on top of Sharpness: V = <gold>2.75</gold>, VI = <gold>3.3</gold>, VII = <gold>4</gold>."
       - ""
-      - "Same numbers as Smite. Vanilla is 2.5 per level."
+      - "With Sharpness of the same level the total against undead is 6.25, 7.5 and 9. Vanilla Smite is 2.5 per level."
   - slot: 14
     item: minecraft:anvil
     title: "Anvil Cost"

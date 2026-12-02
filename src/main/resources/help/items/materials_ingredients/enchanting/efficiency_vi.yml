@@ -1,15 +1,36 @@
 entries:
-  - slot: 11
+  - slot: 15
+    item: minecraft:crafting_table
+    title: "Crafting Recipe"
+  - slot: 23
+    link: concentrated_stone
+  - slot: 24
+    link: concentrated_stone
+  - slot: 25
+    link: concentrated_stone
+  - slot: 32
+    link: concentrated_stone
+  - slot: 33
+    link: concentrated_stone
+  - slot: 34
+    link: concentrated_stone
+  - slot: 41
+    link: concentrated_stone
+  - slot: 42
+    link: concentrated_stone
+  - slot: 43
+    link: concentrated_stone
+  - slot: 19
     item: minecraft:crafting_table
     title: "How to Get"
     text:
       - "Efficiency VI is crafted from nine Concentrated Stone, shapeless. It is not found in chests."
-  - slot: 13
+  - slot: 20
     item: minecraft:diamond_pickaxe
     title: "Effect"
     text:
       - "Works as in vanilla, just one level higher: each level speeds up mining by more than the last, so VI is a solid step up from V."
-  - slot: 15
+  - slot: 21
     item: minecraft:anvil
     title: "Anvil Cost"
     text:

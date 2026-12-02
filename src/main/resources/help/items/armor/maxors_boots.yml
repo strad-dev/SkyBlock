@@ -1,15 +1,35 @@
 entries:
-  - slot: 11
+  - slot: 15
     item: minecraft:crafting_table
-    title: "How to Get"
-    text:
-      - "Craft it with 7 Nether Stars around the edge, Netherite Boots in the middle and Maxor's Secrets bottom middle."
-  - slot: 13
+    title: "Crafting Recipe"
+  - slot: 23
+    item: minecraft:nether_star
+  - slot: 24
+    item: minecraft:nether_star
+  - slot: 25
+    item: minecraft:nether_star
+  - slot: 32
+    item: minecraft:nether_star
+  - slot: 33
+    item: minecraft:netherite_boots
+  - slot: 34
+    item: minecraft:nether_star
+  - slot: 41
+    item: minecraft:nether_star
+  - slot: 42
+    link: maxors_secrets
+  - slot: 43
+    item: minecraft:nether_star
+  - slot: 20
+    item: minecraft:writable_book
+    title: "Item Stats"
+    stats: true
+  - slot: 19
     item: minecraft:sugar
     title: "Speed"
     text:
       - "Doubles your movement speed (<green>+100%</green>)."
-  - slot: 15
+  - slot: 21
     item: minecraft:feather
     title: "Falling"
     text:

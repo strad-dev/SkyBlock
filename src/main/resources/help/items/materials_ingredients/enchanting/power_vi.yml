@@ -1,0 +1,21 @@
+entries:
+  - slot: 19
+    item: minecraft:chest
+    title: "How to Get"
+    text:
+      - "Found in loot chests, <gold>1%</gold> of them."
+  - slot: 20
+    item: minecraft:bow
+    title: "Terminator"
+    text:
+      - "On the Terminator, each Power level adds <gold>0.25</gold> to arrow damage and <gold>0.5</gold> to Salvation damage. Power VII adds a flat <gold>2</gold> and <gold>4</gold>."
+  - slot: 21
+    item: minecraft:arrow
+    title: "Other Bows"
+    text:
+      - "On any other bow, Power works as in vanilla and keeps scaling the same way through VI and VII."
+  - slot: 28
+    item: minecraft:anvil
+    title: "Anvil Cost"
+    text:
+      - "Combining past level V costs a fixed number of levels: <gold>20</gold> for VI and <gold>30</gold> for VII."

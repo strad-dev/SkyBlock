@@ -1,0 +1,27 @@
+entries:
+  - slot: 15
+    item: minecraft:crafting_table
+    title: "Crafting Recipe"
+  - slot: 23
+    link: sharpness_vi
+  - slot: 24
+    link: sharpness_vi
+  - slot: 25
+    link: enchantment_upgrader
+  - slot: 20
+    item: minecraft:iron_sword
+    title: "Damage"
+    text:
+      - "Bonus damage is <gold>0.7</gold> per level (V = 3.5, VI = 4.2). Level VII is a flat <gold>5</gold>."
+      - ""
+      - "Vanilla gives 0.5 per level plus 0.5. Crits multiply the whole blow, including this bonus."
+  - slot: 21
+    item: minecraft:anvil
+    title: "Anvil Cost"
+    text:
+      - "Combining past level V costs a fixed number of levels: <gold>20</gold> for VI and <gold>30</gold> for VII."
+  - slot: 28
+    item: minecraft:zombie_head
+    title: "Smite and Bane"
+    text:
+      - "Smite and Bane of Arthropods stack on top of Sharpness against their targets."

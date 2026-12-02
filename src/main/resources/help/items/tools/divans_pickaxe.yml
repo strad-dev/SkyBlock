@@ -1,19 +1,37 @@
 entries:
-  - slot: 11
+  - slot: 15
     item: minecraft:crafting_table
-    title: "How to Get"
-    text:
-      - "Craft it with a Netherite Pickaxe in the middle, surrounded by Divan's Alloy and the refined ores: Diamond and Emerald on top, Gold and Iron beside the pickaxe, Lapis, Netherite and Redstone on the bottom."
-      - ""
-      - "Each refined ore is a rare drop from mining that ore."
-  - slot: 13
+    title: "Crafting Recipe"
+  - slot: 23
+    link: refined_diamond
+  - slot: 24
+    link: divans_alloy
+  - slot: 25
+    link: refined_emerald
+  - slot: 32
+    link: refined_gold
+  - slot: 33
+    item: minecraft:netherite_pickaxe
+  - slot: 34
+    link: refined_iron
+  - slot: 41
+    link: refined_lapis
+  - slot: 42
+    link: refined_netherite
+  - slot: 43
+    link: refined_redstone
+  - slot: 20
+    item: minecraft:writable_book
+    title: "Item Stats"
+    stats: true
+  - slot: 19
     item: minecraft:diamond_ore
     title: "Double Drops"
     text:
       - "Enchant it with <gold>Fortune</gold> first. Without Fortune the extra drops don't happen."
       - ""
       - "With Fortune, ores give a second batch of drops, stone gives 2 cobblestone and ancient debris gives 2 netherite scrap."
-  - slot: 15
+  - slot: 21
     item: minecraft:beacon
     title: "Speed and Reach"
     text:

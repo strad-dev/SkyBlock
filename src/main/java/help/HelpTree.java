@@ -167,27 +167,40 @@ public final class HelpTree {
 	private static List<HelpPage> enchanting() {
 		List<HelpPage> out = new ArrayList<>();
 		out.add(item("Enchantment Upgrader", EnchantmentUpgrader::getItem));
-		out.add(enchantment("Sharpness", Enchantment.SHARPNESS, 7));
-		out.add(enchantment("Smite", Enchantment.SMITE, 7));
-		out.add(enchantment("Bane of Arthropods", Enchantment.BANE_OF_ARTHROPODS, 7));
-		out.add(enchantment("Power", Enchantment.POWER, 7));
-		out.add(enchantment("Looting", Enchantment.LOOTING, 5));
-		out.add(enchantment("Sweeping Edge", Enchantment.SWEEPING_EDGE, 4));
-		out.add(enchantment("Efficiency", Enchantment.EFFICIENCY, 6));
-		out.add(enchantment("Fortune", Enchantment.FORTUNE, 4));
-		out.add(enchantment("Protection", Enchantment.PROTECTION, 5));
-		out.add(enchantment("Feather Falling", Enchantment.FEATHER_FALLING, 5));
+		books(out, "Sharpness", Enchantment.SHARPNESS, 6, 7);
+		books(out, "Smite", Enchantment.SMITE, 6, 7);
+		books(out, "Bane of Arthropods", Enchantment.BANE_OF_ARTHROPODS, 6, 7);
+		books(out, "Power", Enchantment.POWER, 6, 7);
+		books(out, "Looting", Enchantment.LOOTING, 4, 5);
+		books(out, "Sweeping Edge", Enchantment.SWEEPING_EDGE, 4, 4);
+		books(out, "Efficiency", Enchantment.EFFICIENCY, 6, 6);
+		books(out, "Fortune", Enchantment.FORTUNE, 4, 4);
+		books(out, "Protection", Enchantment.PROTECTION, 5, 5);
+		books(out, "Feather Falling", Enchantment.FEATHER_FALLING, 5, 5);
 		return out;
 	}
 
-	private static HelpPage enchantment(String title, Enchantment enchantment, int maxLevel) {
-		return leaf(title, p -> {
-			ItemStack book = new ItemStack(Material.ENCHANTED_BOOK);
-			EnchantmentStorageMeta meta = (EnchantmentStorageMeta) book.getItemMeta();
-			meta.addStoredEnchant(enchantment, maxLevel, true);
-			book.setItemMeta(meta);
-			return book;
-		});
+	private static void books(List<HelpPage> out, String name, Enchantment enchantment, int from, int to) {
+		for (int level = from; level <= to; level++) {
+			int l = level;
+			out.add(leaf(name + " " + roman(level), p -> {
+				ItemStack book = new ItemStack(Material.ENCHANTED_BOOK);
+				EnchantmentStorageMeta meta = (EnchantmentStorageMeta) book.getItemMeta();
+				meta.addStoredEnchant(enchantment, l, true);
+				book.setItemMeta(meta);
+				return book;
+			}));
+		}
+	}
+
+	private static String roman(int n) {
+		return switch (n) {
+			case 4 -> "IV";
+			case 5 -> "V";
+			case 6 -> "VI";
+			case 7 -> "VII";
+			default -> String.valueOf(n);
+		};
 	}
 
 	private static List<HelpPage> hyperionRungs() {

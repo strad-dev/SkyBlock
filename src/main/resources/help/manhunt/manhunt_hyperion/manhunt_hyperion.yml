@@ -32,3 +32,7 @@ entries:
     title: "End of the Ladder"
     text:
       - "A Netherite Manhunt Hyperion is used as the sword in the real Hyperion recipe."
+  - slot: 20
+    item: minecraft:writable_book
+    title: "Item Stats"
+    stats: true

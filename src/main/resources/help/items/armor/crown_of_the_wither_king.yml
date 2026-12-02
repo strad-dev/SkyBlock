@@ -13,3 +13,7 @@ entries:
       - "A balanced helmet: good armor, extra damage, and no speed penalty."
       - ""
       - "Compare with the Warden Helmet, which has more armor but slows you down."
+  - slot: 20
+    item: minecraft:writable_book
+    title: "Item Stats"
+    stats: true

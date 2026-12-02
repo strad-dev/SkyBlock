@@ -11,3 +11,7 @@ entries:
       - "It marks where you stand, then pulls you back there after 3 seconds. A ticking sound counts the delay down."
       - ""
       - "You keep facing the same way and your speed is reset. It costs 10 mana, cooldown 20 seconds."
+  - slot: 20
+    item: minecraft:writable_book
+    title: "Item Stats"
+    stats: true

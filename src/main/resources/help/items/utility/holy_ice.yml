@@ -1,10 +1,30 @@
 entries:
-  - slot: 12
+  - slot: 15
     item: minecraft:crafting_table
-    title: "How to Get"
-    text:
-      - "Craft it with a Diamond in the middle, surrounded by 8 Packed Ice."
-  - slot: 14
+    title: "Crafting Recipe"
+  - slot: 23
+    item: minecraft:packed_ice
+  - slot: 24
+    item: minecraft:packed_ice
+  - slot: 25
+    item: minecraft:packed_ice
+  - slot: 32
+    item: minecraft:packed_ice
+  - slot: 33
+    item: minecraft:diamond
+  - slot: 34
+    item: minecraft:packed_ice
+  - slot: 41
+    item: minecraft:packed_ice
+  - slot: 42
+    item: minecraft:packed_ice
+  - slot: 43
+    item: minecraft:packed_ice
+  - slot: 20
+    item: minecraft:writable_book
+    title: "Item Stats"
+    stats: true
+  - slot: 19
     item: minecraft:packed_ice
     title: "How it Works"
     text:

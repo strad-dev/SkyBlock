@@ -1,0 +1,22 @@
+entries:
+  - slot: 15
+    item: minecraft:crafting_table
+    title: "Crafting Recipe"
+  - slot: 23
+    link: looting_iv
+  - slot: 24
+    link: looting_iv
+  - slot: 25
+    link: enchantment_upgrader
+  - slot: 20
+    item: minecraft:ender_pearl
+    title: "Drop Chances"
+    text:
+      - "Rare custom drops have their chance multiplied: I = <gold>1.15x</gold>, II = <gold>1.3x</gold>, III = <gold>1.5x</gold>, IV = <gold>1.7x</gold>, V = <gold>2x</gold>."
+      - ""
+      - "Levels above V count as V. Some drops also gain extra items per level, like string from spiders."
+  - slot: 21
+    item: minecraft:anvil
+    title: "Anvil Cost"
+    text:
+      - "Combining past level III costs a fixed number of levels: <gold>30</gold> for IV and <gold>50</gold> for V."

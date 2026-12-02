@@ -1,19 +1,37 @@
 entries:
-  - slot: 11
+  - slot: 15
     item: minecraft:crafting_table
-    title: "How to Get"
-    text:
-      - "Craft it with 7 Revenant Viscera, a Netherite Helmet in the middle and a Warden Heart bottom middle."
-      - ""
-      - "Warden Hearts drop from the Warden at a base 2% chance. Viscera drop from Revenant Horror and Atoned Horror."
-  - slot: 13
+    title: "Crafting Recipe"
+  - slot: 23
+    link: revenant_viscera
+  - slot: 24
+    link: revenant_viscera
+  - slot: 25
+    link: revenant_viscera
+  - slot: 32
+    link: revenant_viscera
+  - slot: 33
+    item: minecraft:netherite_helmet
+  - slot: 34
+    link: revenant_viscera
+  - slot: 41
+    link: revenant_viscera
+  - slot: 42
+    link: warden_heart
+  - slot: 43
+    link: revenant_viscera
+  - slot: 20
+    item: minecraft:writable_book
+    title: "Item Stats"
+    stats: true
+  - slot: 19
     item: minecraft:iron_boots
     title: "Trade-off"
     text:
       - "The Warden Helmet gives the most armor of any helmet here, but cuts your movement speed by <red>25%</red>."
       - ""
       - "It also gives a little extra knockback resistance."
-  - slot: 15
+  - slot: 21
     item: minecraft:enchanted_book
     title: "Tips"
     text:
