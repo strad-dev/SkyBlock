@@ -1,0 +1,45 @@
+entries:
+  - slot: 10
+    item: minecraft:lapis_lazuli
+    title: "Intelligence"
+    text:
+      - "Intelligence is your mana, shown on the action bar. The cap is <dark_aqua>2500<gray>."
+      - ""
+      - "Using an ability spends its cost. With too little, the ability does nothing and tells you the cost you need."
+  - slot: 12
+    item: minecraft:clock
+    title: "Regeneration"
+    text:
+      - "You gain <dark_aqua>1<gray> Intelligence every <green>4 seconds<gray>."
+      - ""
+      - "Every melee hit that deals damage gives <dark_aqua>+1<gray> more, on any living target."
+  - slot: 14
+    item: minecraft:gold_nugget
+    title: "Costs"
+    text:
+      - "Hyperion <dark_aqua>15<gray>, Gyrokinetic Wand <dark_aqua>50<gray>, Holy Ice <dark_aqua>20<gray>, Ice Spray Wand <dark_aqua>8<gray>, Tactical Insertion <dark_aqua>10<gray>, both wands <dark_aqua>10<gray>."
+      - ""
+      - "Aspect of the Void and Bonzo's Staff cost <dark_aqua>1<gray>. Terminator and Sword of Bad Health are free."
+  - slot: 16
+    item: minecraft:recovery_compass
+    title: "Cooldowns"
+    text:
+      - "Gyrokinetic Wand <green>30s<gray>, Tactical Insertion <green>20s<gray>, Ice Spray Wand, wands and Sword of Bad Health <green>5s<gray>, Holy Ice <green>3s<gray>, Terminator's Salvation <green>0.8s<gray>."
+      - ""
+      - "Hyperion, Aspect of the Void and Bonzo's Staff have no cooldown."
+      - ""
+      - "Logging out does not reset cooldowns."
+  - slot: 22
+    item: minecraft:command_block
+    title: "Creative Mode"
+    text:
+      - "Abilities cost no Intelligence in creative mode. Cooldowns still apply."
+related:
+  - hyperion
+  - aspect_of_the_void
+  - gyrokinetic_wand
+  - holy_ice
+  - ice_spray_wand
+  - tactical_insertion
+  - wand_of_restoration
+  - mana_death_rungs

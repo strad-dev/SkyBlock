@@ -1,0 +1,21 @@
+entries:
+  - slot: 11
+    item: minecraft:crafting_table
+    title: "How to Get"
+    text:
+      - "Efficiency VI is crafted from nine Concentrated Stone, shapeless. It is not found in chests."
+  - slot: 13
+    item: minecraft:diamond_pickaxe
+    title: "Effect"
+    text:
+      - "Works as in vanilla, just one level higher: each level speeds up mining by more than the last, so VI is a solid step up from V."
+  - slot: 15
+    item: minecraft:anvil
+    title: "Anvil Cost"
+    text:
+      - "Combining a level VI book costs a fixed <gold>15</gold> levels."
+related:
+  - concentrated_stone
+  - fortune
+  - divans_pickaxe
+  - enchanting_anvils

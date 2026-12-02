@@ -1,0 +1,40 @@
+entries:
+  - slot: 10
+    item: minecraft:rotten_flesh
+    title: "Summoning"
+    text:
+      - "Have the <gold>Bad Omen</gold> effect and right-click a zombie with Atoned Flesh. The effect is consumed."
+      - ""
+      - "Without Bad Omen you get the normal Revenant Horror."
+  - slot: 12
+    item: minecraft:diamond_chestplate
+    title: "Stats"
+    locked: true
+    text:
+      - "<red>200 HP</red>, fast, in full diamond armor."
+      - ""
+      - "It heals about 3 HP per second. Only melee damage works: magic and ranged hits are rejected."
+  - slot: 14
+    item: minecraft:tnt
+    title: "Abilities"
+    locked: true
+    text:
+      - "<yellow>TNT:</yellow> every 3 seconds a TNT lands on the nearest player within 64 blocks (30 damage, 1 second fuse, 5 block radius). Each melee hit it lands also drops one on you (39 damage)."
+      - ""
+      - "<yellow>Nuclear Explosion:</yellow> every 30 seconds it freezes, immune, for a 7 second countdown. Then a <red>250</red> damage blast hits everything within 16 blocks. Get far away."
+  - slot: 16
+    item: minecraft:chest
+    title: "Drops"
+    locked: true
+    text:
+      - "<yellow>25%:</yellow> Revenant Viscera."
+      - "<yellow>10%:</yellow> Smite VII book."
+      - ""
+      - "Looting raises both."
+related:
+  - atoned_flesh
+  - revenant_horror
+  - revenant_viscera
+  - smite
+  - hard_mode
+  - boss_spawning

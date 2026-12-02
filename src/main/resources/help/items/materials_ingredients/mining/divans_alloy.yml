@@ -1,0 +1,22 @@
+entries:
+  - slot: 12
+    item: minecraft:chest_minecart
+    title: "How to Get"
+    text:
+      - "Found in storage minecarts (the chest minecarts in mineshafts). Each one has a <gold>4%</gold> chance to hold an alloy."
+      - ""
+      - "The roll is fixed per minecart location, so every player who opens the same minecart sees the same result."
+  - slot: 14
+    item: minecraft:netherite_pickaxe
+    title: "Uses"
+    text:
+      - "Goes in the top-middle slot of the Divan's Pickaxe recipe, with the seven other refined materials and a Netherite Pickaxe."
+related:
+  - divans_pickaxe
+  - refined_iron
+  - refined_gold
+  - refined_lapis
+  - refined_redstone
+  - refined_diamond
+  - refined_emerald
+  - refined_netherite

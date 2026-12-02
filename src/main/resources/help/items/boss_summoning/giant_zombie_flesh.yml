@@ -1,0 +1,29 @@
+entries:
+  - slot: 11
+    item: minecraft:zombie_head
+    title: "How to Get"
+    text:
+      - "Dropped by regular zombies at a 0.5% base chance. Looting raises it."
+      - ""
+      - "It has no crafting recipe."
+  - slot: 13
+    item: minecraft:lead
+    title: "How to Use"
+    text:
+      - "Right-click a Zombie with it. The mob turns into the boss and the item is used up (not in creative)."
+      - ""
+      - "A mob that is already a boss cannot be turned into another one."
+  - slot: 15
+    item: minecraft:ominous_bottle
+    title: "Normal vs Hard Mode"
+    text:
+      - "Normal: <green>Sadan</green>."
+      - "Hard: <red>The Giant One (Sadan hard mode)</red>. Have Bad Omen when you use the item. It is consumed either way."
+related:
+  - sadan
+  - sadan_hard_mode
+  - remnant_of_the_giants_sword
+  - necromancers_brooch
+  - atoned_flesh
+  - hard_mode
+  - boss_spawning

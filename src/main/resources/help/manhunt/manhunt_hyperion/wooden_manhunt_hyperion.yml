@@ -1,0 +1,22 @@
+entries:
+  - slot: 11
+    item: minecraft:wooden_sword
+    title: "How to Get"
+    text:
+      - "Craft the Stick Hyperion with 8 wooden swords, in any arrangement. Any wooden swords work."
+      - ""
+      - "Enchantments on your Stick carry over, and books or an anvil can add more."
+  - slot: 13
+    item: minecraft:enchanted_book
+    title: "Enchanting"
+    text:
+      - "Enchantability is 10. The Stick has none, so this is the first rung the enchanting table works on."
+  - slot: 15
+    item: minecraft:lapis_lazuli
+    title: "Notes"
+    text:
+      - "Wooden swords are vanilla fuel, but a Manhunt Hyperion never burns in a furnace."
+related:
+  - manhunt_hyperion
+  - stone_manhunt_hyperion
+  - mana_death_rungs

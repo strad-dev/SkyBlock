@@ -1,0 +1,23 @@
+entries:
+  - slot: 12
+    item: minecraft:wither_skeleton_skull
+    title: "How to Get"
+    text:
+      - "Dropped by Goldor. If the 2.5% roll for Goldor's Secrets fails, there is a 7.5% roll for Wither Shield. Hard mode doubles both chances, and Looting raises them."
+      - ""
+      - "The Wither King always drops one."
+  - slot: 14
+    item: minecraft:crafting_table
+    title: "Uses"
+    text:
+      - "Top right of the <gold>Hyperion</gold> recipe, next to Implosion. The rest is Shadow Warp, 4 Nether Stars, a Netherite Sword and Necron's Handle."
+related:
+  - goldor
+  - wither_lords
+  - hyperion
+  - shadow_warp
+  - implosion
+  - necrons_handle
+  - goldors_secrets
+  - hard_mode
+  - drops_loot

@@ -1,0 +1,33 @@
+entries:
+  - slot: 10
+    item: minecraft:filled_map
+    title: "What You Are Told"
+    text:
+      - "When the match starts, each online Speedrunner gets a chat message about a nearby structure with good early loot. The server owner picks how much it says: nothing, a direction, direction and type (default), or coordinates."
+      - ""
+      - "Directions use 16 compass points, like East-northeast."
+  - slot: 12
+    item: minecraft:golden_sword
+    title: "Best Structures"
+    text:
+      - "The first choice is a structure holding a starter weapon: a ruined portal with a golden axe or sword, a village weaponsmith with an iron sword or spear, an ocean ruin with a stone axe or spear, or a nearby abandoned camp with a wooden axe in a barrel or a copper tool in a chest."
+      - ""
+      - "Camps only count within 256 blocks."
+  - slot: 14
+    item: minecraft:compass
+    title: "How It Searches"
+    text:
+      - "It looks for the nearest top-choice structure within <green>1024<gray> blocks. If none, it points to the nearest second-choice one: a desert pyramid, pillager outpost, shipwreck with a usable chest, or a village or camp without a wanted weapon."
+      - ""
+      - "A chest that cannot be reached, such as one buried under sand, does not count."
+  - slot: 16
+    item: minecraft:glow_item_frame
+    title: "Chest Highlight"
+    text:
+      - "If the structure has more than one chest or barrel, the target one glows for every player within 32 blocks."
+      - ""
+      - "The glow ends once a Speedrunner opens it or it is broken."
+related:
+  - how_to_play
+  - manhunt_compass
+  - rule_changes

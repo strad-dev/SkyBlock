@@ -1,0 +1,32 @@
+entries:
+  - slot: 10
+    item: minecraft:chest
+    title: "How to Get"
+    text:
+      - "Sharpness VI books appear in loot chests, <gold>1%</gold> of them."
+      - ""
+      - "Sharpness VII is crafted: two Sharpness VI books plus an Enchantment Upgrader."
+  - slot: 12
+    item: minecraft:iron_sword
+    title: "Damage"
+    text:
+      - "Bonus damage is <gold>0.7</gold> per level (V = 3.5, VI = 4.2). Level VII is a flat <gold>5</gold>."
+      - ""
+      - "Vanilla gives 0.5 per level plus 0.5. Crits multiply the whole blow, including this bonus."
+  - slot: 14
+    item: minecraft:anvil
+    title: "Anvil Cost"
+    text:
+      - "Combining past level V costs a fixed number of levels: <gold>20</gold> for VI and <gold>30</gold> for VII."
+  - slot: 16
+    item: minecraft:zombie_head
+    title: "Smite and Bane"
+    text:
+      - "Smite and Bane of Arthropods stack on top of Sharpness against their targets."
+related:
+  - enchantment_upgrader
+  - smite
+  - bane_of_arthropods
+  - sweeping_edge
+  - combat_damage
+  - enchanting_anvils

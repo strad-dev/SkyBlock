@@ -1,0 +1,30 @@
+entries:
+  - slot: 10
+    item: minecraft:crafting_table
+    title: "How to Get"
+    text:
+      - "Hunters get a compass when the match starts and after respawning. A Speedrunner never has one, and a player who becomes a Speedrunner mid-match loses theirs."
+  - slot: 12
+    item: minecraft:compass
+    title: "Tracking"
+    text:
+      - "Right click points the needle at the target's position <yellow>at that moment<gray>. It does not follow them, so click again to refresh."
+      - ""
+      - "If the target is offline or in another dimension you are told there is nobody to track, and the needle stays on the last spot."
+  - slot: 14
+    item: minecraft:name_tag
+    title: "Changing Target"
+    text:
+      - "Sneak and right click to move to the next Speedrunner. This only works with 2 or more Speedrunners, otherwise it just tracks."
+      - ""
+      - "The target is stored on each compass, so two compasses can follow two players."
+  - slot: 16
+    item: minecraft:totem_of_undying
+    title: "On Death"
+    text:
+      - "The compass is never dropped. You keep it on respawn, so a Speedrunner cannot pick it up."
+related:
+  - how_to_play
+  - manhunt_hyperion
+  - speedrunner_hints
+  - rule_changes

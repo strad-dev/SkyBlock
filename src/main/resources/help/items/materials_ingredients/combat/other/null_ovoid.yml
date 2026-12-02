@@ -1,0 +1,17 @@
+entries:
+  - slot: 12
+    item: minecraft:crafting_table
+    title: "How to Get"
+    text:
+      - "Dropped by the Voidgloom Seraph at 10% and the Voidcrazed Seraph at 50% (base chances, Looting raises them)."
+  - slot: 14
+    item: minecraft:iron_ingot
+    title: "Uses"
+    text:
+      - "Six make the <gold>Gyrokinetic Wand</gold>, with Obsidian, Purple Concrete and Purple Stained Glass. Six also go into the <gold>Primal Dragon Chestplate</gold>."
+related:
+  - voidgloom_seraph
+  - voidcrazed_seraph
+  - gyrokinetic_wand
+  - primal_dragon_chestplate
+  - judgement_core

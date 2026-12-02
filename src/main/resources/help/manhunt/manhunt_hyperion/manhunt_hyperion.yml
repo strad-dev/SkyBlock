@@ -1,0 +1,44 @@
+entries:
+  - slot: 10
+    item: minecraft:crafting_table
+    title: "How to Get"
+    text:
+      - "Everyone is given the Stick Hyperion when a Manhunt starts, and again after dying if you did not keep a Hyperion."
+  - slot: 12
+    item: minecraft:iron_sword
+    title: "Upgrading"
+    text:
+      - "Craft your Hyperion with swords of the next material, in any arrangement: Wooden <green>8<gray>, Stone <green>8<gray>, Copper <green>6<gray>, Iron <green>4<gray>, Golden <green>4<gray>, Diamond <green>2<gray>, Netherite <green>1<gray>."
+      - ""
+      - "Iron can also be crafted straight from the Stone rung with 8 iron swords. Enchantments stay on the sword."
+  - slot: 14
+    item: minecraft:lapis_lazuli
+    title: "Ability and Mana"
+    text:
+      - "Right click uses Wither Impact: a teleport 10 blocks ahead, then an explosion for 50% of your melee damage. It also shields you with Absorption and a damage cut."
+      - ""
+      - "Every rung raises your mana cap and regeneration. See Mana, Death & Rungs."
+  - slot: 16
+    item: minecraft:book
+    title: "Rules"
+    text:
+      - "The Stick cannot be used in any other recipe and cannot be enchanted at the enchanting table. Books and anvils work."
+      - ""
+      - "Nothing on the ladder burns as fuel or smelts, and a smithing table cannot upgrade it."
+      - ""
+      - "Players are protected for 1 second after being imploded, whoever hit them."
+  - slot: 22
+    item: minecraft:nether_star
+    title: "End of the Ladder"
+    text:
+      - "A Netherite Manhunt Hyperion is used as the sword in the real Hyperion recipe."
+related:
+  - wooden_manhunt_hyperion
+  - stone_manhunt_hyperion
+  - copper_manhunt_hyperion
+  - iron_manhunt_hyperion
+  - golden_manhunt_hyperion
+  - diamond_manhunt_hyperion
+  - netherite_manhunt_hyperion
+  - hyperion
+  - mana_death_rungs

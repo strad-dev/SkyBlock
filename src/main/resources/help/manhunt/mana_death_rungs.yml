@@ -1,0 +1,47 @@
+entries:
+  - slot: 10
+    item: minecraft:lapis_lazuli
+    title: "Mana by Rung"
+    text:
+      - "During a match your mana cap and regeneration depend on the best Manhunt Hyperion you have held."
+      - ""
+      - "Cap: Stick 150, Wooden 200, Stone 250, Copper and Iron 350, Golden and Diamond 450, Netherite 600. A real Hyperion is 2500."
+  - slot: 12
+    item: minecraft:clock
+    title: "Regeneration"
+    text:
+      - "You gain 1 mana every 8 seconds on the Stick through Copper, 7 on Iron and Golden, 6 on Diamond and 5 on Netherite. A real Hyperion gives 1 every 4 seconds."
+      - ""
+      - "Ability costs are 25 up to Copper and 20 from Iron."
+  - slot: 14
+    item: minecraft:iron_sword
+    title: "Melee Mana"
+    text:
+      - "Melee hits give +1 mana only against the other team. Hitting teammates or mobs gives nothing."
+      - ""
+      - "A Hunter still on the Stick gets it only every Nth hit, where N is the number of Hunters online, so a pack of Sticks cannot out-regenerate a Speedrunner."
+  - slot: 16
+    item: minecraft:player_head
+    title: "Rung is a High Mark"
+    text:
+      - "Your rung is the best Hyperion you have ever held this match, so losing the sword to a chest or a drop does not lower it until you die."
+  - slot: 22
+    item: minecraft:skeleton_skull
+    title: "Dying"
+    text:
+      - "Death empties your mana. A <green>Speedrunner<gray> drops everything and returns to the Stick."
+      - ""
+      - "A <red>Hunter<gray> keeps an unenchanted copy of their best Hyperion one rung down, and the original drops. A Hunter's Stick is kept, not dropped."
+  - slot: 24
+    item: minecraft:hopper
+    title: "Pickup Upgrades"
+    text:
+      - "Walking over a Manhunt Hyperion above your best one upgrades yours to it, merging enchantments, and uses up the drop. So a Hunter who reaches their body gets the lost rung back."
+      - ""
+      - "Anyone can do this, so Speedrunners can pick up dropped swords too. A real Hyperion drops and is never demoted."
+related:
+  - manhunt_hyperion
+  - netherite_manhunt_hyperion
+  - mana_abilities
+  - how_to_play
+  - rule_changes

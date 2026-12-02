@@ -1,0 +1,23 @@
+entries:
+  - slot: 11
+    item: minecraft:shield
+    title: "Blocking"
+    text:
+      - "A raised shield blocks melee hits and projectiles from the front half of your view. It keeps <gold>25%<gray> of the damage, a 75% cut. Looking up or down does not matter."
+      - ""
+      - "Hits from behind ignore the shield."
+  - slot: 13
+    item: minecraft:iron_axe
+    title: "Axes"
+    text:
+      - "An axe hit on a blocking player disables the shield for <red>5 seconds<gray>. Arrows and other shots never disable it."
+  - slot: 15
+    item: minecraft:anvil
+    title: "Differences from Vanilla"
+    text:
+      - "Each blocked hit costs <gold>1<gray> durability, however hard the hit was. Unbreaking still helps."
+      - ""
+      - "Blocked hits do not knock the attacker back."
+related:
+  - combat_damage
+  - defense_armor

@@ -1,0 +1,23 @@
+entries:
+  - slot: 11
+    item: minecraft:stone_sword
+    title: "How to Get"
+    text:
+      - "Craft the Wooden Manhunt Hyperion with 8 stone swords, in any arrangement."
+      - ""
+      - "Enchantments on your Hyperion carry over."
+  - slot: 13
+    item: minecraft:enchanted_book
+    title: "Enchanting"
+    text:
+      - "Enchantability is 12."
+  - slot: 15
+    item: minecraft:lapis_lazuli
+    title: "Notes"
+    text:
+      - "Stone is also the start of a shortcut: 8 iron swords turn a Stone Hyperion straight into an Iron one, skipping Copper."
+related:
+  - wooden_manhunt_hyperion
+  - copper_manhunt_hyperion
+  - iron_manhunt_hyperion
+  - mana_death_rungs

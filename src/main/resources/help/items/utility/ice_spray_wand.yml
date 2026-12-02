@@ -1,0 +1,19 @@
+entries:
+  - slot: 12
+    item: minecraft:bone
+    title: "How to Get"
+    text:
+      - "Strays drop it at a base 1% chance. Looting raises it."
+  - slot: 14
+    item: minecraft:packed_ice
+    title: "How it Works"
+    text:
+      - "It hits every living enemy within 6 blocks of you, in any direction."
+      - ""
+      - "Enemies that are already frozen are skipped. Players in creative or spectator are not affected."
+      - ""
+      - "Frozen mobs take 10% more damage and deal 15% less. Costs 8 mana, cooldown 5 seconds."
+related:
+  - mana_abilities
+  - combat_damage
+  - drops_loot

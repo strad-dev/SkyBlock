@@ -1,0 +1,22 @@
+entries:
+  - slot: 11
+    item: minecraft:diamond_sword
+    title: "How to Get"
+    text:
+      - "Craft the Golden Manhunt Hyperion with 2 diamond swords, in any arrangement."
+      - ""
+      - "Enchantments on your Hyperion carry over."
+  - slot: 13
+    item: minecraft:enchanted_book
+    title: "Enchanting"
+    text:
+      - "Enchantability is 20."
+  - slot: 15
+    item: minecraft:lapis_lazuli
+    title: "Notes"
+    text:
+      - "A smithing table cannot upgrade this to Netherite. Craft it instead."
+related:
+  - golden_manhunt_hyperion
+  - netherite_manhunt_hyperion
+  - mana_death_rungs

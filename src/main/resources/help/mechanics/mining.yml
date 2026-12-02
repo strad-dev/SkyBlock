@@ -1,0 +1,38 @@
+entries:
+  - slot: 10
+    item: minecraft:enchanted_book
+    title: "Refined Drops Need Fortune"
+    text:
+      - "Breaking ore has a chance to drop a Refined item, but only with a Fortune tool. Each Fortune level adds 25% to the chance."
+      - ""
+      - "Base chances: Concentrated Stone <gold>0.1%<gray> from stone and deepslate, Refined Iron, Gold, Lapis and Redstone <gold>0.25%<gray>, Refined Diamond <gold>0.5%<gray>, Refined Netherite <gold>1%<gray>, Refined Emerald <gold>2%<gray>."
+  - slot: 12
+    item: minecraft:ancient_debris
+    title: "Ancient Debris"
+    text:
+      - "Ancient debris smelts itself into Netherite Scrap when mined, so placing it again cannot farm Refined Netherite. Silk Touch skips this and drops the block."
+      - ""
+      - "The Refined Netherite roll needs Fortune and no Silk Touch."
+  - slot: 14
+    item: minecraft:golden_pickaxe
+    title: "Divan's Pickaxe"
+    text:
+      - "With Fortune on Divan's Pickaxe, stone and deepslate drop 2 cobble and each ore drops extra. Debris gives 2 scrap."
+      - ""
+      - "It also removes beacons 33% faster."
+  - slot: 16
+    item: minecraft:beacon
+    title: "Defusing Beacons"
+    text:
+      - "Voidgloom beacons are removed on a fixed timer: <green>3 seconds<gray> by hand, <green>2 seconds<gray> with Divan's Pickaxe. No tool tier speeds it up."
+      - ""
+      - "Keep looking at it while you mine in adventure mode, or it stops."
+related:
+  - divans_pickaxe
+  - refined_iron
+  - refined_gold
+  - refined_netherite
+  - refined_diamond
+  - concentrated_stone
+  - fortune
+  - crafting_smelting

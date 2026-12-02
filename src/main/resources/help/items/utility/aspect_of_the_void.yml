@@ -1,0 +1,24 @@
+entries:
+  - slot: 11
+    item: minecraft:crafting_table
+    title: "How to Get"
+    text:
+      - "Craft it with a Netherite Shovel in the middle, surrounded by 8 Tessellated Ender Pearls."
+  - slot: 13
+    item: minecraft:ender_pearl
+    title: "Instant Transmission"
+    text:
+      - "Right click hops you 12 blocks forward. Walls stop you, and if the spot is blocked it looks up to 10 blocks higher for room."
+      - ""
+      - "It costs 1 mana, has no cooldown and cancels your fall."
+  - slot: 15
+    item: minecraft:ender_eye
+    title: "Ether Transmission"
+    text:
+      - "Sneak and right click to teleport onto the block you look at, up to 61 blocks away."
+      - ""
+      - "It fails if there is no block in range or if the 2 blocks above it are solid. Your view direction is kept."
+related:
+  - tessellated_ender_pearl
+  - mana_abilities
+  - hyperion

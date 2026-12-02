@@ -1,0 +1,27 @@
+entries:
+  - slot: 10
+    item: minecraft:chest
+    title: "How to Get"
+    text:
+      - "Protection V books appear in loot chests, <gold>1.5%</gold> of them. There is no recipe."
+  - slot: 12
+    item: minecraft:diamond_chestplate
+    title: "Damage Reduction"
+    text:
+      - "Protection levels add up across all four armor pieces. Each level removes <gold>2.5%</gold> of incoming damage."
+      - ""
+      - "The cap is <gold>50%</gold>, reached at 20 levels, such as Protection V on every piece."
+  - slot: 14
+    item: minecraft:shield
+    title: "Other Protections"
+    text:
+      - "Fire, Blast and Projectile Protection are separate, 5% per level, capped at IV per piece. A full IV set gives 80% of damage taken."
+  - slot: 16
+    item: minecraft:anvil
+    title: "Anvil Cost"
+    text:
+      - "Level V costs a fixed <gold>10</gold> levels when combining."
+related:
+  - defense_armor
+  - feather_falling
+  - enchanting_anvils

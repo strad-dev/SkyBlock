@@ -93,6 +93,7 @@ public class Plugin extends JavaPlugin implements Listener {
 			Objects.requireNonNull(this.getCommand("msg")).setExecutor(new Tell());
 			Objects.requireNonNull(this.getCommand("r")).setExecutor(new Tell.Reply());
 		}
+		Objects.requireNonNull(this.getCommand("skyblockhelp")).setExecutor(new SkyblockHelp());
 		Objects.requireNonNull(this.getCommand("resetwitherfight")).setExecutor(new ResetWitherFight());
 		Objects.requireNonNull(this.getCommand("m7tasactivatewitherfight")).setExecutor(new ActivateWitherFight());
 		if(chatEnabled) {
@@ -129,6 +130,8 @@ public class Plugin extends JavaPlugin implements Listener {
 		getServer().getPluginManager().registerEvents(new CustomChestLoot(), this);
 		getServer().getPluginManager().registerEvents(new CustomMining(), this);
 		getServer().getPluginManager().registerEvents(new CreativeMenu(), this);
+		getServer().getPluginManager().registerEvents(new help.HelpMenu(), this);
+		help.HelpContent.load(this);
 		getServer().getPluginManager().registerEvents(new ItemReloader(), this);
 		if(chatEnabled) getServer().getPluginManager().registerEvents(new CommandInterceptor(), this);
 		getServer().getPluginManager().registerEvents(this, this);

@@ -1,0 +1,41 @@
+entries:
+  - slot: 10
+    item: minecraft:lapis_lazuli
+    title: "Mana"
+    text:
+      - "Mana cap and regeneration follow your Hyperion rung instead of the usual 2500 and 1 per 4 seconds. Melee hits give mana only against the other team."
+  - slot: 12
+    item: minecraft:filled_map
+    title: "Locator Bar"
+    text:
+      - "The locator bar is turned off in every world at the start and restored on reset."
+  - slot: 14
+    item: minecraft:enchanted_book
+    title: "Limited Books"
+    text:
+      - "If enabled by the server, chest loot spawns at most <green>1<gray> Protection V book per player, and 1 Sharpness VI and 1 Power VI book per 2 players, rounded up. Enchantment Upgraders do not spawn."
+      - ""
+      - "Counts reset on start and reset."
+  - slot: 16
+    item: minecraft:red_bed
+    title: "Bed Damage"
+    text:
+      - "Bed explosions hit players for less: the maximum is <red>40<gray> HP on Normal instead of 71. Easy halves it and Hard is 1.5 times."
+      - ""
+      - "Respawn anchors and end crystals are unchanged."
+  - slot: 22
+    item: minecraft:netherite_sword
+    title: "Implosions"
+    text:
+      - "After a player is hit by an implosion, no other implosion can hit them for 1 second. Mobs are not covered."
+  - slot: 24
+    item: minecraft:piglin_brute_spawn_egg
+    title: "Nether"
+    text:
+      - "Piglin Brutes are replaced with Piglins, and barter drops change. See Nether & Bartering."
+related:
+  - how_to_play
+  - mana_death_rungs
+  - nether_bartering
+  - manhunt_hyperion
+  - enchanting_anvils

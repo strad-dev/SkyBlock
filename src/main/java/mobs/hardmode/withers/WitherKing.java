@@ -4,8 +4,8 @@ import items.armor.WitherKingCrown;
 import items.ingredients.witherLords.*;
 import listeners.CustomMobs;
 import listeners.DamageType;
+import misc.BossHitters;
 import misc.DamageData;
-import misc.Plugin;
 import misc.Utils;
 import mobs.CustomMob;
 import mobs.withers.CustomWither;
@@ -351,7 +351,7 @@ public class WitherKing implements CustomWither {
 
 		p.sendMessage(Utils.msg("<gold>You have defeated the Wither Lords.  Congratulations!"));
 		Utils.playGlobalSound(Sound.UI_TOAST_CHALLENGE_COMPLETE);
-		Plugin.grantAdvancement("skyblock:defeat_wither_lords", p);
+		BossHitters.grantWitherLords("skyblock:defeat_wither_lords", p);
 	}
 
 	@Override

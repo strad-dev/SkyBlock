@@ -1,0 +1,44 @@
+entries:
+  - slot: 10
+    item: minecraft:wither_skeleton_skull
+    title: "Withers"
+    text:
+      - "Build a vanilla Wither. It becomes one of <red>Maxor<gray>, <red>Storm<gray>, <red>Goldor<gray> or <red>Necron<gray>, 25% each."
+      - ""
+      - "Every Wither is replaced this way, however it was spawned."
+  - slot: 12
+    item: minecraft:end_crystal
+    title: "Ender Dragons"
+    text:
+      - "Respawn the Ender Dragon with end crystals. It becomes one of 8 dragons."
+      - ""
+      - "The <light_purple>Superior Dragon<gray> has a 4% chance. The other seven (Young, Old, Wise, Strong, Protector, Unstable, Holy) share the rest equally, about 13.7% each."
+  - slot: 14
+    item: minecraft:zombie_spawn_egg
+    title: "Summon Items"
+    text:
+      - "Right click the matching mob while holding the summon item. The mob turns into the boss and the item is used up."
+      - ""
+      - "Zombie: Atoned Flesh (Revenant Horror) or Giant Zombie Flesh (Sadan). Spider: Spider Relic. Chicken: Omega Egg. Enderman: Corrupted Pearl (Zealot) or Remnant of the Superior Dragon (Voidgloom Seraph). Iron Golem: Antimatter. Wither Skeleton: Highly Infuriated Wither Skeleton Spawn Egg."
+  - slot: 16
+    item: minecraft:barrier
+    title: "Limits"
+    text:
+      - "A mob that is already a boss cannot be summoned again."
+      - ""
+      - "Summon items are rare drops from the vanilla mob they summon. See Drops & Loot for the chances."
+  - slot: 22
+    item: minecraft:ominous_bottle
+    title: "Hard Mode"
+    text:
+      - "Having Bad Omen when you summon makes the boss its hard mode form. See Hard Mode."
+related:
+  - hard_mode
+  - drops_loot
+  - maxor
+  - storm
+  - goldor
+  - necron
+  - atoned_flesh
+  - spider_relic
+  - omega_egg

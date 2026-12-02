@@ -1,0 +1,25 @@
+entries:
+  - slot: 11
+    item: minecraft:chest
+    title: "How to Get"
+    text:
+      - "Found in generated loot chests, <gold>0.5%</gold> of them. It is the rarest chest roll and does not appear while Manhunt limits are on."
+  - slot: 13
+    item: minecraft:crafting_table
+    title: "Upgrading Books"
+    text:
+      - "Shapeless recipe: two books of the old level plus one upgrader makes one book a level higher."
+      - ""
+      - "<gold>Sharpness VII</gold> = 2x Sharpness VI. <gold>Power VII</gold> = 2x Power VI. <gold>Looting V</gold> = 2x Looting IV."
+  - slot: 15
+    item: minecraft:enchanted_book
+    title: "Other Upgrades"
+    text:
+      - "Efficiency VI and Feather Falling V do not use the upgrader. See their pages."
+related:
+  - sharpness
+  - power
+  - looting
+  - efficiency
+  - feather_falling
+  - enchanting_anvils

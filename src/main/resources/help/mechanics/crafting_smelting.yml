@@ -1,0 +1,37 @@
+entries:
+  - slot: 10
+    item: minecraft:crafting_table
+    title: "Custom Recipes"
+    text:
+      - "Custom items are made in a normal crafting table from boss ingredients plus vanilla items, for example nether stars and a netherite sword for the Hyperion. All recipes unlock when you join."
+      - ""
+      - "Open a recipe's item page for its ingredients."
+  - slot: 12
+    item: minecraft:anvil
+    title: "Enchants Carry Over"
+    text:
+      - "In a shaped recipe, enchantments on the item in the centre slot are copied onto the result. A netherite sword with Sharpness in the centre keeps it when crafted into a Hyperion."
+  - slot: 14
+    item: minecraft:raw_iron_block
+    title: "Raw Block Smelting"
+    text:
+      - "Raw iron, gold and copper blocks smelt directly into their metal blocks."
+      - ""
+      - "A furnace takes <green>20 seconds<gray>, a blast furnace <green>10 seconds<gray>. The XP is 9 times the raw item's: 6.3 for iron and copper, 9 for gold."
+  - slot: 16
+    item: minecraft:enchanted_golden_apple
+    title: "Enchanted Golden Apple"
+    text:
+      - "The Enchanted Golden Apple is craftable: 8 gold blocks around an apple."
+  - slot: 22
+    item: minecraft:enchanted_book
+    title: "Enchanted Books"
+    text:
+      - "Sharpness VII, Power VII, Looting V, Feather Falling V and Efficiency VI books are crafted. See Enchanting & Anvils."
+related:
+  - hyperion
+  - terminator
+  - dark_claymore
+  - enchanting_anvils
+  - mining
+  - manhunt_hyperion

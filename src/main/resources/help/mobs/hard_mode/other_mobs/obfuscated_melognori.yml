@@ -1,0 +1,40 @@
+entries:
+  - slot: 10
+    item: minecraft:poppy
+    title: "Summoning"
+    text:
+      - "Have the <gold>Bad Omen</gold> effect and right-click an iron golem with Antimatter. The effect is consumed."
+      - ""
+      - "Without Bad Omen you get the normal meloGnorI."
+  - slot: 12
+    item: minecraft:iron_block
+    title: "Stats"
+    locked: true
+    text:
+      - "<red>250 HP</red>, 50 damage."
+      - ""
+      - "Only melee hurts it. Other damage types are rejected."
+  - slot: 14
+    item: minecraft:anvil
+    title: "Abilities"
+    locked: true
+    text:
+      - "<yellow>Launch:</yellow> every 5 seconds everyone within 32 blocks takes <red>50</red> magic damage and is thrown into the air."
+      - ""
+      - "<yellow>Too much damage:</yellow> a melee hit over 10 damage does nothing to it and heals it by the excess. Once it is full, the excess is reflected onto you instead. Keep each hit at 10 or less."
+      - ""
+      - "On smaller hits, 15% of the time it deals 20 extra damage to you, otherwise 25% of the time it teleports to you."
+  - slot: 16
+    item: minecraft:chest
+    title: "Drops"
+    locked: true
+    text:
+      - "<yellow>25%:</yellow> Null Blade."
+      - ""
+      - "Looting raises it. Also drops iron ingots and poppies."
+related:
+  - antimatter
+  - melognori
+  - null_blade
+  - hard_mode
+  - boss_spawning

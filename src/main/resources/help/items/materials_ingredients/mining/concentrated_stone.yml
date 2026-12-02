@@ -1,0 +1,23 @@
+entries:
+  - slot: 11
+    item: minecraft:stone
+    title: "How to Get"
+    text:
+      - "Very rare drop from mining Stone or Deepslate. Base chance is <gold>0.1%</gold> per block."
+      - ""
+      - "Only rolls while the pickaxe has Fortune. Each Fortune level adds 25% to the chance (Fortune III is 1.75x)."
+  - slot: 13
+    item: minecraft:enchanted_book
+    title: "Efficiency VI"
+    text:
+      - "Nine Concentrated Stone in a shapeless crafting recipe make an Efficiency VI book."
+  - slot: 15
+    item: minecraft:stone_sword
+    title: "Dark Claymore"
+    text:
+      - "The Dark Claymore recipe needs two Concentrated Stone, in the middle row on either side of the Stone Sword."
+related:
+  - efficiency
+  - dark_claymore
+  - fortune
+  - divans_pickaxe

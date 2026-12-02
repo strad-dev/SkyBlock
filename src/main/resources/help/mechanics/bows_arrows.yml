@@ -1,0 +1,39 @@
+entries:
+  - slot: 10
+    item: minecraft:arrow
+    title: "No Arrow Pickup"
+    text:
+      - "Arrows that miss cannot be picked up again. Tridents still can."
+  - slot: 12
+    item: minecraft:target
+    title: "Hit Box"
+    text:
+      - "Your arrows get the full hit margin from the moment they leave the bow. Vanilla shrinks it for the first few ticks, which made close shots miss."
+      - ""
+      - "Arrows never hit their own shooter."
+  - slot: 14
+    item: minecraft:bow
+    title: "Terminator"
+    text:
+      - "The Terminator needs no arrows. It fires 3 arrows 5 degrees apart, one shot every 0.2 seconds when you hold right click."
+      - ""
+      - "Each arrow pierces up to <green>5<gray> foes and is removed when it hits a block."
+      - ""
+      - "Base arrow damage is <red>2.5<gray>, plus 0.25 per Power level (Power VII adds 2)."
+  - slot: 16
+    item: minecraft:spectral_arrow
+    title: "Crits & Effects"
+    text:
+      - "Arrow damage numbers show as crits for full-draw bow shots, every crossbow shot and every Terminator arrow."
+      - ""
+      - "Tipped and spectral arrows still apply their effects. Tipped effects last one eighth of the normal time."
+  - slot: 22
+    item: minecraft:dragon_head
+    title: "Dragons"
+    text:
+      - "An arrow stops at the first dragon part it hits instead of piercing through."
+related:
+  - terminator
+  - combat_damage
+  - enchanting_anvils
+  - power

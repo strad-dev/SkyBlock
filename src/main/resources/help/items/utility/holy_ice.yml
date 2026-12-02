@@ -1,0 +1,17 @@
+entries:
+  - slot: 12
+    item: minecraft:crafting_table
+    title: "How to Get"
+    text:
+      - "Craft it with a Diamond in the middle, surrounded by 8 Packed Ice."
+  - slot: 14
+    item: minecraft:packed_ice
+    title: "How it Works"
+    text:
+      - "For 1 second you take only <green>25%</green> of the damage. It costs 20 mana and has a 3 second cooldown."
+      - ""
+      - "The window is short, so use it right before a big hit."
+related:
+  - mana_abilities
+  - defense_armor
+  - shields

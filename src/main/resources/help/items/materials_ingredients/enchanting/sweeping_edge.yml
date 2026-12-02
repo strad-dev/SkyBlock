@@ -1,0 +1,22 @@
+entries:
+  - slot: 10
+    item: minecraft:chest
+    title: "How to Get"
+    text:
+      - "Sweeping Edge IV books appear in loot chests, <gold>1%</gold> of them. There is no recipe."
+  - slot: 12
+    item: minecraft:iron_sword
+    title: "Sweep Damage"
+    text:
+      - "A melee hit also damages other mobs within 2 blocks of the target for <gold>12.5%</gold> of the hit per level. Level IV is 50%."
+      - ""
+      - "The sweep never hits you, and some mob types are skipped."
+  - slot: 14
+    item: minecraft:anvil
+    title: "Anvil Cost"
+    text:
+      - "Level IV costs a fixed <gold>15</gold> levels when combining."
+related:
+  - sharpness
+  - combat_damage
+  - enchanting_anvils

@@ -1,0 +1,42 @@
+entries:
+  - slot: 10
+    item: minecraft:dragon_breath
+    title: "Summoning"
+    text:
+      - "Have the <gold>Bad Omen</gold> effect and right-click an enderman with a Remnant of the Superior Dragon. The effect is consumed."
+      - ""
+      - "Without Bad Omen you get the normal Voidgloom Seraph."
+  - slot: 12
+    item: minecraft:ender_eye
+    title: "Stats"
+    locked: true
+    text:
+      - "<red>1666 HP</red>, fast, 55 damage. Always aggro on you."
+      - ""
+      - "When hit, 20% of the time it teleports next to you."
+  - slot: 14
+    item: minecraft:beacon
+    title: "Abilities"
+    locked: true
+    text:
+      - "<yellow>Dissonance:</yellow> every second, everyone within 16 blocks takes <red>30</red> magic damage."
+      - ""
+      - "<yellow>Yang Glyph:</yellow> below 1111 HP, every 30 seconds it places a beacon within 16 blocks and slows to a crawl. Mine the beacon within 10 seconds or it explodes for <red>1000</red> damage over 64 blocks."
+      - ""
+      - "<yellow>Spinning beams:</yellow> at 833 HP it is immune for 12 seconds while rotating beams sweep the area, 4 damage every half second on a hit. Staying more than 24 blocks away does not help, you take the same damage."
+  - slot: 16
+    item: minecraft:chest
+    title: "Drops"
+    locked: true
+    text:
+      - "<yellow>25%:</yellow> Judgement Core."
+      - "<yellow>50%:</yellow> Null Ovoid."
+      - ""
+      - "Looting raises both."
+related:
+  - remnant_of_the_superior_dragon
+  - voidgloom_seraph
+  - judgement_core
+  - null_ovoid
+  - hard_mode
+  - boss_spawning

@@ -1,0 +1,16 @@
+entries:
+  - slot: 12
+    item: minecraft:chest
+    title: "How to Get"
+    text:
+      - "It has no recipe and no drop. You can find it in the creative item menu and the PvP duel kit."
+  - slot: 14
+    item: minecraft:golden_apple
+    title: "How it Works"
+    text:
+      - "Right click costs <red>10%</red> of your max health, ignoring armor, and gives <red>+10%</red> damage for 5 seconds. The cooldown is 5 seconds."
+      - ""
+      - "The bonus applies to damage you deal in general, not just sword hits. You can't use it if your health is at or below the cost."
+related:
+  - combat_damage
+  - health_regeneration

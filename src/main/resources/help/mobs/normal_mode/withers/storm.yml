@@ -1,0 +1,41 @@
+entries:
+  - slot: 10
+    item: minecraft:wither_skeleton_skull
+    title: "Summoning"
+    text:
+      - "Build a Wither the vanilla way (soul sand or soul soil in a T with three Wither Skeleton Skulls). Each Wither becomes one of Maxor, Storm, Goldor or Necron, 25% each."
+      - ""
+      - "A player with Bad Omen in the world turns it into the Wither Lords fight instead. Skulls drop from the Highly Infuriated Wither Skeleton."
+  - slot: 12
+    item: minecraft:shield
+    title: "Stats"
+    locked: true
+    text:
+      - "<red>300 HP<gray>, a normal Wither's health. Immune to knockback."
+      - ""
+      - "It cannot be hurt while the Wither is still charging up after spawning."
+  - slot: 14
+    item: minecraft:lightning_rod
+    title: "Lightning"
+    locked: true
+    text:
+      - "Summoning it starts a thunderstorm. Ten seconds later lightning strikes every creature within 64 blocks for <red>6 damage<gray>."
+      - ""
+      - "Its skulls strike everything within 32 blocks of the skull for 6 damage, and each hit it lands has a 50% chance to add a 6 damage bolt on you."
+  - slot: 16
+    item: minecraft:chest
+    title: "Drops"
+    locked: true
+    text:
+      - "Always a Nether Star. The storm ends when it dies."
+      - ""
+      - "2.5% chance for Storm's Secrets, otherwise 7.5% for Implosion. Looting raises both."
+related:
+  - maxor
+  - goldor
+  - necron
+  - implosion
+  - storms_secrets
+  - wither_lords
+  - boss_spawning
+  - hard_mode

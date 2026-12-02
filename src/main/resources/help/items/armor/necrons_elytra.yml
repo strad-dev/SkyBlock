@@ -1,0 +1,23 @@
+entries:
+  - slot: 11
+    item: minecraft:crafting_table
+    title: "How to Get"
+    text:
+      - "Craft it with 6 Nether Stars, Necron's Secrets top middle, a Netherite Chestplate in the middle and an Elytra bottom middle."
+  - slot: 13
+    item: minecraft:elytra
+    title: "Switching Forms"
+    text:
+      - "Right-click it in your own inventory (with an empty cursor) to swap between Elytra and Chestplate."
+      - ""
+      - "Both forms have the same stats. The Elytra form lets you glide, the Chestplate form is plain armor."
+  - slot: 15
+    item: minecraft:firework_rocket
+    title: "Tips"
+    text:
+      - "It uses the chestplate slot, so you can't wear it together with the Primal Dragon Chestplate."
+related:
+  - necrons_secrets
+  - primal_dragon_chestplate
+  - wither_lords
+  - defense_armor

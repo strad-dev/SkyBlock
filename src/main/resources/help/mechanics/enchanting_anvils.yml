@@ -1,0 +1,46 @@
+entries:
+  - slot: 10
+    item: minecraft:anvil
+    title: "Anvil Rules"
+    text:
+      - "There is no Too Expensive limit and no prior-work penalty, so items can be combined forever. Costs have no cap."
+      - ""
+      - "The client draws Too Expensive for any cost of 40 or more, but the anvil still works. The real cost is sent to chat."
+  - slot: 12
+    item: minecraft:enchanted_book
+    title: "Over-Level Books"
+    text:
+      - "Combining two items never goes past the vanilla maximum, but a book above the maximum applies as is. Every conflict follows vanilla: the left item's enchant wins."
+      - ""
+      - "Over-level enchants cost extra. Sharpness and Power VI cost <green>20<gray> levels, VII <green>30<gray>. Smite and Bane VI <green>15<gray>, VII <green>25<gray>. Looting IV <green>30<gray>, V <green>50<gray>. Fortune IV <green>25<gray>. Protection V and Feather Falling V <green>10<gray>. Efficiency VI and Sweeping Edge IV <green>15<gray>."
+  - slot: 14
+    item: minecraft:chest
+    title: "Finding Books"
+    text:
+      - "Every generated chest has a <gold>6%<gray> chance of one extra book. Per chest: Protection V 1.5%, Sharpness VI 1%, Power VI 1%, Sweeping Edge IV 1%, Looting IV 0.5%, Fortune IV 0.5%, and the Enchantment Upgrader 0.5%."
+      - ""
+      - "A chest always rolls the same result on the same world."
+  - slot: 16
+    item: minecraft:crafting_table
+    title: "Crafting Books"
+    text:
+      - "Sharpness VII: 2 Sharpness VI books + an Enchantment Upgrader. Power VII and Looting V work the same from Power VI and Looting IV books."
+      - ""
+      - "Feather Falling V: 2 Feather Falling IV books + a Braided Feather. Efficiency VI: 9 Concentrated Stone."
+  - slot: 22
+    item: minecraft:enchanting_table
+    title: "Enchanting Table"
+    text:
+      - "Sharpness, Smite and Bane of Arthropods all stack on a weapon when combined at an anvil, but the table still rolls only one of them."
+      - ""
+      - "Custom gear enchants well: Hyperion, Claymore and custom armor have enchantability 30, the Terminator 20."
+related:
+  - enchantment_upgrader
+  - sharpness
+  - smite
+  - bane_of_arthropods
+  - power
+  - looting
+  - fortune
+  - protection
+  - feather_falling

@@ -1,0 +1,34 @@
+entries:
+  - slot: 10
+    item: minecraft:ender_pearl
+    title: "Summoning"
+    text:
+      - "Right-click any Enderman with a Corrupted Pearl. The item is used up and the Enderman becomes a Zealot, which targets you."
+      - ""
+      - "Corrupted Pearls drop from Endermen: about 3% outside the End, 0.5% in the End. With Bad Omen the Zealot Bruiser appears instead."
+  - slot: 12
+    item: minecraft:shield
+    title: "Stats"
+    locked: true
+    text:
+      - "<red>130 HP<gray>, <red>20 attack damage<gray>, fast (0.4 speed)."
+  - slot: 14
+    item: minecraft:ender_eye
+    title: "Dark Magic"
+    locked: true
+    text:
+      - "Each time you hit it, there is a 20% chance it drags you to its position and deals <red>12 damage<gray>."
+  - slot: 16
+    item: minecraft:chest
+    title: "Drops"
+    locked: true
+    text:
+      - "5% chance for a Tessellated Ender Pearl. Looting raises it."
+related:
+  - corrupted_pearl
+  - tessellated_ender_pearl
+  - zealot_bruiser
+  - voidgloom_seraph
+  - boss_spawning
+  - hard_mode
+  - drops_loot

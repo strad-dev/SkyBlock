@@ -1,0 +1,18 @@
+entries:
+  - slot: 12
+    item: minecraft:crafting_table
+    title: "How to Get"
+    text:
+      - "Dropped by a hard mode Ender Dragon at a 25% base chance. Looting raises it. Hard mode dragons also always drop a Dragon Egg and a Remnant of the Superior Dragon."
+  - slot: 14
+    item: minecraft:iron_ingot
+    title: "Uses"
+    text:
+      - "Goes in the top middle of the <gold>Primal Dragon Chestplate</gold> recipe, with 6 Null Ovoid, a Judgement Core and a Netherite Chestplate."
+related:
+  - primal_dragon_chestplate
+  - primal_dragon
+  - judgement_core
+  - null_ovoid
+  - superior_dragon
+  - hard_mode

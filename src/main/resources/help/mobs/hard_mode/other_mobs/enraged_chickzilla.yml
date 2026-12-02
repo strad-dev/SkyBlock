@@ -1,0 +1,36 @@
+entries:
+  - slot: 11
+    item: minecraft:egg
+    title: "Summoning"
+    text:
+      - "Have the <gold>Bad Omen</gold> effect and right-click a chicken with an Omega Egg. The effect is consumed."
+      - ""
+      - "Without Bad Omen you get the normal Chickzilla."
+  - slot: 13
+    item: minecraft:feather
+    title: "Stats"
+    locked: true
+    text:
+      - "<red>1000 HP</red>, four times normal size."
+  - slot: 15
+    item: minecraft:iron_sword
+    title: "Reflect"
+    locked: true
+    text:
+      - "Every hit you land on it is dealt back to you in full, the same amount, as melee damage."
+      - ""
+      - "Hit it only as hard as you can afford, and heal between hits."
+  - slot: 22
+    item: minecraft:chest
+    title: "Drops"
+    locked: true
+    text:
+      - "<yellow>25%:</yellow> Braided Feather."
+      - ""
+      - "Looting raises it. Also drops feathers and raw chicken."
+related:
+  - omega_egg
+  - chickzilla
+  - braided_feather
+  - hard_mode
+  - boss_spawning

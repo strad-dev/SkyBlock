@@ -1,0 +1,18 @@
+entries:
+  - slot: 12
+    item: minecraft:crafting_table
+    title: "How to Get"
+    text:
+      - "Craft it with 7 Diamonds, a Wand of Restoration in the middle and Revenant Viscera bottom middle."
+  - slot: 14
+    item: minecraft:golden_apple
+    title: "How it Works"
+    text:
+      - "It heals <red>1 HP</red> six times, once every 0.6 seconds: 6 HP in total, twice the Wand of Restoration."
+      - ""
+      - "It costs 10 mana. The cooldown is 5 seconds and is shared with the Wand of Restoration."
+related:
+  - wand_of_restoration
+  - revenant_viscera
+  - mana_abilities
+  - health_regeneration

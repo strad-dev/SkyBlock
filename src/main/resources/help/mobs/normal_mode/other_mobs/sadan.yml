@@ -1,0 +1,38 @@
+entries:
+  - slot: 10
+    item: minecraft:rotten_flesh
+    title: "Summoning"
+    text:
+      - "Right-click any Zombie with Giant Zombie Flesh. The item is used up and the Zombie becomes Sadan, which targets you and shows a boss bar."
+      - ""
+      - "Giant Zombie Flesh drops from Zombies, about 0.5%. With Bad Omen the hard mode Sadan appears instead."
+  - slot: 12
+    item: minecraft:shield
+    title: "Stats"
+    locked: true
+    text:
+      - "<red>400 HP<gray>, <red>24 attack damage<gray>, six times normal size, fast (0.5 speed). Immune to knockback."
+      - ""
+      - "He has negative armor and armor toughness, so defense does not protect him."
+  - slot: 14
+    item: minecraft:diamond_sword
+    title: "Retaliation"
+    locked: true
+    text:
+      - "Each time you hit him, there is a 25% chance he strikes back with one of these, each for <red>25 damage<gray>:"
+      - ""
+      - "Stomp (pushes you into the ground), Laser Eyes, a Sword swing, or boulders falling on your head. Laser Eyes and boulders are the most common."
+  - slot: 16
+    item: minecraft:chest
+    title: "Drops"
+    locked: true
+    text:
+      - "5% chance for a Remnant of the Giant's Sword. Looting raises it."
+related:
+  - giant_zombie_flesh
+  - remnant_of_the_giants_sword
+  - necromancers_brooch
+  - sadan_hard_mode
+  - boss_spawning
+  - hard_mode
+  - drops_loot

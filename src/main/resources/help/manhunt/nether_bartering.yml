@@ -1,0 +1,26 @@
+entries:
+  - slot: 11
+    item: minecraft:ender_pearl
+    title: "Ender Pearls"
+    text:
+      - "Barter results use the 1.16.1 table plus four newer items. Ender pearls drop <gold>4.7%<gray> of the time, in stacks of 4 to 8, as in 1.16.1."
+      - ""
+      - "Glowstone Dust returns, at <gold>3.8%<gray> in stacks of 5 to 12."
+  - slot: 13
+    item: minecraft:gold_ingot
+    title: "Other Results"
+    text:
+      - "Each barter gives one item. Most common at 7.6% each: obsidian, crying obsidian, soul sand, gravel, leather, nether bricks, blackstone, fire charges and spectral arrows."
+      - ""
+      - "Rare: Soul Speed book 0.9%, Soul Speed iron boots 1.5%, dried ghast 1.9%, iron nuggets 1.9%."
+  - slot: 15
+    item: minecraft:piglin_spawn_egg
+    title: "No Brutes"
+    text:
+      - "Piglin Brutes are replaced by Piglins, including ones already loaded when the match starts. The change is permanent and reset does not bring them back."
+      - ""
+      - "Their axes were too deadly for Speedrunners."
+related:
+  - rule_changes
+  - golden_manhunt_hyperion
+  - how_to_play

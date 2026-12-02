@@ -1,0 +1,40 @@
+entries:
+  - slot: 10
+    item: minecraft:iron_chestplate
+    title: "Armor Curve"
+    text:
+      - "Each armor point cuts <green>4%<gray> of damage up to 20 points: a full iron set (15) cuts 60%, diamond (20) cuts 80%."
+      - ""
+      - "Past 20 the returns shrink but never stop, so netherite (25) cuts 90%."
+  - slot: 12
+    item: minecraft:netherite_chestplate
+    title: "Armor Values"
+    text:
+      - "Iron is 3/5/5/2 (helmet to boots), diamond 4/7/6/3, netherite is diamond +1.25 per piece. Full sets are 15, 20 and 25."
+      - ""
+      - "Custom armor is netherite +0.75 per piece or +1.75 for Warden and Goldor. A plain elytra gives 3."
+      - ""
+      - "The armor bar shows 80% of your real value, so a full netherite set draws 10 icons."
+  - slot: 14
+    item: minecraft:enchanted_book
+    title: "Protection"
+    text:
+      - "Protection cuts <green>2.5%<gray> per level across all pieces, capped at 50%."
+      - ""
+      - "Fire, Blast and Projectile Protection cut <green>5%<gray> per level against that kind of hit, max level IV per piece, so a full IV set cuts 80%. It stacks with Protection."
+  - slot: 16
+    item: minecraft:golden_apple
+    title: "Resistance"
+    text:
+      - "Resistance cuts <green>20%<gray> per level, so level V makes you immune. It applies after armor and Protection."
+  - slot: 22
+    item: minecraft:anvil
+    title: "Breach"
+    text:
+      - "Some bosses have Breach. Each level cuts the extra protection your armor gives by <red>15%<gray>, so heavy armor loses more than light armor."
+related:
+  - combat_damage
+  - shields
+  - enchanting_anvils
+  - necrons_elytra
+  - warden_helmet

@@ -22,14 +22,14 @@ public class ZealotBrusier implements CustomMob {
 			throw new IllegalStateException("Uh oh!  Wrong mob type!");
 		}
 
-		String newName = "<gold><bold>﴾ <red><bold>Zealot Brusier<gold><bold> ﴿";
+		String newName = "<gold><bold>﴾ <red><bold>Zealot Bruiser<gold><bold> ﴿";
 		enderman.getAttribute(Attribute.MAX_HEALTH).setBaseValue(999.0);
 		enderman.setHealth(999.0);
 		enderman.getAttribute(Attribute.ATTACK_DAMAGE).setBaseValue(45.0);
 		enderman.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(0.5);
 		Utils.setupBoss(enderman, p, "ZealotBrusier", "HardMode");
-		p.sendMessage(Utils.msg("<red><bold>The Pearl corrupts the Enderman.  It has become a Zealot Brusier!"));
-		Bukkit.getLogger().info(p.getName() + " has summoned the Zealot Brusier!");
+		p.sendMessage(Utils.msg("<red><bold>The Pearl corrupts the Enderman.  It has become a Zealot Bruiser!"));
+		Bukkit.getLogger().info(p.getName() + " has summoned the Zealot Bruiser!");
 		p.playSound(p.getLocation(), Sound.ENTITY_WITHER_SPAWN, 1.0F, 1.0F);
 		return newName;
 	}
@@ -41,7 +41,7 @@ public class ZealotBrusier implements CustomMob {
 			if(random.nextDouble() < 0.2) {
 				damager.teleport(damagee);
 				CustomDamage.customMobs(entity1, damagee, 30, DamageType.MELEE);
-				damager.sendMessage(Utils.msg("<red><bold>The Zealot Brusier's Dark Magic has caused you to teleport to it!  It also deals 35 damage to you!"));
+				damager.sendMessage(Utils.msg("<red><bold>The Zealot Bruiser's Dark Magic has caused you to teleport to it!  It also deals 30 damage to you!"));
 			}
 		}
 		return true;

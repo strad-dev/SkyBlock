@@ -1,0 +1,60 @@
+entries:
+  - slot: 9
+    item: minecraft:rotten_flesh
+    title: "Summoning"
+    text:
+      - "Have the <gold>Bad Omen</gold> effect and right-click a zombie with Giant Zombie Flesh. The effect is consumed."
+      - ""
+      - "Without Bad Omen you get the normal Sadan."
+      - ""
+      - "He talks for 9 seconds, then the army appears."
+  - slot: 11
+    item: minecraft:husk_spawn_egg
+    title: "Terracotta Army"
+    locked: true
+    text:
+      - "Sadan is invisible and immune. His bar shows the army's combined HP."
+      - ""
+      - "Spawns around the players within 64 blocks: <yellow>4 Terracotta per player plus 16</yellow> (<red>300 HP</red>, 40 damage) and <yellow>1 Woke Golem per player plus 5</yellow> (<red>500 HP</red>, 60 damage)."
+      - ""
+      - "Kill them all to end the phase."
+  - slot: 13
+    item: minecraft:zombie_head
+    title: "Mutant Giants"
+    locked: true
+    text:
+      - "4 Mutant Giants: <red>800 HP</red>, huge, 60 damage, fast, negative armor. Each has one ability, starting 4 seconds apart and repeating every 16 seconds."
+      - ""
+      - "<yellow>Jolly Pink Giant:</yellow> a 5 by 5 field of anvils falls on the nearest player."
+      - "<yellow>Diamond Giant:</yellow> a <red>90</red> melee hit on the nearest player."
+      - "<yellow>Bigfoot:</yellow> <red>70</red> magic damage to everyone nearby."
+      - "<yellow>L.A.S.R.:</yellow> a beam on the nearest player, 8 damage every half second for 4 seconds."
+      - ""
+      - "Anvils do not hurt the giants."
+  - slot: 15
+    item: minecraft:netherite_sword
+    title: "Sadan"
+    locked: true
+    text:
+      - "<red>2000 HP</red>, huge, 94 damage, very fast, negative armor. He rises out of the floor, then fights with all four abilities at once, every 10 seconds."
+      - ""
+      - "<yellow>Jolly Pink:</yellow> 7 by 7 anvils, in two layers."
+      - "<yellow>Diamond:</yellow> <red>120</red>."
+      - "<yellow>Bigfoot:</yellow> <red>90</red>."
+      - "<yellow>L.A.S.R.:</yellow> 11 damage every 0.25 seconds for 2 seconds."
+  - slot: 17
+    item: minecraft:chest
+    title: "Drops"
+    locked: true
+    text:
+      - "<yellow>25%:</yellow> Remnant of the Giant's Sword."
+      - "<yellow>25%:</yellow> Necromancer's Brooch."
+      - ""
+      - "Looting raises both."
+related:
+  - giant_zombie_flesh
+  - sadan
+  - remnant_of_the_giants_sword
+  - necromancers_brooch
+  - hard_mode
+  - boss_spawning

@@ -1,0 +1,24 @@
+entries:
+  - slot: 11
+    item: minecraft:crafting_table
+    title: "How to Get"
+    text:
+      - "Craft it with 6 Null Ovoids in the side columns, Obsidian top middle, Purple Concrete in the middle and Purple Stained Glass bottom middle."
+  - slot: 13
+    item: minecraft:purple_concrete
+    title: "How it Works"
+    text:
+      - "Left click on a block up to 25 blocks away. Every mob within 10 blocks is pulled in over 0.5 seconds, then held at the rift for the rest of 3 seconds."
+      - ""
+      - "It costs 50 mana and has a 30 second cooldown."
+  - slot: 15
+    item: minecraft:wither_skeleton_skull
+    title: "Limits"
+    text:
+      - "Withers and Ender Dragons ignore it. Creative and spectator players are not pulled."
+      - ""
+      - "Good for grouping mobs before an area hit like the Hyperion's. Right click does nothing."
+related:
+  - null_ovoid
+  - hyperion
+  - mana_abilities

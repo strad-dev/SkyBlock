@@ -361,11 +361,13 @@ public class CustomDamage implements Listener {
 
 		blocks.onBlocked(nmsPlayer.level(), nmsPlayer);
 
-		if(!melee || !(damager instanceof LivingEntity attacker)) return;
+		if(melee && damager instanceof LivingEntity attacker) {
+			net.minecraft.world.entity.LivingEntity nmsAttacker = ((CraftLivingEntity) attacker).getHandle();
+			float seconds = nmsAttacker.getSecondsToDisableBlocking();
+			if(seconds > 0) blocks.disable(nmsPlayer.level(), nmsPlayer, seconds, blocking, nmsAttacker);
+		}
 
-		net.minecraft.world.entity.LivingEntity nmsAttacker = ((CraftLivingEntity) attacker).getHandle();
-		float seconds = nmsAttacker.getSecondsToDisableBlocking();
-		if(seconds > 0) blocks.disable(nmsPlayer.level(), nmsPlayer, seconds, blocking, nmsAttacker);
+		blocking.hurtAndBreak(1, nmsPlayer, nmsPlayer.getUsedItemHand());
 	}
 
 	/** Paper can turn player crits off per world. Then vanilla did not crit either, so both the strip in
@@ -941,6 +943,7 @@ public class CustomDamage implements Listener {
 			String dotColour = null;
 			if(numberFor != null) {
 				notePlayerHit(damagee, numberFor);
+				misc.BossHitters.record(damagee, numberFor);
 			} else if(damager == null && data.e != null && DOT_COLOURS.containsKey(data.e.getCause())) {
 				numberFor = recentPlayerHit(damagee);
 				dotColour = DOT_COLOURS.get(data.e.getCause());

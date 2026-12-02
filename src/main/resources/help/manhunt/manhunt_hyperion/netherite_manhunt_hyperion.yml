@@ -1,0 +1,26 @@
+entries:
+  - slot: 11
+    item: minecraft:netherite_sword
+    title: "How to Get"
+    text:
+      - "Craft the Diamond Manhunt Hyperion with 1 netherite sword, in any arrangement."
+      - ""
+      - "Enchantments on your Hyperion carry over."
+  - slot: 13
+    item: minecraft:enchanted_book
+    title: "Enchanting"
+    text:
+      - "Enchantability is 25, the best on the ladder."
+  - slot: 15
+    item: minecraft:lapis_lazuli
+    title: "Notes"
+    text:
+      - "This is the last rung. A real Hyperion is crafted with this sword as the base, plus Shadow Warp, Implosion, Wither Shield, Necron's Handle and 4 nether stars. The real one has no ability cooldown and a 2500 mana cap."
+related:
+  - diamond_manhunt_hyperion
+  - hyperion
+  - shadow_warp
+  - implosion
+  - wither_shield
+  - necrons_handle
+  - mana_death_rungs

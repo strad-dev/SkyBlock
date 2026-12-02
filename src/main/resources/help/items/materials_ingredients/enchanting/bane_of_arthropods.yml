@@ -1,0 +1,27 @@
+entries:
+  - slot: 10
+    item: minecraft:spider_eye
+    title: "How to Get"
+    text:
+      - "Dropped by Tarantula Broodfather (<gold>2%</gold>, Bane VI) and Primordial Broodfather (<gold>10%</gold>, Bane VII). Looting raises both."
+      - ""
+      - "There is no recipe and no chest source."
+  - slot: 12
+    item: minecraft:diamond_sword
+    title: "Damage"
+    text:
+      - "Extra damage against spiders and other arthropods, added on top of Sharpness: V = <gold>2.75</gold>, VI = <gold>3.3</gold>, VII = <gold>4</gold>."
+      - ""
+      - "Same numbers as Smite. Vanilla is 2.5 per level."
+  - slot: 14
+    item: minecraft:anvil
+    title: "Anvil Cost"
+    text:
+      - "Combining past level V costs a fixed number of levels: <gold>15</gold> for VI and <gold>25</gold> for VII."
+related:
+  - sharpness
+  - smite
+  - tarantula_broodfather
+  - primordial_broodfather
+  - combat_damage
+  - enchanting_anvils

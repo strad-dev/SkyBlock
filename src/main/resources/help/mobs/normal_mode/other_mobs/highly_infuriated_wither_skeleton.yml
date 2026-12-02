@@ -1,0 +1,28 @@
+entries:
+  - slot: 10
+    item: minecraft:wither_skeleton_skull
+    title: "Summoning"
+    text:
+      - "Right-click any Wither Skeleton with a Highly Infuriated Wither Skeleton Spawn Egg. The item is used up and the skeleton becomes the boss, teleporting to you."
+      - ""
+      - "The egg drops from Wither Skeletons, about 3%. It has no hard mode version."
+  - slot: 12
+    item: minecraft:shield
+    title: "Stats"
+    locked: true
+    text:
+      - "<red>100 HP<gray>. It wields a Netherite sword with Knockback II in each hand."
+  - slot: 14
+    item: minecraft:chest
+    title: "Drops"
+    locked: true
+    text:
+      - "Always a Wither Skeleton Skull, use these to build a Wither. Also coal and bones."
+related:
+  - highly_infuriated_wither_skeleton_spawn_egg
+  - maxor
+  - storm
+  - goldor
+  - necron
+  - boss_spawning
+  - drops_loot

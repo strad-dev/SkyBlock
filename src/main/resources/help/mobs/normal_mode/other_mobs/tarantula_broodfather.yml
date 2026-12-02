@@ -1,0 +1,36 @@
+entries:
+  - slot: 10
+    item: minecraft:spider_eye
+    title: "Summoning"
+    text:
+      - "Right-click any Spider with a Spider Relic. The item is used up and the Spider becomes the Tarantula Broodfather, which targets you."
+      - ""
+      - "Spider Relics drop from Spiders, about 3%. With Bad Omen the Primordial Broodfather appears instead."
+  - slot: 12
+    item: minecraft:shield
+    title: "Stats"
+    locked: true
+    text:
+      - "<red>100 HP<gray>, <red>10 attack damage<gray>, fast (0.5 speed)."
+  - slot: 14
+    item: minecraft:cobweb
+    title: "Evasion"
+    locked: true
+    text:
+      - "Every hit you land costs you <red>1 magic damage<gray>."
+      - ""
+      - "Hits over 5 damage are cut down to 5 plus a fifth of the rest, so big burst damage does not work. It usually teleports up to 12 blocks away after being hit."
+  - slot: 16
+    item: minecraft:chest
+    title: "Drops"
+    locked: true
+    text:
+      - "5% chance for Tarantula Silk, 2% for a Bane of Arthropods VI book. Looting raises both."
+related:
+  - spider_relic
+  - tarantula_silk
+  - bane_of_arthropods
+  - primordial_broodfather
+  - boss_spawning
+  - hard_mode
+  - drops_loot

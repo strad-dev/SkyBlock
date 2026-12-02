@@ -2,8 +2,8 @@ package mobs.hardmode.enderDragons;
 
 import listeners.CustomDamage;
 import listeners.DamageType;
+import misc.BossHitters;
 import misc.DamageData;
-import misc.Plugin;
 import misc.Random;
 import misc.Utils;
 import mobs.enderDragons.CustomDragon;
@@ -188,7 +188,7 @@ public class PrimalDragon implements CustomDragon {
 			}
 
 			Utils.playGlobalSound(Sound.UI_TOAST_CHALLENGE_COMPLETE);
-			Plugin.grantAdvancement("skyblock:defeat_primal_dragon", p);
+			BossHitters.grant("skyblock:defeat_primal_dragon", dragon, p);
 
 			dragon.addScoreboardTag("Dead");
 			dialogue("Centuries of training down the drain...");

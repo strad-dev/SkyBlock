@@ -1,0 +1,34 @@
+entries:
+  - slot: 11
+    item: minecraft:end_crystal
+    title: "Spawning"
+    text:
+      - "Appears in the End whenever an Ender Dragon spawns, for example when you respawn it with four End Crystals on the exit portal. Every new dragon becomes a random type: Superior 4%, otherwise one of the other seven equally (about 13.7% each)."
+      - ""
+      - "A player with Bad Omen nearby gets the Primal Dragon instead."
+  - slot: 13
+    item: minecraft:shield
+    title: "Stats"
+    locked: true
+    text:
+      - "<red>200 HP<gray>. It has no special abilities or stat changes, it fights like a plain Ender Dragon. Immune to knockback."
+      - ""
+      - "When it perches, 50 damage during that perch makes it take off again."
+  - slot: 15
+    item: minecraft:chest
+    title: "Drops"
+    locked: true
+    text:
+      - "2% chance for a Remnant of the Superior Dragon (Looting raises it)."
+      - ""
+      - "Its death releases a burst of 64000 XP."
+related:
+  - young_dragon
+  - old_dragon
+  - strong_dragon
+  - protector_dragon
+  - unstable_dragon
+  - holy_dragon
+  - superior_dragon
+  - primal_dragon
+  - remnant_of_the_superior_dragon

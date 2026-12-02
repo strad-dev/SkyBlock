@@ -1,0 +1,21 @@
+entries:
+  - slot: 12
+    item: minecraft:wither_skeleton_skull
+    title: "How to Get"
+    text:
+      - "It can't be crafted. The hard mode Wither King drops it on death, along with the secrets and other Wither Lord loot."
+      - ""
+      - "The drop is guaranteed on every kill."
+  - slot: 14
+    item: minecraft:golden_helmet
+    title: "Stats"
+    text:
+      - "A balanced helmet: good armor, extra damage, and no speed penalty."
+      - ""
+      - "Compare with the Warden Helmet, which has more armor but slows you down."
+related:
+  - wither_lords
+  - warden_helmet
+  - hard_mode
+  - defense_armor
+  - drops_loot

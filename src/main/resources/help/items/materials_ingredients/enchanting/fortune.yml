@@ -1,0 +1,31 @@
+entries:
+  - slot: 10
+    item: minecraft:chest
+    title: "How to Get"
+    text:
+      - "Fortune IV books appear in loot chests, <gold>0.5%</gold> of them. There is no recipe."
+  - slot: 12
+    item: minecraft:diamond_pickaxe
+    title: "Rare Ore Drops"
+    text:
+      - "Fortune is required for the rare mining drops (Concentrated Stone and the refined materials). Each level adds <gold>25%</gold> of the base chance, so Fortune IV is 2x."
+      - ""
+      - "Without Fortune these never drop."
+  - slot: 14
+    item: minecraft:netherite_pickaxe
+    title: "Divan's Pickaxe"
+    text:
+      - "On Divan's Pickaxe, Fortune also sets how many extra items ores give. Stone and Deepslate drop 2 cobble each."
+  - slot: 16
+    item: minecraft:anvil
+    title: "Anvil Cost"
+    text:
+      - "Level IV costs a fixed <gold>25</gold> levels when combining."
+related:
+  - divans_pickaxe
+  - concentrated_stone
+  - refined_diamond
+  - refined_netherite
+  - mining
+  - efficiency
+  - enchanting_anvils

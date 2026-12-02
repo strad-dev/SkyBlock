@@ -1,0 +1,37 @@
+entries:
+  - slot: 10
+    item: minecraft:dragon_egg
+    title: "Summoning"
+    text:
+      - "Right-click any Enderman with a Remnant of the Superior Dragon. The item is used up and the Enderman becomes the Voidgloom Seraph, which targets you."
+      - ""
+      - "The Remnant always drops from the Superior Dragon, and has a 2% chance from other dragons. With Bad Omen the Voidcrazed Seraph appears instead."
+  - slot: 12
+    item: minecraft:shield
+    title: "Stats"
+    locked: true
+    text:
+      - "<red>250 HP<gray>, <red>25 attack damage<gray>, fast (0.4 speed)."
+  - slot: 14
+    item: minecraft:ender_eye
+    title: "Dissonance"
+    locked: true
+    text:
+      - "Every second it hurts each player within 16 blocks for <red>15 magic damage<gray>, so staying away only helps at range."
+      - ""
+      - "When hit it has a 10% chance to teleport next to its attacker."
+  - slot: 16
+    item: minecraft:chest
+    title: "Drops"
+    locked: true
+    text:
+      - "5% chance for a Judgement Core, 10% for a Null Ovoid. Looting raises both."
+related:
+  - remnant_of_the_superior_dragon
+  - judgement_core
+  - null_ovoid
+  - voidcrazed_seraph
+  - superior_dragon
+  - boss_spawning
+  - hard_mode
+  - drops_loot

@@ -1,0 +1,17 @@
+entries:
+  - slot: 12
+    item: minecraft:crafting_table
+    title: "How to Get"
+    text:
+      - "Dropped by Sadan at 5% and by Sadan on hard mode (The Giant One) at 25% (base chances, Looting raises them)."
+  - slot: 14
+    item: minecraft:iron_ingot
+    title: "Uses"
+    text:
+      - "Goes in the bottom middle of the <gold>Dark Claymore</gold> recipe, with Storm's Secrets, 2 Concentrated Stone, a Stone Sword and 4 Nether Stars."
+related:
+  - sadan
+  - sadan_hard_mode
+  - dark_claymore
+  - storms_secrets
+  - concentrated_stone

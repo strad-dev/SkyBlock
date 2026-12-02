@@ -1,0 +1,23 @@
+entries:
+  - slot: 11
+    item: minecraft:iron_sword
+    title: "How to Get"
+    text:
+      - "Craft the Copper Manhunt Hyperion with 4 iron swords, or the Stone Manhunt Hyperion with 8 iron swords."
+      - ""
+      - "Enchantments on your Hyperion carry over."
+  - slot: 13
+    item: minecraft:enchanted_book
+    title: "Enchanting"
+    text:
+      - "Enchantability is 16."
+  - slot: 15
+    item: minecraft:lapis_lazuli
+    title: "Notes"
+    text:
+      - "A smelted iron sword gives nuggets in vanilla, but a Manhunt Hyperion never smelts. Iron swords are in village weaponsmith chests."
+related:
+  - copper_manhunt_hyperion
+  - stone_manhunt_hyperion
+  - golden_manhunt_hyperion
+  - speedrunner_hints

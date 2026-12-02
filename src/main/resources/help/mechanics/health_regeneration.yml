@@ -1,0 +1,23 @@
+entries:
+  - slot: 10
+    item: minecraft:cooked_beef
+    title: "Natural Regeneration"
+    text:
+      - "As in vanilla, you need 9 or more shanks of food to heal. Then you heal <red>1 HP<gray> (half a heart) every <green>4 seconds<gray>. Saturation does not speed it up like it does in vanilla."
+      - ""
+      - "Each heal costs a small amount of hunger."
+  - slot: 12
+    item: minecraft:glistering_melon_slice
+    title: "Other Healing"
+    text:
+      - "Only natural food healing is slowed. Regeneration potions, golden apples and the healing wands work normally."
+  - slot: 14
+    item: minecraft:iron_chestplate
+    title: "Staying Alive"
+    text:
+      - "Armor, Protection and Resistance cut damage taken, so heavy armor makes the slow regeneration matter less."
+related:
+  - defense_armor
+  - wand_of_restoration
+  - wand_of_atonement
+  - combat_damage

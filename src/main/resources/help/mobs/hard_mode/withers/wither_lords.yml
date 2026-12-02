@@ -1,0 +1,102 @@
+entries:
+  - slot: 9
+    item: minecraft:wither_skeleton_skull
+    title: "Starting the Fight"
+    text:
+      - "Have the <gold>Bad Omen</gold> effect and build a Wither with a player within 64 blocks. Bad Omen on any player in the world counts, and it is consumed."
+      - ""
+      - "The spawned Wither is removed and Maxor takes its place after 6 seconds. Only one Wither Lords fight can run at a time."
+      - ""
+      - "The fight is five bosses in a row: <yellow>Maxor, Storm, Goldor, Necron</yellow>, then the <yellow>Wither King</yellow>. Each appears 8 seconds after the last dies (16 seconds for the King). Everyone who hits any of them gets the advancement when the King falls."
+  - slot: 11
+    item: minecraft:end_crystal
+    title: "Maxor"
+    locked: true
+    text:
+      - "<red>800 HP</red>. Opens with a 50 damage blast (32 blocks). 2 Wither Guards (50 HP) every 15 seconds."
+      - ""
+      - "At <red>600</red> and <red>300 HP</red> he becomes immune and an Energy Crystal spawns within 16 blocks. Hit or right-click the crystal to pick it up, then hit or right-click Maxor with it. He takes the hit, a 10 damage blast goes off and he is vulnerable again."
+      - ""
+      - "Normal hits on him do nothing while the crystal is out."
+      - ""
+      - "<green>Drops:</green> 5% Maxor's Secrets, otherwise 15% Shadow Warp."
+  - slot: 13
+    item: minecraft:lightning_rod
+    title: "Storm"
+    locked: true
+    text:
+      - "<red>1000 HP</red>. Opens with a 50 damage blast. Starts immune for 20 seconds."
+      - ""
+      - "<yellow>Phase 1 (20 s, immune):</yellow> 3 wither skulls every 0.5 seconds, 24 block lightning (6 damage) every 3.25 seconds, 2 guards every 5 seconds. Ends in a <red>200</red> damage blast, 64 blocks."
+      - "<yellow>At 500 HP:</yellow> immune again for 20 seconds. Skulls every 0.35 seconds, 32 block lightning every 2 seconds, 3 guards every 4 seconds. Ends in a <red>300</red> damage blast."
+      - ""
+      - "While in those phases his hits deal +12 (+18 in the second) damage and strike lightning on you."
+      - "Outside them: lightning every 10 seconds, 2 guards every 15."
+      - ""
+      - "<green>Drops:</green> 5% Storm's Secrets, otherwise 15% Implosion."
+  - slot: 15
+    item: minecraft:gold_block
+    title: "Goldor"
+    locked: true
+    text:
+      - "<red>1200 HP</red>. Opens with a 50 damage blast. Never immune."
+      - ""
+      - "Every second he blasts everything within 6 blocks. The damage is <red>15</red> at full HP and rises with every 60 HP he loses, capped at <red>30</red> from 300 HP down."
+      - ""
+      - "<green>Drops:</green> 5% Goldor's Secrets, otherwise 15% Wither Shield."
+  - slot: 17
+    item: minecraft:netherite_sword
+    title: "Necron"
+    locked: true
+    text:
+      - "<red>1400 HP</red>. Opens with a 75 damage blast. His hits deal +6 damage."
+      - ""
+      - "At <red>1100</red> and <red>300 HP</red> he goes into a frenzy: blinds every player for 2 seconds, teleports, and is immune for 4 seconds while blasting once a second, 5 times. Radius 8 to 12 blocks, damage <red>48, 56, 64, 72, 80</red>."
+      - ""
+      - "Get out of range before the first blast."
+      - ""
+      - "<green>Drops:</green> 5% Necron's Secrets, otherwise 15% Necron's Handle."
+  - slot: 20
+    item: minecraft:nether_star
+    title: "Wither King"
+    locked: true
+    text:
+      - "<red>2000 HP</red>, double size, silent, with a 100 damage blast on arrival."
+      - ""
+      - "He is shielded by his henchmen: he cannot be hurt below <red>400 HP</red> per living henchman, so at first he cannot be hurt at all. Kill the henchmen to lower the floor."
+      - ""
+      - "Every <yellow>20 seconds plus 2 per living henchman</yellow> a countdown ends in a 48 block blast of <red>200</red> minus 20 per living henchman."
+      - ""
+      - "Wither Guards keep coming. More guards and more HP the fewer henchmen he has (up to 4 guards, 150 HP minus 10 per henchman)."
+  - slot: 22
+    item: minecraft:wither_skeleton_skull
+    title: "Henchmen and Guards"
+    locked: true
+    text:
+      - "Five henchmen (<red>666 HP</red>, larger, Sharpness VII), in random order: 2 after 2 seconds, then one each at 22, 42 and 62 seconds. Each explodes when killed (25 damage, 12 blocks)."
+      - ""
+      - "<yellow>Power:</yellow> its hits drop a TNT on you (10 damage)."
+      - "<yellow>Fire:</yellow> sets you on fire and fills the ground with flames."
+      - "<yellow>Ice:</yellow> its hit slows you for 10 seconds."
+      - "<yellow>Soul:</yellow> does not move, but teleports within 16 blocks of the King every 15 seconds."
+      - "<yellow>Martial Arts:</yellow> Knockback X."
+      - ""
+      - "Wither Guards are ordinary wither skeletons with a shield. Lords' guards have 50 HP."
+  - slot: 24
+    item: minecraft:chest
+    title: "Drops"
+    locked: true
+    text:
+      - "Each lord drops a Nether Star, and the secret item chances shown above are already doubled for hard mode."
+      - ""
+      - "The Wither King drops <green>all of them for sure</green>: the four Secrets, Shadow Warp, Implosion, Wither Shield, Necron's Handle and the Crown of the Wither King."
+related:
+  - maxor
+  - storm
+  - goldor
+  - necron
+  - crown_of_the_wither_king
+  - maxors_secrets
+  - necrons_handle
+  - hard_mode
+  - boss_spawning

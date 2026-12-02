@@ -1,0 +1,24 @@
+entries:
+  - slot: 11
+    item: minecraft:crafting_table
+    title: "How to Get"
+    text:
+      - "Craft it with 6 Null Ovoids around the edges, an Ancient Dragon Egg top middle, a Netherite Chestplate in the middle and a Judgement Core bottom middle."
+  - slot: 13
+    item: minecraft:dragon_egg
+    title: "Ingredients"
+    text:
+      - "The Egg, Core and Ovoids come from Ender Dragon fights. See each ingredient page for the source and chance."
+  - slot: 15
+    item: minecraft:elytra
+    title: "No Flying"
+    text:
+      - "It is a plain chestplate, so it takes the slot an Elytra would use."
+      - "It has the highest chestplate armor here. Use Necron's Elytra if you need to glide."
+related:
+  - ancient_dragon_egg
+  - judgement_core
+  - null_ovoid
+  - necrons_elytra
+  - primal_dragon
+  - defense_armor

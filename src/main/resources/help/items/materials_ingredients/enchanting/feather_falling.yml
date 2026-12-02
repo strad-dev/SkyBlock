@@ -1,0 +1,23 @@
+entries:
+  - slot: 11
+    item: minecraft:feather
+    title: "How to Get"
+    text:
+      - "Feather Falling V is crafted: two Feather Falling IV books plus a Braided Feather, shapeless."
+  - slot: 13
+    item: minecraft:iron_boots
+    title: "Fall Damage"
+    text:
+      - "Each level cuts fall damage by <gold>16%</gold> (IV = 64%, V = 80%). Damage never drops below 20% of the original."
+      - ""
+      - "Every fall also loses 1 damage before this applies, and a fall under 1 damage is ignored."
+  - slot: 15
+    item: minecraft:anvil
+    title: "Anvil Cost"
+    text:
+      - "Level V costs a fixed <gold>10</gold> levels when combining."
+related:
+  - braided_feather
+  - protection
+  - defense_armor
+  - enchanting_anvils

@@ -1,0 +1,41 @@
+entries:
+  - slot: 10
+    item: minecraft:iron_block
+    title: "Summoning"
+    text:
+      - "Right-click any Iron Golem with Antimatter. The item is used up and the golem becomes meloG norI, which targets you."
+      - ""
+      - "Antimatter drops from Iron Golems, about 2%. With Bad Omen the Obfuscated meloG norI appears instead."
+  - slot: 12
+    item: minecraft:shield
+    title: "Stats"
+    locked: true
+    text:
+      - "<red>50 HP<gray> and <red>25 attack damage<gray>."
+  - slot: 14
+    item: minecraft:anvil
+    title: "Anti-damage"
+    locked: true
+    text:
+      - "Only melee hurts it, and only hits of <red>5 damage or less<gray>. Any other damage does nothing."
+      - ""
+      - "A melee hit over 5 heals it by half of the excess instead. If that would pass full health, the overflow is reflected back at you."
+  - slot: 16
+    item: minecraft:ender_pearl
+    title: "Instability"
+    locked: true
+    text:
+      - "On a weak hit it has a 15% chance to hit you for <red>20 damage<gray>, or otherwise a 25% chance to teleport to you."
+  - slot: 22
+    item: minecraft:chest
+    title: "Drops"
+    locked: true
+    text:
+      - "5% chance for a Null Blade. Looting raises it."
+related:
+  - antimatter
+  - null_blade
+  - obfuscated_melognori
+  - boss_spawning
+  - hard_mode
+  - drops_loot

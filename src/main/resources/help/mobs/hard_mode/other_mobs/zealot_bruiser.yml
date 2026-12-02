@@ -1,0 +1,37 @@
+entries:
+  - slot: 11
+    item: minecraft:ender_pearl
+    title: "Summoning"
+    text:
+      - "Have the <gold>Bad Omen</gold> effect and right-click an enderman with a Corrupted Pearl. The effect is consumed."
+      - ""
+      - "Without Bad Omen you get the normal Zealot."
+      - ""
+      - "Zealot Bruisers also join the Primal Dragon fight, in a smaller version."
+  - slot: 13
+    item: minecraft:ender_eye
+    title: "Stats"
+    locked: true
+    text:
+      - "<red>999 HP</red>, fast, 45 damage."
+  - slot: 15
+    item: minecraft:purple_dye
+    title: "Dark Magic"
+    locked: true
+    text:
+      - "Each time you hit it there is a 20% chance it pulls you to it and deals <red>30</red> damage."
+  - slot: 22
+    item: minecraft:chest
+    title: "Drops"
+    locked: true
+    text:
+      - "<yellow>25%:</yellow> Tessellated Ender Pearl."
+      - ""
+      - "Looting raises it."
+related:
+  - corrupted_pearl
+  - zealot
+  - tessellated_ender_pearl
+  - primal_dragon
+  - hard_mode
+  - boss_spawning

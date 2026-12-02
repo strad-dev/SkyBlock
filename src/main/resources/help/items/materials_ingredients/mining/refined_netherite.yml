@@ -1,0 +1,30 @@
+entries:
+  - slot: 11
+    item: minecraft:ancient_debris
+    title: "How to Get"
+    text:
+      - "Rare drop from mining Ancient Debris. Base chance is <gold>1%</gold> per block."
+      - ""
+      - "Only rolls while the pickaxe has Fortune. Each Fortune level adds 25% to the chance (Fortune III is 1.75x)."
+  - slot: 13
+    item: minecraft:netherite_scrap
+    title: "Auto-smelt"
+    text:
+      - "With a pickaxe that can harvest it, Ancient Debris drops Netherite Scrap directly instead of the block. This stops you re-placing debris to farm the roll."
+      - ""
+      - "Silk Touch skips this and never rolls the refined drop. Divan's Pickaxe drops 2 scrap per block."
+  - slot: 15
+    item: minecraft:netherite_pickaxe
+    title: "Uses"
+    text:
+      - "One of the eight refined materials in the Divan's Pickaxe recipe. It goes in the bottom-middle slot."
+related:
+  - divans_pickaxe
+  - fortune
+  - refined_iron
+  - refined_gold
+  - refined_lapis
+  - refined_redstone
+  - refined_diamond
+  - refined_emerald
+  - divans_alloy

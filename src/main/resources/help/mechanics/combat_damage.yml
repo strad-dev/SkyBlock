@@ -1,0 +1,54 @@
+entries:
+  - slot: 9
+    item: minecraft:iron_sword
+    title: "Hit Rules"
+    text:
+      - "Damage is recalculated by the plugin, not vanilla. Health is shown in HP (1 heart = 2 HP)."
+      - ""
+      - "After a hit lands, the target ignores weaker hits for <green>0.45 seconds<gray>. A mob keeps a separate timer for each player hitting it. A player has one timer for all attackers: a bigger blow inside the window lands only the difference."
+  - slot: 11
+    item: minecraft:diamond_sword
+    title: "Critical Hits"
+    text:
+      - "A melee hit crits for <gold>x1.5<gray> damage when your swing is nearly fully charged and you are falling, so hit on the way down."
+      - ""
+      - "No crit while climbing, swimming or riding. The 1.5x applies to base damage and weapon enchantments, not to ability damage."
+  - slot: 13
+    item: minecraft:enchanted_book
+    title: "Strength & Enchants"
+    text:
+      - "Strength adds <red>+2<gray> melee damage per level, not vanilla's +3."
+      - ""
+      - "Sharpness adds <red>0.7<gray> per level, and level VII adds 5. Smite and Bane of Arthropods stack on top of Sharpness against their targets: Sharpness VII + Smite VII is +9 against undead. Smite VII alone is +4."
+  - slot: 15
+    item: minecraft:netherite_sword
+    title: "Sweeping Edge"
+    text:
+      - "A melee hit also damages every other creature within 2 blocks of the target for <red>12.5%<gray> of the hit's base damage per level."
+  - slot: 17
+    item: minecraft:feather
+    title: "Fall Damage"
+    text:
+      - "Fall damage is vanilla's minus 1, then reduced by armor effects and Feather Falling. Feather Falling cuts <green>16%<gray> per level, so level V leaves 20% of the damage. A result under 1 is dropped."
+      - ""
+      - "/stats shows your Max Safe Fall, the longest fall you survive at full health."
+  - slot: 21
+    item: minecraft:name_tag
+    title: "Damage Numbers"
+    text:
+      - "Hitting a mob or another player shows the final damage as a floating number. Normal hits are grey digits, crits are coloured with stars."
+      - ""
+      - "Fire, poison and wither ticks show in orange, dark green and black, credited to the last player who hit that mob within 10 seconds."
+  - slot: 23
+    item: minecraft:spyglass
+    title: "Your Stats"
+    text:
+      - "<yellow>/stats<gray> (or /eq) opens a menu with your damage, defense and fall figures. Click an item for a breakdown of where each number comes from."
+      - ""
+      - "Right-click Offensive Stats to show crit damage."
+related:
+  - defense_armor
+  - shields
+  - bows_arrows
+  - mana_abilities
+  - enchanting_anvils

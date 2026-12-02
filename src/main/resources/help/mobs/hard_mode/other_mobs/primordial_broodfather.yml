@@ -1,0 +1,43 @@
+entries:
+  - slot: 10
+    item: minecraft:spider_eye
+    title: "Summoning"
+    text:
+      - "Have the <gold>Bad Omen</gold> effect and right-click a spider with a Spider Relic. The effect is consumed."
+      - ""
+      - "Without Bad Omen you get the normal Tarantula Broodfather."
+  - slot: 12
+    item: minecraft:cobweb
+    title: "Stats and Abilities"
+    locked: true
+    text:
+      - "<red>200 HP</red>, very fast, 16 damage. Hitting it costs you 1 damage every time."
+      - ""
+      - "Any hit above 5 damage counts as 5 plus a tenth of the excess, so big hits are wasted. Every hit also teleports it up to 12 blocks."
+      - ""
+      - "At 100 HP it sits in webs, immune, for 10 seconds. Everyone within 32 blocks takes 1 damage every half second, 2 if within 3 blocks."
+  - slot: 14
+    item: minecraft:spider_spawn_egg
+    title: "Conjoined Brood"
+    locked: true
+    text:
+      - "When the Broodfather would die, it is replaced by a Conjoined Brood: <red>500 HP</red>, very fast, 35 damage, no special abilities."
+      - ""
+      - "Killing the Conjoined Brood ends the fight."
+  - slot: 16
+    item: minecraft:chest
+    title: "Drops"
+    locked: true
+    text:
+      - "Dropped by the Conjoined Brood:"
+      - "<yellow>25%:</yellow> Tarantula Silk."
+      - "<yellow>10%:</yellow> Bane of Arthropods VII book."
+      - ""
+      - "Looting raises both."
+related:
+  - spider_relic
+  - tarantula_broodfather
+  - tarantula_silk
+  - bane_of_arthropods
+  - hard_mode
+  - boss_spawning

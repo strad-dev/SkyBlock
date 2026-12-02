@@ -1,0 +1,23 @@
+entries:
+  - slot: 12
+    item: minecraft:diamond_ore
+    title: "How to Get"
+    text:
+      - "Rare drop from mining Diamond Ore or Deepslate Diamond Ore. Base chance is <gold>0.5%</gold> per ore."
+      - ""
+      - "Only rolls while the pickaxe has Fortune. Each Fortune level adds 25% to the chance (Fortune III is 1.75x)."
+  - slot: 14
+    item: minecraft:netherite_pickaxe
+    title: "Uses"
+    text:
+      - "One of the eight refined materials in the Divan's Pickaxe recipe. It goes in the top-left slot."
+related:
+  - divans_pickaxe
+  - fortune
+  - refined_iron
+  - refined_gold
+  - refined_lapis
+  - refined_redstone
+  - refined_emerald
+  - refined_netherite
+  - divans_alloy

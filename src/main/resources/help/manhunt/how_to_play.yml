@@ -1,0 +1,43 @@
+entries:
+  - slot: 10
+    item: minecraft:player_head
+    title: "Teams"
+    text:
+      - "A few <green>Speedrunners<gray> try to beat the game while everyone else, the <red>Hunters<gray>, tries to stop them."
+      - ""
+      - "Anyone not on the Speedrunner list is a Hunter, including players who join late."
+  - slot: 12
+    item: minecraft:command_block
+    title: "Commands"
+    text:
+      - "Operators run <yellow>/manhunt speedrunner add|remove <player><gray>, <yellow>/manhunt start<gray> and <yellow>/manhunt reset<gray>. Anyone can run <yellow>/manhunt teams<gray>."
+      - ""
+      - "Teams are saved. After <yellow>reset<gray> they stay, so a rematch is one <yellow>start<gray>."
+  - slot: 14
+    item: minecraft:stick
+    title: "The Kit"
+    text:
+      - "At the start everyone gets a Stick Hyperion, and Hunters also get a Manhunt Compass. Your mana is emptied."
+      - ""
+      - "A player who joins mid-match gets a kit once. Rejoining gives nothing, so losing a Hyperion costs you."
+  - slot: 16
+    item: minecraft:gold_ingot
+    title: "Climbing the Ladder"
+    text:
+      - "The Hyperion upgrades from Stick to Netherite by crafting it with swords, then becomes a real Hyperion. Each rung raises your damage, ability and mana."
+      - ""
+      - "The sword in your hotbar slot 1 and the compass in slot 2 are placed there for you after respawning."
+  - slot: 22
+    item: minecraft:barrier
+    title: "Ending a Match"
+    text:
+      - "<yellow>/manhunt reset<gray> takes back every Manhunt Hyperion and compass, and normal rules return (4 seconds per mana, 2500 cap)."
+      - ""
+      - "The plugin does not pick a winner."
+related:
+  - manhunt_hyperion
+  - manhunt_compass
+  - mana_death_rungs
+  - speedrunner_hints
+  - rule_changes
+  - nether_bartering

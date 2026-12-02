@@ -1,0 +1,23 @@
+entries:
+  - slot: 12
+    item: minecraft:wither_skeleton_skull
+    title: "How to Get"
+    text:
+      - "Dropped by Storm. If the 2.5% roll for Storm's Secrets fails, there is a 7.5% roll for Implosion. Hard mode doubles both chances, and Looting raises them."
+      - ""
+      - "The Wither King always drops one."
+  - slot: 14
+    item: minecraft:crafting_table
+    title: "Uses"
+    text:
+      - "Top middle of the <gold>Hyperion</gold> recipe, between Shadow Warp and Wither Shield. The rest is 4 Nether Stars, a Netherite Sword and Necron's Handle."
+related:
+  - storm
+  - wither_lords
+  - hyperion
+  - shadow_warp
+  - wither_shield
+  - necrons_handle
+  - storms_secrets
+  - hard_mode
+  - drops_loot

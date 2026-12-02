@@ -1,0 +1,25 @@
+entries:
+  - slot: 11
+    item: minecraft:crafting_table
+    title: "How to Get"
+    text:
+      - "Craft it with 3 Revenant Viscera on top, 2 Nether Stars on each side of the middle and bottom rows, Netherite Leggings in the middle and a Necromancer's Brooch bottom middle."
+  - slot: 13
+    item: minecraft:rotten_flesh
+    title: "Ingredients"
+    text:
+      - "Viscera drop from Revenant Horror (base 5%) and Atoned Horror (base 25%). Looting raises both."
+      - ""
+      - "The Brooch drops from the Giant."
+  - slot: 15
+    item: minecraft:netherite_leggings
+    title: "Stats"
+    text:
+      - "More attack damage than Goldor's Leggings, but less armor."
+related:
+  - revenant_viscera
+  - necromancers_brooch
+  - revenant_horror
+  - atoned_horror
+  - goldors_leggings
+  - defense_armor

@@ -1,0 +1,41 @@
+entries:
+  - slot: 10
+    item: minecraft:ominous_bottle
+    title: "Getting Bad Omen"
+    text:
+      - "Hard mode needs the Bad Omen effect. Kill a patrol captain (a pillager wearing a banner) outside a raid to get an Ominous Bottle, then drink it."
+      - ""
+      - "Bad Omen is used up when a boss spawns or is summoned."
+  - slot: 12
+    item: minecraft:wither_skeleton_skull
+    title: "Withers & Dragons"
+    text:
+      - "A Wither or Ender Dragon spawns in hard mode when a player has Bad Omen and some player is within 64 blocks of a Wither or 128 of a dragon. The nearest player is checked first, then everyone in that world."
+      - ""
+      - "A hard mode Wither starts the <red>Wither Lords<gray> fight. The Wither vanishes and Maxor appears 6 seconds later."
+      - ""
+      - "A hard mode dragon is the <light_purple>Primal Dragon<gray>."
+  - slot: 14
+    item: minecraft:zombie_spawn_egg
+    title: "Summon Items"
+    text:
+      - "Right click the mob with the summon item while you have Bad Omen. It becomes the hard form: Atoned Horror, Primordial Broodfather, Enraged Chickzilla, Zealot Bruiser, Obfuscated meloGnorI, Sadan (Hard Mode) or Voidcrazed Seraph."
+      - ""
+      - "The Highly Infuriated Wither Skeleton has no hard form, and Bad Omen is still used up."
+  - slot: 16
+    item: minecraft:nether_star
+    title: "Better Rewards"
+    text:
+      - "Hard mode Wither Lords have double the chance of Secrets and ingredient drops."
+      - ""
+      - "The Primal Dragon always drops a Dragon Egg and a Remnant of the Superior Dragon, with a 25% chance of an Ancient Dragon Egg."
+related:
+  - boss_spawning
+  - drops_loot
+  - wither_lords
+  - primal_dragon
+  - atoned_horror
+  - primordial_broodfather
+  - enraged_chickzilla
+  - zealot_bruiser
+  - voidcrazed_seraph

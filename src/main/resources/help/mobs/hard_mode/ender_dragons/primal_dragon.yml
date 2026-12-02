@@ -1,0 +1,79 @@
+entries:
+  - slot: 9
+    item: minecraft:end_crystal
+    title: "Summoning"
+    text:
+      - "Have the <gold>Bad Omen</gold> effect, then summon the Ender Dragon the vanilla way with end crystals. Any player in the End with Bad Omen counts, and the effect is consumed."
+      - ""
+      - "Without Bad Omen you get a normal dragon instead."
+      - ""
+      - "On spawn the Primal Dragon hovers over the centre of the island, immune, and talks for 12 seconds before the fight starts."
+  - slot: 11
+    item: minecraft:dragon_head
+    title: "Stats"
+    locked: true
+    text:
+      - "<red>1000 HP</red>. Knockback immune."
+      - ""
+      - "At 800, 600, 400 and 200 HP it stops at the centre of the island, becomes immune for a few seconds, then unleashes a blast over a 128 block radius: <red>50</red> at the start, then <red>100</red>, <red>150</red>, <red>200</red> and <red>300</red>. Damage that would carry it past a threshold is lost, it is set to exactly 800, 600, 400 or 200 HP."
+  - slot: 13
+    item: minecraft:shield
+    title: "Unfair!"
+    locked: true
+    text:
+      - "It takes only a fraction of your damage, and the fraction grows as its HP drops."
+      - ""
+      - "<yellow>Melee and most damage:</yellow> 90% above 800 HP, 80% to 600, 70% to 400, 60% to 200, 50% below."
+      - "<yellow>Terminator arrows and special ranged damage:</yellow> 25%, 20%, 16%, 12%, then 8%."
+      - "<yellow>Magic:</yellow> 90%, 75%, 50%, 33%, then 25%."
+      - ""
+      - "Melee is best at every stage, ranged is the worst."
+  - slot: 15
+    item: minecraft:fire_charge
+    title: "Phases"
+    locked: true
+    text:
+      - "<yellow>1000 to 800:</yellow> no extra attacks."
+      - "<yellow>800 to 600:</yellow> dragon fireballs aimed at the nearest player every 3 seconds."
+      - "<yellow>600 to 400:</yellow> fireballs every 2 seconds, and a TNT every 2 seconds under the dragon (25 damage, 1 second fuse, 8 block radius)."
+      - "<yellow>400 to 200:</yellow> fireballs and TNT every 1.5 seconds (TNT does 40). Zealots start arriving."
+      - "<yellow>Below 200:</yellow> fireballs every second, TNT every second (50), and a TNT on the nearest player every 2 seconds (40). Zealots and Zealot Bruisers, plus the Final Trick."
+      - ""
+      - "When the dragon perches on the portal it also drops fireballs on every player, and the TNT hits the portal spots instead. Hit it for 50 damage while perched and it takes off again."
+  - slot: 17
+    item: minecraft:ender_eye
+    title: "Final Trick"
+    locked: true
+    text:
+      - "Below 200 HP, every 30 seconds an end crystal spawns above the island and the dragon heals <green>10 HP</green>. The screen shows <yellow>IT'S A TRICK!</yellow>"
+      - ""
+      - "Destroy the crystals before they pile up."
+  - slot: 21
+    item: minecraft:ender_pearl
+    title: "Zealots"
+    locked: true
+    text:
+      - "From 400 HP the dragon calls in Zealots near the nearest player."
+      - ""
+      - "<yellow>400 to 200 HP:</yellow> 2 Zealots every 30 seconds."
+      - "<yellow>Below 200 HP:</yellow> 2 Zealots and 1 Zealot Bruiser every 20 seconds."
+      - ""
+      - "Zealot: <red>66 HP</red>, 15 damage. Zealot Bruiser: <red>133 HP</red>, 25 damage."
+  - slot: 23
+    item: minecraft:dragon_egg
+    title: "Drops"
+    locked: true
+    text:
+      - "<green>Guaranteed:</green> Dragon Egg and Remnant of the Superior Dragon."
+      - "<yellow>25%:</yellow> Ancient Dragon Egg."
+      - ""
+      - "Looting raises the Ancient Dragon Egg chance."
+related:
+  - superior_dragon
+  - remnant_of_the_superior_dragon
+  - ancient_dragon_egg
+  - primal_dragon_chestplate
+  - zealot
+  - zealot_bruiser
+  - hard_mode
+  - boss_spawning

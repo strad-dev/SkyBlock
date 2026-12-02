@@ -1,0 +1,29 @@
+entries:
+  - slot: 11
+    item: minecraft:egg
+    title: "Summoning"
+    text:
+      - "Right-click any Chicken with an Omega Egg. The item is used up and the Chicken becomes Chickzilla, which targets you."
+      - ""
+      - "Omega Eggs drop from Chickens, about 2%. With Bad Omen the Enraged Chickzilla appears instead."
+  - slot: 13
+    item: minecraft:shield
+    title: "Stats"
+    locked: true
+    text:
+      - "<red>500 HP<gray> and twice the normal size. Always an adult."
+      - ""
+      - "It reflects half of every melee hit back at you, so use ranged damage if you can."
+  - slot: 15
+    item: minecraft:chest
+    title: "Drops"
+    locked: true
+    text:
+      - "5% chance for a Braided Feather. Looting raises it."
+related:
+  - omega_egg
+  - braided_feather
+  - enraged_chickzilla
+  - boss_spawning
+  - hard_mode
+  - drops_loot

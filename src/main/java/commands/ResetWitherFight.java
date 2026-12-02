@@ -13,6 +13,7 @@ public class ResetWitherFight implements CommandExecutor {
 	public boolean onCommand(CommandSender commandSender, @NonNull Command command, @NonNull String s, String @NonNull [] strings) {
 		if(commandSender.isOp()) {
 			updateWitherLordFight(false);
+			misc.BossHitters.clearWitherLords();
 			commandSender.sendMessage(Utils.msg("Reset the status of the Wither Lords fight."));
 			return true;
 		} else {

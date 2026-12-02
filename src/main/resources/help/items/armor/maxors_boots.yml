@@ -1,0 +1,22 @@
+entries:
+  - slot: 11
+    item: minecraft:crafting_table
+    title: "How to Get"
+    text:
+      - "Craft it with 7 Nether Stars around the edge, Netherite Boots in the middle and Maxor's Secrets bottom middle."
+  - slot: 13
+    item: minecraft:sugar
+    title: "Speed"
+    text:
+      - "Doubles your movement speed (<green>+100%</green>)."
+  - slot: 15
+    item: minecraft:feather
+    title: "Falling"
+    text:
+      - "You also take 10% less fall damage."
+      - "It has the least armor of the set, so the speed is the point."
+related:
+  - maxors_secrets
+  - wither_lords
+  - warden_helmet
+  - defense_armor

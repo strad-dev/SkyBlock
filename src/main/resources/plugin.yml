@@ -23,6 +23,10 @@ commands:
     description: View your equipment and current speed.
     usage: /eq
     aliases: [stats]
+  skyblockhelp:
+    description: Browse every SkyBlock item, mob and mechanic.
+    usage: /skyblockhelp
+    aliases: [sbhelp, helpsb, helpskyblock]
   resetwitherfight:
     description: Resets the status of the Wither Lords boss fight.  Useful if the boss was /kill'ed or otherwise dead in an unintended way.
     usage: /resetwitherfight

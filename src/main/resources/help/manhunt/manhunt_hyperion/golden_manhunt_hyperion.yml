@@ -1,0 +1,22 @@
+entries:
+  - slot: 11
+    item: minecraft:golden_sword
+    title: "How to Get"
+    text:
+      - "Craft the Iron Manhunt Hyperion with 4 golden swords, in any arrangement."
+      - ""
+      - "Enchantments on your Hyperion carry over."
+  - slot: 13
+    item: minecraft:enchanted_book
+    title: "Enchanting"
+    text:
+      - "Enchantability is 18."
+  - slot: 15
+    item: minecraft:lapis_lazuli
+    title: "Notes"
+    text:
+      - "Ruined portal chests often hold golden swords and axes. Piglins do not trade swords."
+related:
+  - iron_manhunt_hyperion
+  - diamond_manhunt_hyperion
+  - nether_bartering
