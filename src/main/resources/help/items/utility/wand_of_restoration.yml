@@ -11,7 +11,3 @@ entries:
       - "It heals <red>1 HP</red> three times, right away, after 1.25 seconds and after 2.5 seconds: 3 HP in total."
       - ""
       - "It costs 10 mana. The cooldown is 5 seconds and is shared with the Wand of Atonement."
-related:
-  - wand_of_atonement
-  - mana_abilities
-  - health_regeneration

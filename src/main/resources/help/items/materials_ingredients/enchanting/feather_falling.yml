@@ -16,8 +16,3 @@ entries:
     title: "Anvil Cost"
     text:
       - "Level V costs a fixed <gold>10</gold> levels when combining."
-related:
-  - braided_feather
-  - protection
-  - defense_armor
-  - enchanting_anvils

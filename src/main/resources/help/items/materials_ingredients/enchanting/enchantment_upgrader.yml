@@ -16,10 +16,3 @@ entries:
     title: "Other Upgrades"
     text:
       - "Efficiency VI and Feather Falling V do not use the upgrader. See their pages."
-related:
-  - sharpness
-  - power
-  - looting
-  - efficiency
-  - feather_falling
-  - enchanting_anvils

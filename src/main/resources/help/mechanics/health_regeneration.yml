@@ -16,8 +16,3 @@ entries:
     title: "Staying Alive"
     text:
       - "Armor, Protection and Resistance cut damage taken, so heavy armor makes the slow regeneration matter less."
-related:
-  - defense_armor
-  - wand_of_restoration
-  - wand_of_atonement
-  - combat_damage

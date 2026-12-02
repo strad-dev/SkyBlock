@@ -26,12 +26,3 @@ entries:
     locked: true
     text:
       - "5% chance for a Judgement Core, 10% for a Null Ovoid. Looting raises both."
-related:
-  - remnant_of_the_superior_dragon
-  - judgement_core
-  - null_ovoid
-  - voidcrazed_seraph
-  - superior_dragon
-  - boss_spawning
-  - hard_mode
-  - drops_loot

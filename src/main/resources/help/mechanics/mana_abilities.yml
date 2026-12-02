@@ -34,12 +34,3 @@ entries:
     title: "Creative Mode"
     text:
       - "Abilities cost no Intelligence in creative mode. Cooldowns still apply."
-related:
-  - hyperion
-  - aspect_of_the_void
-  - gyrokinetic_wand
-  - holy_ice
-  - ice_spray_wand
-  - tactical_insertion
-  - wand_of_restoration
-  - mana_death_rungs

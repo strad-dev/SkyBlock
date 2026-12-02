@@ -28,11 +28,3 @@ entries:
     locked: true
     text:
       - "5% chance for a Remnant of the Giant's Sword. Looting raises it."
-related:
-  - giant_zombie_flesh
-  - remnant_of_the_giants_sword
-  - necromancers_brooch
-  - sadan_hard_mode
-  - boss_spawning
-  - hard_mode
-  - drops_loot

@@ -16,10 +16,3 @@ entries:
     title: "Ingredients"
     text:
       - "Concentrated Stone is a rare drop from mining stone. Storm's Secrets are a rare drop from Storm, and the hard mode Wither King always drops them."
-related:
-  - storms_secrets
-  - concentrated_stone
-  - remnant_of_the_giants_sword
-  - wither_lords
-  - combat_damage
-  - mining

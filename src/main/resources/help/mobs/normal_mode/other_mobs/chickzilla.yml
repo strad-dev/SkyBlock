@@ -20,10 +20,3 @@ entries:
     locked: true
     text:
       - "5% chance for a Braided Feather. Looting raises it."
-related:
-  - omega_egg
-  - braided_feather
-  - enraged_chickzilla
-  - boss_spawning
-  - hard_mode
-  - drops_loot

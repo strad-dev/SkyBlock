@@ -21,9 +21,3 @@ entries:
     title: "Anvil Cost"
     text:
       - "Combining past level V costs a fixed number of levels: <gold>20</gold> for VI and <gold>30</gold> for VII."
-related:
-  - enchantment_upgrader
-  - terminator
-  - sharpness
-  - bows_arrows
-  - enchanting_anvils

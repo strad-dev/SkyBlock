@@ -18,8 +18,3 @@ entries:
     title: "Anvil Cost"
     text:
       - "Combining past level III costs a fixed number of levels: <gold>30</gold> for IV and <gold>50</gold> for V."
-related:
-  - enchantment_upgrader
-  - drops_loot
-  - fortune
-  - enchanting_anvils

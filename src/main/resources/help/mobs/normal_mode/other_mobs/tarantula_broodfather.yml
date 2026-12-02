@@ -26,11 +26,3 @@ entries:
     locked: true
     text:
       - "5% chance for Tarantula Silk, 2% for a Bane of Arthropods VI book. Looting raises both."
-related:
-  - spider_relic
-  - tarantula_silk
-  - bane_of_arthropods
-  - primordial_broodfather
-  - boss_spawning
-  - hard_mode
-  - drops_loot

@@ -24,11 +24,3 @@ entries:
     locked: true
     text:
       - "5% chance for a Tessellated Ender Pearl. Looting raises it."
-related:
-  - corrupted_pearl
-  - tessellated_ender_pearl
-  - zealot_bruiser
-  - voidgloom_seraph
-  - boss_spawning
-  - hard_mode
-  - drops_loot

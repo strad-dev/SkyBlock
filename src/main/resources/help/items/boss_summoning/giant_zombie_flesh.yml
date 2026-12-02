@@ -19,11 +19,3 @@ entries:
     text:
       - "Normal: <green>Sadan</green>."
       - "Hard: <red>The Giant One (Sadan hard mode)</red>. Have Bad Omen when you use the item. It is consumed either way."
-related:
-  - sadan
-  - sadan_hard_mode
-  - remnant_of_the_giants_sword
-  - necromancers_brooch
-  - atoned_flesh
-  - hard_mode
-  - boss_spawning

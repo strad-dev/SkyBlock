@@ -18,7 +18,3 @@ entries:
       - "Sneak and right click to teleport onto the block you look at, up to 61 blocks away."
       - ""
       - "It fails if there is no block in range or if the 2 blocks above it are solid. Your view direction is kept."
-related:
-  - tessellated_ender_pearl
-  - mana_abilities
-  - hyperion

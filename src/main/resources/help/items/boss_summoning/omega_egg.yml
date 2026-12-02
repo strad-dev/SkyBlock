@@ -19,9 +19,3 @@ entries:
     text:
       - "Normal: <green>Chickzilla</green>."
       - "Hard: <red>Enraged Chickzilla</red>. Have Bad Omen when you use the item. It is consumed either way."
-related:
-  - chickzilla
-  - enraged_chickzilla
-  - braided_feather
-  - hard_mode
-  - boss_spawning

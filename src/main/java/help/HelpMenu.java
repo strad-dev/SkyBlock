@@ -1,5 +1,7 @@
 package help;
 
+import io.papermc.paper.datacomponent.DataComponentTypes;
+import io.papermc.paper.datacomponent.item.TooltipDisplay;
 import misc.MinecraftFont;
 import misc.Menus;
 import misc.Utils;
@@ -25,8 +27,6 @@ public class HelpMenu implements Listener {
 	private static final int HEADER = 4;
 	private static final int BODY_START = 9;
 	private static final int CATEGORY_BODY_SIZE = 36;
-	private static final int RELATED_START = 36;
-	private static final int RELATED_SIZE = 9;
 	private static final int PREVIOUS_PAGE = 45;
 	private static final int BACK = 48;
 	private static final int CLOSE = 49;
@@ -37,13 +37,11 @@ public class HelpMenu implements Listener {
 	private static final class Holder implements InventoryHolder {
 		private final Frame frame;
 		private final Deque<Frame> history;
-		private final List<HelpPage> related;
 		private Inventory inventory;
 
-		private Holder(Frame frame, Deque<Frame> history, List<HelpPage> related) {
+		private Holder(Frame frame, Deque<Frame> history) {
 			this.frame = frame;
 			this.history = history;
-			this.related = related;
 		}
 
 		@Override public Inventory getInventory() { return inventory; }
@@ -55,8 +53,7 @@ public class HelpMenu implements Listener {
 
 	private static void open(Player player, Frame frame, Deque<Frame> history) {
 		HelpPage page = frame.page();
-		List<HelpPage> related = page.isLeaf() ? HelpContent.related(page) : List.of();
-		Holder holder = new Holder(frame, history, related);
+		Holder holder = new Holder(frame, history);
 		Inventory gui = Bukkit.createInventory(holder, SIZE, Utils.msg("<dark_gray>" + page.title()));
 		holder.inventory = gui;
 
@@ -69,9 +66,8 @@ public class HelpMenu implements Listener {
 		if (page.isLeaf()) {
 			boolean unlocked = page.unlockedFor(player);
 			for (HelpContent.Entry entry : HelpContent.entries(page, frame.pageIndex())) {
-				gui.setItem(entry.slot(), entry(entry, unlocked));
+				gui.setItem(entry.slot(), entry(entry, unlocked, player));
 			}
-			for (int i = 0; i < related.size(); i++) gui.setItem(RELATED_START + i, related.get(i).icon().apply(player));
 		} else {
 			List<HelpPage> children = page.visibleChildren();
 			int start = frame.pageIndex() * CATEGORY_BODY_SIZE;
@@ -93,7 +89,7 @@ public class HelpMenu implements Listener {
 		return Math.max(1, (page.visibleChildren().size() + CATEGORY_BODY_SIZE - 1) / CATEGORY_BODY_SIZE);
 	}
 
-	private static ItemStack entry(HelpContent.Entry entry, boolean unlocked) {
+	private static ItemStack entry(HelpContent.Entry entry, boolean unlocked, Player player) {
 		List<Component> lore = new ArrayList<>();
 		if (entry.locked() && !unlocked) {
 			lore.add(Utils.mm("<red>Kill this boss first!"));
@@ -103,11 +99,14 @@ public class HelpMenu implements Listener {
 				else lore.addAll(MinecraftFont.wrapLore("<gray>" + paragraph));
 			}
 		}
-		ItemStack item = HelpPage.named(entry.item(), entry.title());
+		ItemStack item = HelpContent.icon(entry, player);
 		item.editMeta(meta -> {
 			meta.displayName(Utils.mm("<yellow>" + entry.title()));
 			meta.lore(lore);
 		});
+		item.setData(DataComponentTypes.TOOLTIP_DISPLAY, TooltipDisplay.tooltipDisplay().addHiddenComponents(
+				DataComponentTypes.ATTRIBUTE_MODIFIERS, DataComponentTypes.ENCHANTMENTS,
+				DataComponentTypes.STORED_ENCHANTMENTS, DataComponentTypes.UNBREAKABLE));
 		return item;
 	}
 
@@ -146,9 +145,6 @@ public class HelpMenu implements Listener {
 			open(player, new Frame(page, frame.pageIndex() - 1), holder.history);
 		} else if (slot == NEXT_PAGE && frame.pageIndex() + 1 < pageCount(page)) {
 			open(player, new Frame(page, frame.pageIndex() + 1), holder.history);
-		} else if (page.isLeaf() && slot >= RELATED_START && slot < RELATED_START + RELATED_SIZE) {
-			int index = slot - RELATED_START;
-			if (index < holder.related.size()) go(player, holder, holder.related.get(index));
 		} else if (!page.isLeaf() && slot >= BODY_START && slot < BODY_START + CATEGORY_BODY_SIZE) {
 			List<HelpPage> children = page.visibleChildren();
 			int index = start + slot - BODY_START;

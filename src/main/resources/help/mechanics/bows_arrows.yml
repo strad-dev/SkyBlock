@@ -32,8 +32,3 @@ entries:
     title: "Dragons"
     text:
       - "An arrow stops at the first dragon part it hits instead of piercing through."
-related:
-  - terminator
-  - combat_damage
-  - enchanting_anvils
-  - power

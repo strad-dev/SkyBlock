@@ -23,10 +23,3 @@ entries:
     title: "Smite and Bane"
     text:
       - "Smite and Bane of Arthropods stack on top of Sharpness against their targets."
-related:
-  - enchantment_upgrader
-  - smite
-  - bane_of_arthropods
-  - sweeping_edge
-  - combat_damage
-  - enchanting_anvils

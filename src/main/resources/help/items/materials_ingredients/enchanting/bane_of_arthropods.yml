@@ -18,10 +18,3 @@ entries:
     title: "Anvil Cost"
     text:
       - "Combining past level V costs a fixed number of levels: <gold>15</gold> for VI and <gold>25</gold> for VII."
-related:
-  - sharpness
-  - smite
-  - tarantula_broodfather
-  - primordial_broodfather
-  - combat_damage
-  - enchanting_anvils

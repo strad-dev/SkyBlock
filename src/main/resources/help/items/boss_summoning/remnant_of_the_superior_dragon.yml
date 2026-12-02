@@ -19,11 +19,3 @@ entries:
     text:
       - "Normal: <green>Voidgloom Seraph</green>."
       - "Hard: <red>Voidcrazed Seraph</red>. Have Bad Omen when you use the item. It is consumed either way."
-related:
-  - voidgloom_seraph
-  - voidcrazed_seraph
-  - superior_dragon
-  - judgement_core
-  - null_ovoid
-  - hard_mode
-  - boss_spawning

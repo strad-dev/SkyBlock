@@ -18,6 +18,3 @@ entries:
       - "Each blocked hit costs <gold>1<gray> durability, however hard the hit was. Unbreaking still helps."
       - ""
       - "Blocked hits do not knock the attacker back."
-related:
-  - combat_damage
-  - defense_armor

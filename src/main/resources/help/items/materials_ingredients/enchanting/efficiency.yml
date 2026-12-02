@@ -14,8 +14,3 @@ entries:
     title: "Anvil Cost"
     text:
       - "Combining a level VI book costs a fixed <gold>15</gold> levels."
-related:
-  - concentrated_stone
-  - fortune
-  - divans_pickaxe
-  - enchanting_anvils

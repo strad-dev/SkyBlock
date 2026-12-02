@@ -18,10 +18,3 @@ entries:
     title: "Anvil Cost"
     text:
       - "Combining past level V costs a fixed number of levels: <gold>15</gold> for VI and <gold>25</gold> for VII."
-related:
-  - sharpness
-  - bane_of_arthropods
-  - revenant_horror
-  - atoned_horror
-  - combat_damage
-  - enchanting_anvils

@@ -11,8 +11,3 @@ entries:
       - "It heals <red>1 HP</red> six times, once every 0.6 seconds: 6 HP in total, twice the Wand of Restoration."
       - ""
       - "It costs 10 mana. The cooldown is 5 seconds and is shared with the Wand of Restoration."
-related:
-  - wand_of_restoration
-  - revenant_viscera
-  - mana_abilities
-  - health_regeneration

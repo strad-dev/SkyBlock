@@ -11,7 +11,3 @@ entries:
       - "For 1 second you take only <green>25%</green> of the damage. It costs 20 mana and has a 3 second cooldown."
       - ""
       - "The window is short, so use it right before a big hit."
-related:
-  - mana_abilities
-  - defense_armor
-  - shields

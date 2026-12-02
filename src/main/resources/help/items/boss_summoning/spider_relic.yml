@@ -19,9 +19,3 @@ entries:
     text:
       - "Normal: <green>Tarantula Broodfather</green>."
       - "Hard: <red>Primordial Broodfather</red>. Have Bad Omen when you use the item. It is consumed either way."
-related:
-  - tarantula_broodfather
-  - primordial_broodfather
-  - tarantula_silk
-  - hard_mode
-  - boss_spawning

@@ -19,9 +19,3 @@ entries:
     text:
       - "Normal: <green>Zealot</green>."
       - "Hard: <red>Zealot Bruiser</red>. Have Bad Omen when you use the item. It is consumed either way."
-related:
-  - zealot
-  - zealot_bruiser
-  - tessellated_ender_pearl
-  - hard_mode
-  - boss_spawning

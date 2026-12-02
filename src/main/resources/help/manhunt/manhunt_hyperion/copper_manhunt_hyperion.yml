@@ -16,7 +16,3 @@ entries:
     title: "Notes"
     text:
       - "Copper is optional. Crafting the Stone Hyperion with 8 iron swords skips this rung."
-related:
-  - stone_manhunt_hyperion
-  - iron_manhunt_hyperion
-  - mana_death_rungs

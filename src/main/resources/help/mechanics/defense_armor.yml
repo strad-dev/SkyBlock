@@ -32,9 +32,3 @@ entries:
     title: "Breach"
     text:
       - "Some bosses have Breach. Each level cuts the extra protection your armor gives by <red>15%<gray>, so heavy armor loses more than light armor."
-related:
-  - combat_damage
-  - shields
-  - enchanting_anvils
-  - necrons_elytra
-  - warden_helmet

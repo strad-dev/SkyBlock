@@ -21,11 +21,3 @@ entries:
     title: "Anvil Cost"
     text:
       - "Level IV costs a fixed <gold>25</gold> levels when combining."
-related:
-  - divans_pickaxe
-  - concentrated_stone
-  - refined_diamond
-  - refined_netherite
-  - mining
-  - efficiency
-  - enchanting_anvils

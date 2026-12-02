@@ -11,13 +11,3 @@ entries:
     title: "Uses"
     text:
       - "One of the eight refined materials in the Divan's Pickaxe recipe. It goes in the middle-left slot, next to the pickaxe."
-related:
-  - divans_pickaxe
-  - fortune
-  - refined_iron
-  - refined_lapis
-  - refined_redstone
-  - refined_diamond
-  - refined_emerald
-  - refined_netherite
-  - divans_alloy

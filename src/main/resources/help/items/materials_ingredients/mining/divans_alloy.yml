@@ -11,12 +11,3 @@ entries:
     title: "Uses"
     text:
       - "Goes in the top-middle slot of the Divan's Pickaxe recipe, with the seven other refined materials and a Netherite Pickaxe."
-related:
-  - divans_pickaxe
-  - refined_iron
-  - refined_gold
-  - refined_lapis
-  - refined_redstone
-  - refined_diamond
-  - refined_emerald
-  - refined_netherite

@@ -24,11 +24,3 @@ entries:
     locked: true
     text:
       - "5% chance for Revenant Viscera, 2% for a Smite VI book. Looting raises both."
-related:
-  - atoned_flesh
-  - revenant_viscera
-  - smite
-  - atoned_horror
-  - boss_spawning
-  - hard_mode
-  - drops_loot

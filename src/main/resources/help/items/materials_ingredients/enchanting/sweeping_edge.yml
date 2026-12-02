@@ -16,7 +16,3 @@ entries:
     title: "Anvil Cost"
     text:
       - "Level IV costs a fixed <gold>15</gold> levels when combining."
-related:
-  - sharpness
-  - combat_damage
-  - enchanting_anvils

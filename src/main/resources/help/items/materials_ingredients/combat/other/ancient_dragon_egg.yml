@@ -9,10 +9,3 @@ entries:
     title: "Uses"
     text:
       - "Goes in the top middle of the <gold>Primal Dragon Chestplate</gold> recipe, with 6 Null Ovoid, a Judgement Core and a Netherite Chestplate."
-related:
-  - primal_dragon_chestplate
-  - primal_dragon
-  - judgement_core
-  - null_ovoid
-  - superior_dragon
-  - hard_mode

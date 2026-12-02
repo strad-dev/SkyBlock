@@ -20,7 +20,3 @@ entries:
       - "Piglin Brutes are replaced by Piglins, including ones already loaded when the match starts. The change is permanent and reset does not bring them back."
       - ""
       - "Their axes were too deadly for Speedrunners."
-related:
-  - rule_changes
-  - golden_manhunt_hyperion
-  - how_to_play

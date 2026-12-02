@@ -46,9 +46,3 @@ entries:
       - "<yellow>/stats<gray> (or /eq) opens a menu with your damage, defense and fall figures. Click an item for a breakdown of where each number comes from."
       - ""
       - "Right-click Offensive Stats to show crit damage."
-related:
-  - defense_armor
-  - shields
-  - bows_arrows
-  - mana_abilities
-  - enchanting_anvils

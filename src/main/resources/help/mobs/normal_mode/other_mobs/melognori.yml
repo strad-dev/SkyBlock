@@ -32,10 +32,3 @@ entries:
     locked: true
     text:
       - "5% chance for a Null Blade. Looting raises it."
-related:
-  - antimatter
-  - null_blade
-  - obfuscated_melognori
-  - boss_spawning
-  - hard_mode
-  - drops_loot

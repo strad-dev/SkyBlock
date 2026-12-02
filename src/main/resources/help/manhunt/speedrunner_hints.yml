@@ -27,7 +27,3 @@ entries:
       - "If the structure has more than one chest or barrel, the target one glows for every player within 32 blocks."
       - ""
       - "The glow ends once a Speedrunner opens it or it is broken."
-related:
-  - how_to_play
-  - manhunt_compass
-  - rule_changes

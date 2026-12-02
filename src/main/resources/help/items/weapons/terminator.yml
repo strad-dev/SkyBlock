@@ -24,11 +24,3 @@ entries:
     text:
       - "Power works, but enchantability is 20, so a level-30 table can reach Power V."
       - "Arrows vanish when they hit a block."
-related:
-  - judgement_core
-  - tessellated_ender_pearl
-  - null_blade
-  - braided_feather
-  - tarantula_silk
-  - bows_arrows
-  - enchanting_anvils
