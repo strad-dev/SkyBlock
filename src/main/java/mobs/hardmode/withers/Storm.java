@@ -53,7 +53,7 @@ public class Storm implements CustomWither {
 		wither.addScoreboardTag("Survival1");
 		wither.addScoreboardTag("Survival2Trigger");
 		wither.setPersistent(true);
-		wither.setRemoveWhenFarAway(false);
+		wither.setPersistenceRequired(true);
 		Utils.changeName(wither, name);
 
 		spawnGuards(wither);

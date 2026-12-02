@@ -49,7 +49,7 @@ public class Necron implements CustomWither {
 		wither.addScoreboardTag("1100Frenzy");
 		wither.addScoreboardTag("300Frenzy");
 		wither.setPersistent(true);
-		wither.setRemoveWhenFarAway(false);
+		wither.setPersistenceRequired(true);
 		Utils.changeName(wither, name);
 
 		return name;

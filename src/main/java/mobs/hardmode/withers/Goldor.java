@@ -41,7 +41,7 @@ public class Goldor implements CustomWither {
 		wither.addScoreboardTag("HardMode");
 		wither.addScoreboardTag("SkyblockBoss");
 		wither.setPersistent(true);
-		wither.setRemoveWhenFarAway(false);
+		wither.setPersistenceRequired(true);
 		Utils.changeName(wither, name);
 
 		damageAll(wither);

@@ -553,6 +553,13 @@ public class CustomDamage implements Listener {
 		return resistance == null ? 1 : Math.max(0.0, 1 - (resistance.getAmplifier() + 1) * 0.2);
 	}
 
+	// Arrow.doPostHurtEffects (protected); the cancelled hit skips it. Base potion included, tipped scale 1/8.
+	private static void arrowEffects(net.minecraft.world.entity.projectile.arrow.Arrow arrow, net.minecraft.world.entity.LivingEntity target) {
+		net.minecraft.world.entity.Entity source = arrow.getEffectSource();
+		float scale = arrow.getPickupItemStackOrigin().getOrDefault(DataComponents.POTION_DURATION_SCALE, 1F);
+		arrow.getPotionContents().forEachEffect(effect -> target.addEffect(effect, source, org.bukkit.event.entity.EntityPotionEffectEvent.Cause.ARROW), scale);
+	}
+
 	private static void handleTridentHit(Trident trident, DamageData data) {
 		ItemStack tridentItem = trident.getItemStack();
 		trident.setVelocity(new Vector(0, -0.1, 0)); // Small downward velocity to make it drop
@@ -596,8 +603,8 @@ public class CustomDamage implements Listener {
 				damagee.addPotionEffect(new PotionEffect(PotionEffectType.GLOWING, 200, 0));
 			}
 
-			if(projectile instanceof Arrow a && a.hasCustomEffects()) {
-				damagee.addPotionEffects(a.getCustomEffects());
+			if(projectile instanceof CraftArrow a) {
+				arrowEffects(a.getHandle(), ((CraftLivingEntity) damagee).getHandle());
 			}
 
 			if(projectile.getShooter() instanceof LivingEntity temp) {

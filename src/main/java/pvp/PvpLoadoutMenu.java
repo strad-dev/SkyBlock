@@ -166,7 +166,9 @@ public final class PvpLoadoutMenu implements CommandExecutor, Listener {
 						PLACE_ALL, PLACE_SOME, PLACE_ONE, SWAP_WITH_CURSOR,
 						HOTBAR_SWAP, HOTBAR_MOVE_AND_READD,
 						PICKUP_FROM_BUNDLE, PICKUP_ALL_INTO_BUNDLE, PICKUP_SOME_INTO_BUNDLE,
-						PLACE_FROM_BUNDLE, PLACE_ALL_INTO_BUNDLE, PLACE_SOME_INTO_BUNDLE -> { }
+						PLACE_FROM_BUNDLE, PLACE_ALL_INTO_BUNDLE, PLACE_SOME_INTO_BUNDLE -> {
+					if (p.getGameMode() == org.bukkit.GameMode.SPECTATOR) e.setCancelled(false);
+				}
 				default -> { e.setCancelled(true); return; }
 			}
 			if (placesCursor(e.getAction()) && refuseSecondTotem(p, holder.inv, e.getCursor(), e.getSlot(), -1)) {

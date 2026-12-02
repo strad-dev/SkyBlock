@@ -15,7 +15,7 @@ public class ArrowSounds implements Listener {
 		if(e.getDamager() instanceof AbstractArrow a && !(a instanceof Trident)) {
 			if(a.getShooter() instanceof Player p) {
 				p.playSound(p, Sound.ENTITY_ARROW_HIT_PLAYER, 0.75f, 0.79368752611448590621283707774885f);
-				if(e.getEntity() instanceof LivingEntity entity) {
+				if(e.getEntity() instanceof LivingEntity entity && !(entity instanceof Player)) {
 					CustomDamage.clearIFrames(entity, p);
 				}
 			}

@@ -86,7 +86,7 @@ public final class ManhuntPiglins {
 		if(!brute.isValid()) return;
 		Location where = brute.getLocation();
 		boolean immune = brute.isImmuneToZombification();
-		boolean staysPut = !brute.getRemoveWhenFarAway();
+		boolean staysPut = brute.isPersistenceRequired();
 		brute.remove();
 		replace(where, immune, staysPut);
 	}
@@ -97,7 +97,7 @@ public final class ManhuntPiglins {
 		if(world == null) return;
 		world.spawn(where, Piglin.class, CreatureSpawnEvent.SpawnReason.CUSTOM, piglin -> {
 			piglin.setImmuneToZombification(immune);
-			piglin.setRemoveWhenFarAway(!staysPut);
+			piglin.setPersistenceRequired(staysPut);
 		});
 	}
 

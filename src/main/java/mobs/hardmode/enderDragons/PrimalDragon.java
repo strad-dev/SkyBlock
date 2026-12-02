@@ -77,7 +77,7 @@ public class PrimalDragon implements CustomDragon {
 		dragon.addScoreboardTag("400Trigger");
 		dragon.addScoreboardTag("200Trigger");
 		dragon.setPersistent(true);
-		dragon.setRemoveWhenFarAway(false);
+		dragon.setPersistenceRequired(true);
 		dragon.setSilent(true);
 		Bukkit.getLogger().info("The Primal Dragon has been summoned!");
 

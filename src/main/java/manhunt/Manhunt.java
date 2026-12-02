@@ -343,6 +343,7 @@ public final class Manhunt {
 		LAST_IMPLOSION.clear();
 		STICK_HITS.clear();
 		restoreLocatorBar();
+		ManhuntHints.clear();
 		for(Player p : Bukkit.getOnlinePlayers()) {
 			removeManhuntItems(p, true, true);
 		}

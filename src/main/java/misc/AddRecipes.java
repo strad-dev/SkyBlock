@@ -47,7 +47,22 @@ public class AddRecipes {
 		allRecipes.add(new NamespacedKey(plugin, "featherFalling5"));
 		allRecipes.add(new NamespacedKey(plugin, "efficiency6"));
 		allRecipes.add(new NamespacedKey(plugin, "divanPickaxe"));
+		for(Recipe recipe : addRawBlockSmelting(plugin)) allRecipes.add(((Keyed) recipe).getKey());
 		return allRecipes;
+	}
+
+	public static List<Recipe> addRawBlockSmelting(Plugin plugin) {
+		List<Recipe> recipes = new ArrayList<>();
+		rawBlock(plugin, recipes, Material.RAW_IRON_BLOCK, Material.IRON_BLOCK, 0.7F);
+		rawBlock(plugin, recipes, Material.RAW_GOLD_BLOCK, Material.GOLD_BLOCK, 1.0F);
+		rawBlock(plugin, recipes, Material.RAW_COPPER_BLOCK, Material.COPPER_BLOCK, 0.7F);
+		return recipes;
+	}
+
+	private static void rawBlock(Plugin plugin, List<Recipe> recipes, Material raw, Material result, float oneItemExp) {
+		String name = raw.getKey().getKey();
+		recipes.add(new FurnaceRecipe(new NamespacedKey(plugin, name + "_smelting"), new ItemStack(result), raw, oneItemExp * 9, 400));
+		recipes.add(new BlastingRecipe(new NamespacedKey(plugin, name + "_blasting"), new ItemStack(result), raw, oneItemExp * 9, 200));
 	}
 
 	public static Recipe addScyllaRecipe(Plugin plugin) {

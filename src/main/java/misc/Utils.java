@@ -1060,7 +1060,7 @@ public class Utils {
 			e.addScoreboardTag(tag);
 		}
 		e.setPersistent(true);
-		e.setRemoveWhenFarAway(false);
+		e.setPersistenceRequired(true);
 	}
 
 	/**

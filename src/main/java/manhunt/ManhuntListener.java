@@ -5,16 +5,21 @@ import misc.AddRecipes;
 import misc.Plugin;
 import misc.Utils;
 import org.bukkit.Keyed;
+import org.bukkit.block.Furnace;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.PiglinBrute;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.BlockCookEvent;
 import org.bukkit.event.entity.CreatureSpawnEvent;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.entity.PiglinBarterEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.inventory.FurnaceBurnEvent;
+import org.bukkit.event.inventory.InventoryOpenEvent;
 import org.bukkit.event.inventory.PrepareItemCraftEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
@@ -135,6 +140,11 @@ public class ManhuntListener implements Listener {
 	 * their compass), then puts the Hyperion in slot 0 and the compass in slot 1. A tick late: the inventory isn't
 	 * settled during the event, and overflow would drop at the death spot.
 	 */
+	@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+	public void onInventoryOpen(InventoryOpenEvent e) {
+		if(e.getPlayer() instanceof Player p) ManhuntHints.opened(p, e.getInventory());
+	}
+
 	@EventHandler
 	public void onPlayerRespawn(PlayerRespawnEvent e) {
 		Player p = e.getPlayer();
@@ -144,6 +154,23 @@ public class ManhuntListener implements Listener {
 				Manhunt.arrangeKit(p);
 			}
 		}, 1);
+	}
+
+	/**
+	 * The Stick and Wood rungs are vanilla fuel and Iron/Gold smelt into nuggets; either is a rung gone. A rung in
+	 * the input also keeps the furnace unlit, so it doesn't burn fuel on a smelt that's always cancelled.
+	 */
+	@EventHandler(ignoreCancelled = true)
+	public void onFurnaceBurn(FurnaceBurnEvent e) {
+		if(ManhuntTier.of(e.getFuel()) != null
+				|| e.getBlock().getState(false) instanceof Furnace furnace && ManhuntTier.of(furnace.getInventory().getSmelting()) != null) {
+			e.setCancelled(true);
+		}
+	}
+
+	@EventHandler(ignoreCancelled = true)
+	public void onCook(BlockCookEvent e) {
+		if(ManhuntTier.of(e.getSource()) != null) e.setCancelled(true);
 	}
 
 	/** 1.16.1 table plus four later entries. See {@link ManhuntPiglins#reroll}. */
@@ -158,7 +185,7 @@ public class ManhuntListener implements Listener {
 	public void onCreatureSpawn(CreatureSpawnEvent e) {
 		if(!Manhunt.active() || !(e.getEntity() instanceof PiglinBrute brute)) return;
 		e.setCancelled(true);
-		ManhuntPiglins.replace(e.getLocation(), brute.isImmuneToZombification(), !brute.getRemoveWhenFarAway());
+		ManhuntPiglins.replace(e.getLocation(), brute.isImmuneToZombification(), brute.isPersistenceRequired());
 	}
 
 	/**

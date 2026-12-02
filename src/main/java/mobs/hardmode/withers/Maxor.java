@@ -48,7 +48,7 @@ public class Maxor implements CustomWither {
 		wither.addScoreboardTag("600Crystal");
 		wither.addScoreboardTag("300Crystal");
 		wither.setPersistent(true);
-		wither.setRemoveWhenFarAway(false);
+		wither.setPersistenceRequired(true);
 		Utils.changeName(wither, name);
 
 		Utils.scheduleTask(() -> spawnGuards(wither), 300);

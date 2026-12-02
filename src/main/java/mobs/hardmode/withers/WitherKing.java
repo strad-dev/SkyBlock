@@ -60,7 +60,7 @@ public class WitherKing implements CustomWither {
 		wither.addScoreboardTag("SoulUndefeated");
 		wither.addScoreboardTag("MartialUndefeated");
 		wither.setPersistent(true);
-		wither.setRemoveWhenFarAway(false);
+		wither.setPersistenceRequired(true);
 		wither.setAI(false);
 		wither.setSilent(true);
 		teleport(wither, 0, false);

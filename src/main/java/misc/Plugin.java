@@ -39,6 +39,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.inventory.Recipe;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scoreboard.Criteria;
 import org.bukkit.scoreboard.Score;
@@ -132,6 +133,7 @@ public class Plugin extends JavaPlugin implements Listener {
 		if(chatEnabled) getServer().getPluginManager().registerEvents(new CommandInterceptor(), this);
 		getServer().getPluginManager().registerEvents(this, this);
 
+		for(Recipe recipe : AddRecipes.addRawBlockSmelting(this)) getServer().addRecipe(recipe);
 		getServer().addRecipe(AddRecipes.addScyllaRecipe(this));
 		getServer().addRecipe(AddRecipes.addClaymoreRecipe(this));
 		getServer().addRecipe(AddRecipes.addTermRecipe(this));
