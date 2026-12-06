@@ -121,9 +121,9 @@ public class CustomMining implements Listener {
 		World world = l.getWorld();
 		ItemStack itemInHand = p.getInventory().getItemInMainHand();
 		Random random = Random.of(world);
-		if(itemInHand.hasItemMeta() && itemInHand.getItemMeta().hasEnchant(Enchantment.FORTUNE)) {
-			boolean dropDouble = Utils.firstLorePlain(itemInHand).contains("skyblock/combat/divan_pickaxe");
-			int fortune = itemInHand.getItemMeta().getEnchantLevel(Enchantment.FORTUNE);
+		if(!itemInHand.containsEnchantment(Enchantment.SILK_TOUCH)) {
+			boolean dropDouble = isDivanPickaxe(itemInHand);
+			int fortune = itemInHand.getEnchantmentLevel(Enchantment.FORTUNE);
 
 			double fortuneMulti;
 			switch(fortune) {
@@ -249,8 +249,6 @@ public class CustomMining implements Listener {
 					}
 				}
 			}
-		} else if(b.getType() == Material.ANCIENT_DEBRIS) {
-			autoSmeltDebris(e, itemInHand);
 		}
 	}
 

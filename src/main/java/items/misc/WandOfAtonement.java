@@ -73,7 +73,7 @@ public class WandOfAtonement implements AbilityItem {
 				}
 			}, i);
 		}
-		p.playSound(p, Sound.ENTITY_ZOMBIE_VILLAGER_CONVERTED, 1.0F, 1.0F);
+		p.getWorld().playSound(p, Sound.ENTITY_ZOMBIE_VILLAGER_CONVERTED, org.bukkit.SoundCategory.PLAYERS, 1.0F, 1.0F);
 		return true;
 	}
 

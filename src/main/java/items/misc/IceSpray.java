@@ -27,7 +27,7 @@ import java.util.List;
 import static listeners.CustomDamage.customMobs;
 
 public class IceSpray implements AbilityItem {
-	private static final int MANA_COST = 8;
+	private static final int MANA_COST = 6;
 	private static final String COOLDOWN_TAG = "IceSprayCooldown";
 	private static final int COOLDOWN = 100;
 	/** Burst damage; slow and {@code IceSprayed} tag length. */
@@ -36,7 +36,7 @@ public class IceSpray implements AbilityItem {
 	public static final long SLOW_TICKS = 101L;
 	/** Damage a frozen enemy takes and deals. Read by {@link listeners.CustomDamage#calculateFinalDamage} and the lore. */
 	public static final double DAMAGE_TAKEN_BONUS = 1.1;
-	public static final double DAMAGE_DEALT_PENALTY = 0.85;
+	public static final double DAMAGE_DEALT_PENALTY = 0.90;
 
 	public static ItemStack getItem() {
 		ItemStack iceSpray = new ItemStack(Material.STICK);

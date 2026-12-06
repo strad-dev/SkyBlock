@@ -59,10 +59,10 @@ public final class DuelKit {
 		String n = m.name();
 
 		if (n.endsWith("_SWORD")) {
-			// Force Sharpness VII (overrides Smite/Bane), plus the sword set.
-			item.removeEnchantment(Enchantment.SMITE);
-			item.removeEnchantment(Enchantment.BANE_OF_ARTHROPODS);
+			// Sharpness, Smite and Bane VII (they stack here), plus the sword set.
 			item.addUnsafeEnchantment(Enchantment.SHARPNESS, 7);
+			item.addUnsafeEnchantment(Enchantment.SMITE, 7);
+			item.addUnsafeEnchantment(Enchantment.BANE_OF_ARTHROPODS, 7);
 			item.addUnsafeEnchantment(Enchantment.SWEEPING_EDGE, 4);
 			item.addUnsafeEnchantment(Enchantment.FIRE_ASPECT, 2);
 			item.addUnsafeEnchantment(Enchantment.KNOCKBACK, 2);

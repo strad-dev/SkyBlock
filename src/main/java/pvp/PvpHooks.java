@@ -59,6 +59,42 @@ public final class PvpHooks {
 		return listener != null && listener.inSafezone(p);
 	}
 
+	/** In a duel, countdown included. For other plugins (read reflectively). */
+	public static boolean inDuel(Player p) {
+		return listener != null && listener.inDuel(p);
+	}
+
+	/** In a duel past FIGHT. For other plugins (read reflectively). */
+	public static boolean duelArmed(Player p) {
+		return listener != null && listener.duelArmed(p);
+	}
+
+	public static double duelDamageDealt(Player p) {
+		return listener == null ? -1 : listener.duelDamageDealt(p);
+	}
+
+	public static boolean spectatingDuel(Player p) {
+		return listener != null && listener.spectatingDuel(p);
+	}
+
+	public static boolean duelQueued(Player p) {
+		return listener != null && listener.duelQueued(p);
+	}
+
+	public static int freeDuelArenas() {
+		return listener == null ? -1 : listener.freeDuelArenas();
+	}
+
+	/** /stats' armor figure: share of damage left after {@code armor} points. For other plugins (read reflectively). */
+	public static double armorTakenMultiplier(double armor) {
+		return listeners.CustomDamage.armorMultiplier(armor);
+	}
+
+	/** /stats' Damage figure for {@code weapon} with what {@code p} wears now. For other plugins (read reflectively). */
+	public static double meleeDamage(Player p, org.bukkit.inventory.ItemStack weapon) {
+		return misc.Utils.meleeDamageWith(p, weapon);
+	}
+
 	/** Mana spent on an ability; counted only in PvP combat. */
 	public static void trackMana(Player p, int amount) {
 		if (listener != null) listener.trackMana(p, amount);

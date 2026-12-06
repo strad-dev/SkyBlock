@@ -38,6 +38,10 @@ public class JoinArenaCommand implements CommandExecutor {
 			return true;
 		}
 		if (command.getName().equalsIgnoreCase("leavearena")) {
+			if (!inArena(p)) {
+				p.sendMessage(Utils.msg("<red>You're not in the arena."));
+				return true;
+			}
 			p.teleport(returnLocation(p));
 			origins.remove(p.getUniqueId());
 			p.sendMessage(Utils.msg("<gray>Left the arena."));
@@ -48,14 +52,19 @@ public class JoinArenaCommand implements CommandExecutor {
 			return true;
 		}
 		Location spawn = cfg.ffaSpawn();
-		if (spawn == null) {
-			p.sendMessage(Utils.msg("<red>The Free-For-All arena isn't configured yet."));
+		if (inArena(p)) {
+			p.sendMessage(Utils.msg("<red>You're already in the arena."));
 			return true;
 		}
 		origins.put(p.getUniqueId(), p.getLocation().clone());
 		p.teleport(spawn);
 		p.sendMessage(Utils.msg("<green>Welcome to the Free-For-All arena.  Good luck!"));
 		return true;
+	}
+
+	private boolean inArena(Player p) {
+		Region bounds = cfg.ffaBounds();
+		return bounds != null && bounds.contains(p.getLocation());
 	}
 
 	/** First valid of: original spot, respawn point, world spawn. */

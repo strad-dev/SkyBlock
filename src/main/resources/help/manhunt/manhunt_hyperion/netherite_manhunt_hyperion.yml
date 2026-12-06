@@ -2,7 +2,7 @@ entries:
   - slot: 15
     item: minecraft:crafting_table
     title: "Crafting Recipe"
-  - slot: 23
+  - slot: 32
     item: minecraft:netherite_sword
   - slot: 33
     link: diamond_manhunt_hyperion

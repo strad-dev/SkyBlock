@@ -21,7 +21,10 @@ import java.util.UUID;
 import java.util.WeakHashMap;
 
 public class OldRegen implements Listener {
-	private final Map<UUID, Long> healTimes = new WeakHashMap<>();
+	/** Server tick of each player's last natural heal. Ticks, not wall-clock ms: same 4s at 20 TPS, and still one heal
+	 *  per 80 ticks under /tick sprint (ms gave ~no regen per tick there) or lag, as 1.8's own food timer did. */
+	private final Map<UUID, Integer> healTicks = new WeakHashMap<>();
+	private static final int HEAL_INTERVAL_TICKS = 80;
 
 	@EventHandler
 	public void onEntityRegainHealth(EntityRegainHealthEvent e) {
@@ -42,11 +45,11 @@ public class OldRegen implements Listener {
 		UUID playerId = p.getUniqueId();
 		e.setCancelled(true);
 		float previousExhaustion = p.getExhaustion();
-		long currentTime = System.currentTimeMillis();
-		boolean hasLastHealTime = healTimes.containsKey(playerId);
-		long lastHealTime = healTimes.computeIfAbsent(playerId, id -> currentTime);
+		int currentTick = org.bukkit.Bukkit.getCurrentTick();
+		boolean hasLastHealTime = healTicks.containsKey(playerId);
+		int lastHealTick = healTicks.computeIfAbsent(playerId, id -> currentTick);
 
-		if(hasLastHealTime && currentTime - lastHealTime <= 3990) {
+		if(hasLastHealTime && currentTick - lastHealTick < HEAL_INTERVAL_TICKS) {
 			Utils.scheduleTask(() -> p.setExhaustion(previousExhaustion), 1L);
 			return;
 		}
@@ -57,7 +60,7 @@ public class OldRegen implements Listener {
 		if(playerHealth < maxHealth) {
 			p.setHealth(clamp(playerHealth + 1, 0.0, maxHealth));
 			pvp.PvpHooks.trackHeal(p, 1);
-			healTimes.put(playerId, currentTime);
+			healTicks.put(playerId, currentTick);
 		}
 
 		final float exhaustionToApply = 3;
@@ -70,7 +73,7 @@ public class OldRegen implements Listener {
 
 	@EventHandler
 	public void onPlayerQuit(PlayerQuitEvent e) {
-		healTimes.remove(e.getPlayer().getUniqueId());
+		healTicks.remove(e.getPlayer().getUniqueId());
 	}
 
 	public static double clamp(double value, double min, double max) {

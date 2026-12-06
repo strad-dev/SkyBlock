@@ -125,6 +125,18 @@ public class StatsCommand implements CommandExecutor, TabCompleter {
 			modes.removeIf(m -> !m.startsWith(prefix));
 			return modes;
 		}
+		if (command.getName().equalsIgnoreCase("pvpstats") && args.length == 1) {
+			String prefix = args[0].toLowerCase(Locale.ROOT);
+			PvpStats.Data data = PvpJson.load(cfg.statsFile(), PvpStats.Data.class, new PvpStats.Data());
+			List<String> names = new ArrayList<>();
+			if (data.players != null) {
+				for (PvpStats.Entry e : data.players.values()) {
+					if (e.name != null && e.name.toLowerCase(Locale.ROOT).startsWith(prefix)) names.add(e.name);
+				}
+			}
+			names.sort(String.CASE_INSENSITIVE_ORDER);
+			return names;
+		}
 		return List.of();
 	}
 

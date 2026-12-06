@@ -2,6 +2,7 @@ package pvp;
 
 import misc.Plugin;
 import misc.Utils;
+import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.title.Title;
@@ -14,7 +15,9 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
+import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.scoreboard.Score;
+import org.bukkit.util.Vector;
 
 import java.time.Duration;
 import java.util.*;
@@ -22,12 +25,14 @@ import java.util.*;
 /**
  * 1v1 duel lifecycle on top of CustomDamage (no damage listener of its own; driven through {@link PvpHooks}).
  * Invites, network force-pair, arena + countdown, win on would-be death with no death screen, intelligence
- * swap, stats, return home.
+ * swap, stats, return home, spectators.
  */
 public class DuelManager {
 	// Resistance V = fully immune under CustomDamage (20% per level).
 	private static final int MAX_RESISTANCE = 4;
 	private static final int RETURN_DELAY_TICKS = 100;  // 5s
+	/** {@code duel start ... --fast} (the network's bot training): no countdown, this much grace after. */
+	private static final int FAST_RETURN_DELAY_TICKS = 20;
 	private static final long INVITE_TIMEOUT_TICKS = 1200L; // 60s
 
 	private final JavaPlugin plugin;
@@ -40,11 +45,13 @@ public class DuelManager {
 	private final Map<UUID, Integer> inviteTokens = new HashMap<>(); // target -> token, so a stale timeout can't cancel a newer request
 	private int inviteCounter = 0;
 	// Quit mid-duel: return-home (5s later) skips offline players, so move them out on next join instead.
-	private final Set<UUID> strandedInArena = new HashSet<>();
-	// Single arena, one duel at a time. Pairs accepting while busy wait here (FIFO). arenaOccupied stays true
-	// through the post-match grace (until both are sent home) so the next pair never spawns on top of them.
+	private final Map<UUID, Location> strandedInArena = new HashMap<>();
+	// One duel per arena. Pairs accepting while every arena is busy wait here (FIFO). An arena stays busy through
+	// the post-match grace (until both are sent home) so the next pair never spawns on top of them.
 	private final Deque<Queued> queue = new ArrayDeque<>();
-	private boolean arenaOccupied = false;
+	private final Set<String> busyArenas = new HashSet<>();
+	private final Map<UUID, Spectator> spectators = new HashMap<>();
+	private BukkitTask spectateTask;
 
 	public DuelManager(JavaPlugin plugin, PvpConfig cfg, PvpStats stats, PvpLoadouts loadouts) {
 		this.plugin = plugin;
@@ -196,6 +203,11 @@ public class DuelManager {
 
 	// ===== match =====
 	public void start(Player a, Player b) {
+		start(a, b, false);
+	}
+
+	/** {@code fast}: arm at once with no countdown, and free the arena 1s after the end instead of 5s. */
+	public void start(Player a, Player b, boolean fast) {
 		if (notEnabled(a)) return;
 		if (inDuel(a.getUniqueId()) || inDuel(b.getUniqueId())) {
 			a.sendMessage(Utils.msg("<red>One of you is already in a duel"));
@@ -205,32 +217,36 @@ public class DuelManager {
 			a.sendMessage(Utils.msg("<red>One of you is already waiting in the duel queue"));
 			return;
 		}
-		if (cfg.duelSpawn(0) == null || cfg.duelSpawn(1) == null) {
+		List<DuelArena> arenas = cfg.duelArenas();
+		if (arenas.isEmpty()) {
 			a.sendMessage(Utils.msg("<red>The duel arena isn't configured yet"));
 			return;
 		}
-		// Arena busy (or still clearing out): queue this pair; they start when it frees.
-		if (arenaOccupied) {
-			queue.addLast(new Queued(a.getUniqueId(), b.getUniqueId()));
-			Component msg = Utils.msg("<yellow>The duel arena is busy - you're <white>#<n></white> in the queue. You'll be sent in automatically when it's free.  <gray><click:run_command:'/duel leave'>(<red><u>leave queue</u></red>)</click>",
+		// Every arena busy (or still clearing out): queue this pair; they start when one frees.
+		DuelArena arena = freeArena(arenas);
+		if (arena == null) {
+			queue.addLast(new Queued(a.getUniqueId(), b.getUniqueId(), fast));
+			Component msg = Utils.msg("<yellow>Every duel arena is busy - you're <white>#<n></white> in the queue. You'll be sent in automatically when it's free.  <gray><click:run_command:'/duel leave'>(<red><u>leave queue</u></red>)</click>",
 					Placeholder.unparsed("n", String.valueOf(queue.size())));
 			a.sendMessage(msg);
 			b.sendMessage(msg);
 			return;
 		}
-		begin(a, b);
+		begin(a, b, fast, arena);
 	}
 
-	/** Place a pair in the free arena and run the countdown. */
-	private void begin(Player a, Player b) {
-		Location sa = cfg.duelSpawn(0);
-		Location sb = cfg.duelSpawn(1);
-		if (sa == null || sb == null) {
-			a.sendMessage(Utils.msg("<red>The duel arena isn't configured yet"));
-			return;
-		}
-		arenaOccupied = true;
-		Duel d = new Duel(a.getUniqueId(), b.getUniqueId(), a.getLocation().clone(), b.getLocation().clone());
+	private DuelArena freeArena(List<DuelArena> arenas) {
+		for (DuelArena arena : arenas) if (!busyArenas.contains(arena.name())) return arena;
+		return null;
+	}
+
+	/** Place a pair in a free arena and run the countdown. */
+	private void begin(Player a, Player b, boolean fast, DuelArena arena) {
+		stopSpectating(a, "dueling");
+		stopSpectating(b, "dueling");
+		busyArenas.add(arena.name());
+		Duel d = new Duel(a.getUniqueId(), b.getUniqueId(), a.getLocation().clone(), b.getLocation().clone(), arena);
+		d.fast = fast;
 		// Stash real intelligence, hunger, saturation: the duel runs fixed values and restores these at the end.
 		d.intelA = readIntelligence(a);
 		d.intelB = readIntelligence(b);
@@ -247,8 +263,8 @@ public class DuelManager {
 		d.gmB = b.getGameMode();
 		byPlayer.put(a.getUniqueId(), d);
 		byPlayer.put(b.getUniqueId(), d);
-		prepare(a, sa);
-		prepare(b, sb);
+		prepare(a, arena.spawnA());
+		prepare(b, arena.spawnB());
 		// Intelligence, saturation and corner snap happen when the countdown ends (snapToCorner).
 		runCountdown(d, a.getUniqueId(), b.getUniqueId());
 	}
@@ -268,7 +284,7 @@ public class DuelManager {
 	}
 
 	private void runCountdown(Duel d, UUID aId, UUID bId) {
-		final int[] left = {Math.max(1, cfg.duelCountdown())};
+		final int[] left = {d.fast ? 0 : Math.max(1, cfg.duelCountdown())};
 		Bukkit.getScheduler().runTaskTimer(plugin, task -> {
 			Player a = Bukkit.getPlayer(aId);
 			Player b = Bukkit.getPlayer(bId);
@@ -292,8 +308,8 @@ public class DuelManager {
 			} else {
 				// Snap back to corners, drop immunity, top off, start.
 				d.armed = true;
-				snapToCorner(a, cfg.duelSpawn(0));
-				snapToCorner(b, cfg.duelSpawn(1));
+				snapToCorner(a, d.arena.spawnA());
+				snapToCorner(b, d.arena.spawnB());
 				Component fight = Utils.msg("<green><bold>FIGHT!");
 				Title fightTitle = Title.title(fight, Component.empty(),
 						Title.Times.times(Duration.ZERO, Duration.ofMillis(800), Duration.ofMillis(200)));
@@ -318,8 +334,15 @@ public class DuelManager {
 		setIntelligence(p, cfg.duelIntelligence());
 	}
 
-	// ===== queue (single arena, FIFO) =====
-	private boolean isQueued(UUID id) {
+	// ===== queue (FIFO, first free arena) =====
+	public int freeArenas() {
+		if (!queue.isEmpty()) return 0;
+		int free = 0;
+		for (DuelArena arena : cfg.duelArenas()) if (!busyArenas.contains(arena.name())) free++;
+		return free;
+	}
+
+	boolean isQueued(UUID id) {
 		for (Queued q : queue) if (q.a.equals(id) || q.b.equals(id)) return true;
 		return false;
 	}
@@ -343,9 +366,12 @@ public class DuelManager {
 		return false;
 	}
 
-	/** Arena cleared: start the next queued pair, skipping offline ones. */
+	/** An arena cleared: start queued pairs while arenas are free, skipping offline ones. */
 	private void pumpQueue() {
+		boolean started = false;
 		while (!queue.isEmpty()) {
+			DuelArena arena = freeArena(cfg.duelArenas());
+			if (arena == null) break;
 			Queued q = queue.pollFirst();
 			Player a = Bukkit.getPlayer(q.a);
 			Player b = Bukkit.getPlayer(q.b);
@@ -358,10 +384,10 @@ public class DuelManager {
 			Component go = Utils.msg("<green>The arena is free - your duel is starting!");
 			a.sendMessage(go);
 			b.sendMessage(go);
-			begin(a, b);
-			announcePositions();
-			return;
+			begin(a, b, q.fast, arena);
+			started = true;
 		}
+		if (started) announcePositions();
 	}
 
 	/** Re-tell each waiting pair their queue position. */
@@ -385,28 +411,35 @@ public class DuelManager {
 	}
 
 	public void handleQuit(Player p) {
+		if (stopSpectating(p, "quit")) return;
 		if (removeFromQueue(p.getUniqueId())) return; // only queued, not fighting
 		Duel d = byPlayer.get(p.getUniqueId());
 		if (d == null) return;
 		// Quitting forfeits. finishPlayer restores the quitter's inventory/intel/food before they leave so their
 		// real state is what gets saved.
+		Location prev = d.a.equals(p.getUniqueId()) ? d.prevA : d.prevB;
 		end(d, Bukkit.getPlayer(d.other(p.getUniqueId())), p, true);
-		strandedInArena.add(p.getUniqueId());
+		// Home now, while still online: the delayed returnHome would find them gone.
+		returnHome(p, prev);
+		strandedInArena.put(p.getUniqueId(), prev != null ? prev : p.getWorld().getSpawnLocation());
 	}
 
 	/**
-	 * Quit mid-duel: on rejoin move them out of the sealed arena (FFA safezone, else world spawn). Duel and
-	 * inventory were already handled on quit. Network sends them to the lobby anyway, so standalone only.
+	 * Quit mid-duel: if they still rejoin inside the sealed arena, send them to where they were before the duel.
+	 * Network sends them to the lobby anyway, so standalone only.
 	 */
 	public void restoreOnJoin(Player p) {
-		if (!strandedInArena.remove(p.getUniqueId())) return;
-		Location safe = cfg.ffaSpawn();
-		if (safe == null) safe = p.getWorld().getSpawnLocation();
-		p.teleport(safe);
+		Location prev = strandedInArena.remove(p.getUniqueId());
+		if (prev == null) return;
+		if (cfg.duelArenas().isEmpty() || cfg.inDuelArena(p.getLocation())) p.teleport(prev);
 	}
 
 	/** /duel leave: forfeit. */
 	public boolean leave(Player p) {
+		if (stopSpectating(p, "left")) {
+			p.sendMessage(Utils.msg("<yellow>You stopped spectating"));
+			return true;
+		}
 		if (removeFromQueue(p.getUniqueId())) {
 			p.sendMessage(Utils.msg("<yellow>You left the duel queue"));
 			return true;
@@ -491,6 +524,7 @@ public class DuelManager {
 		final UUID aId = d.a, bId = d.b;
 		final Location prevA = d.prevA, prevB = d.prevB;
 		Bukkit.getScheduler().runTaskLater(plugin, () -> {
+			stopSpectators(d);
 			Player a = Bukkit.getPlayer(aId);
 			Player b = Bukkit.getPlayer(bId);
 			returnHome(a, prevA);
@@ -499,9 +533,9 @@ public class DuelManager {
 			// server back (its transfer makes returnHome above a no-op for them).
 			Bukkit.getPluginManager().callEvent(new DuelEndEvent(a, b));
 			// Arena empty: free it, pull in the next queued pair.
-			arenaOccupied = false;
+			busyArenas.remove(d.arena.name());
 			pumpQueue();
-		}, RETURN_DELAY_TICKS);
+		}, d.fast ? FAST_RETURN_DELAY_TICKS : RETURN_DELAY_TICKS);
 	}
 
 	private void finishPlayer(Player p, Duel d) {
@@ -514,7 +548,7 @@ public class DuelManager {
 		restoreGameMode(p, d);
 		restoreEffects(p, d);
 		// Invulnerable during the 5s grace so neither is re-hit before going home.
-		p.addPotionEffect(new PotionEffect(PotionEffectType.RESISTANCE, RETURN_DELAY_TICKS + 20, MAX_RESISTANCE, false, false));
+		p.addPotionEffect(new PotionEffect(PotionEffectType.RESISTANCE, (d.fast ? FAST_RETURN_DELAY_TICKS : RETURN_DELAY_TICKS) + 20, MAX_RESISTANCE, false, false));
 	}
 
 	private void restoreInventory(Player p, Duel d) {
@@ -554,21 +588,35 @@ public class DuelManager {
 	}
 
 	/**
-	 * Hit for the match summary. {@code hits} counts every connect including i-framed ones; {@code iframes}
-	 * counts only those, so landed = hits - iframes. Crits count only if not i-framed.
+	 * Hit for the match summary. {@code hits} counts every melee connect; {@code iframes} only those the i-frames wasted
+	 * (no damage), so landed = hits - iframes and an upgrade counts as landed (and as a crit). Arrows add damage only.
 	 */
-	public void recordHit(Player attacker, Player victim, double damage, boolean crit, boolean iframe) {
+	public double damageDealt(UUID id) {
+		Duel d = byPlayer.get(id);
+		if (d == null) return -1;
+		return d.a.equals(id) ? d.dmgA : d.dmgB;
+	}
+
+	public void recordHit(Player attacker, Player victim, double damage, boolean crit, boolean iframe, boolean arrow) {
 		Duel d = byPlayer.get(attacker.getUniqueId());
 		if (d == null) return;
+		if (arrow) {
+			if (d.a.equals(attacker.getUniqueId())) d.dmgA += damage;
+			else if (d.b.equals(attacker.getUniqueId())) d.dmgB += damage;
+			return;
+		}
+		// An i-frame upgrade (damage > 0 inside the window) landed, and counts as a crit if it was one; only an i-framed
+		// hit that did nothing goes to iframes.
+		boolean wasted = iframe && damage <= 0;
 		if (d.a.equals(attacker.getUniqueId())) {
 			d.dmgA += damage;
 			d.hitsA++;
-			if (iframe) d.iframesA++;
+			if (wasted) d.iframesA++;
 			else if (crit) d.critsA++;
 		} else if (d.b.equals(attacker.getUniqueId())) {
 			d.dmgB += damage;
 			d.hitsB++;
-			if (iframe) d.iframesB++;
+			if (wasted) d.iframesB++;
 			else if (crit) d.critsB++;
 		}
 	}
@@ -581,7 +629,7 @@ public class DuelManager {
 		else if (d.b.equals(p.getUniqueId())) d.manaUsedB += amount;
 	}
 
-	/** Swing/shot, for accuracy (landed / attempts). */
+	/** Melee swing, for accuracy (landed / attempts). */
 	public void recordAttempt(Player p) {
 		Duel d = byPlayer.get(p.getUniqueId());
 		if (d == null || !d.armed) return;
@@ -655,6 +703,120 @@ public class DuelManager {
 		return String.format("%.1f", d);
 	}
 
+	// ===== spectating =====
+	public boolean spectating(UUID id) {
+		return spectators.containsKey(id);
+	}
+
+	public List<String> fighterNames() {
+		List<String> out = new ArrayList<>();
+		for (UUID id : byPlayer.keySet()) out.add(nameOf(id));
+		return out;
+	}
+
+	public void spectate(Player p, String targetName) {
+		if (notEnabled(p)) return;
+		if (inDuel(p.getUniqueId()) || isQueued(p.getUniqueId())) {
+			p.sendMessage(Utils.msg("<red>You can't spectate while you're in a duel or the queue"));
+			return;
+		}
+		Player target = Bukkit.getPlayerExact(targetName);
+		Duel d = target == null ? null : byPlayer.get(target.getUniqueId());
+		if (d == null) {
+			p.sendMessage(Utils.msg("<red><white><t></white> isn't in a duel", Placeholder.unparsed("t", targetName)));
+			return;
+		}
+		Spectator old = spectators.get(p.getUniqueId());
+		if (old != null) p.hideBossBar(old.bar);
+		Spectator s = new Spectator(d, old != null ? old.prev : p.getLocation().clone(), old != null ? old.gameMode : p.getGameMode(),
+				BossBar.bossBar(Component.empty(), 1f, BossBar.Color.WHITE, BossBar.Overlay.PROGRESS));
+		spectators.put(p.getUniqueId(), s);
+		p.setGameMode(GameMode.SPECTATOR);
+		p.teleport(viewpoint(d));
+		updateBar(s);
+		p.showBossBar(s.bar);
+		p.sendMessage(Utils.msg("<gray>Spectating <white><x></white> vs <white><y></white>  <click:run_command:'/duel leave'>(<red><u>stop</u></red>)</click>",
+				Placeholder.unparsed("x", nameOf(d.a)), Placeholder.unparsed("y", nameOf(d.b))));
+		if (spectateTask == null) spectateTask = Bukkit.getScheduler().runTaskTimer(plugin, this::tickSpectators, 2L, 2L);
+	}
+
+	public boolean stopSpectating(Player p, String reason) {
+		Spectator s = spectators.remove(p.getUniqueId());
+		if (s == null) return false;
+		p.hideBossBar(s.bar);
+		p.teleport(s.prev);
+		p.setGameMode(s.gameMode);
+		if (spectators.isEmpty() && spectateTask != null) {
+			spectateTask.cancel();
+			spectateTask = null;
+		}
+		Bukkit.getPluginManager().callEvent(new DuelSpectateEndEvent(p, reason));
+		return true;
+	}
+
+	private void stopSpectators(Duel d) {
+		for (Map.Entry<UUID, Spectator> e : new ArrayList<>(spectators.entrySet())) {
+			if (e.getValue().duel != d) continue;
+			Player p = Bukkit.getPlayer(e.getKey());
+			if (p == null) {
+				spectators.remove(e.getKey());
+				continue;
+			}
+			p.sendMessage(Utils.msg("<gray>The duel you were spectating is over"));
+			stopSpectating(p, "over");
+		}
+	}
+
+	private void tickSpectators() {
+		spectators.keySet().removeIf(id -> Bukkit.getPlayer(id) == null);
+		for (Spectator s : spectators.values()) updateBar(s);
+		if (spectators.isEmpty() && spectateTask != null) {
+			spectateTask.cancel();
+			spectateTask = null;
+		}
+	}
+
+	private void updateBar(Spectator s) {
+		s.bar.name(Utils.msg("<x>  <dark_gray>|</dark_gray>  <y>",
+				Placeholder.component("x", fighterLine(s.duel.a)), Placeholder.component("y", fighterLine(s.duel.b))));
+	}
+
+	private static Component fighterLine(UUID id) {
+		Player p = Bukkit.getPlayer(id);
+		if (p == null) return Utils.msg("<gray><n> (offline)</gray>", Placeholder.unparsed("n", nameOf(id)));
+		double abs = p.getAbsorptionAmount();
+		return Utils.msg("<white><n></white> <red>❤ <h></red><abs> <aqua>✎ <i></aqua>",
+				Placeholder.unparsed("n", p.getName()),
+				Placeholder.unparsed("h", fmt(p.getHealth())),
+				Placeholder.parsed("abs", abs > 0 ? " <yellow>+" + fmt(abs) + "</yellow>" : ""),
+				Placeholder.unparsed("i", String.valueOf(Math.max(0, readIntelligence(p)))));
+	}
+
+	private static Location viewpoint(Duel d) {
+		Location a = d.arena.spawnA(), b = d.arena.spawnB();
+		if (a == null || b == null || a.getWorld() == null) {
+			Player pa = Bukkit.getPlayer(d.a);
+			return pa != null ? pa.getLocation().add(0, 4, 0) : Bukkit.getWorlds().get(0).getSpawnLocation();
+		}
+		Vector mid = a.toVector().add(b.toVector()).multiply(0.5);
+		Vector along = b.toVector().subtract(a.toVector()).setY(0);
+		Vector side = along.lengthSquared() < 1e-6 ? new Vector(1, 0, 0) : new Vector(-along.getZ(), 0, along.getX()).normalize();
+		Vector eye = mid.clone().add(side.multiply(Math.max(4, along.length() * 0.6))).add(new Vector(0, 4, 0));
+		Region r = d.arena.bounds();
+		if (r != null) {
+			eye.setX(clamp(eye.getX(), r.minX + 1, r.maxX - 1));
+			eye.setY(clamp(eye.getY(), r.minY + 1, r.maxY - 2));
+			eye.setZ(clamp(eye.getZ(), r.minZ + 1, r.maxZ - 1));
+		}
+		Location out = eye.toLocation(a.getWorld());
+		out.setDirection(mid.clone().add(new Vector(0, 1, 0)).subtract(eye));
+		return out;
+	}
+
+	private static double clamp(double v, double lo, double hi) {
+		return lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, v));
+	}
+
 	// ===== intelligence swap =====
 	/** Package-visible so the FFA respawn in {@link PvpListener} can reuse it. */
 	static int readIntelligence(Player p) {
@@ -696,15 +858,32 @@ public class DuelManager {
 	/** Pair waiting for the arena. */
 	private static final class Queued {
 		final UUID a, b;
-		Queued(UUID a, UUID b) {
+		final boolean fast;
+		Queued(UUID a, UUID b, boolean fast) {
 			this.a = a;
 			this.b = b;
+			this.fast = fast;
+		}
+	}
+
+	private static final class Spectator {
+		final Duel duel;
+		final Location prev;
+		final GameMode gameMode;
+		final BossBar bar;
+
+		Spectator(Duel duel, Location prev, GameMode gameMode, BossBar bar) {
+			this.duel = duel;
+			this.prev = prev;
+			this.gameMode = gameMode;
+			this.bar = bar;
 		}
 	}
 
 	private static final class Duel {
 		final UUID a, b;
 		final Location prevA, prevB;
+		final DuelArena arena;
 		int intelA = -1, intelB = -1;
 		int foodA = 20, foodB = 20;
 		float satA, satB;
@@ -713,19 +892,21 @@ public class DuelManager {
 		Collection<PotionEffect> effA, effB; // saved real effects
 		double dmgA, dmgB;          // damage dealt
 		int hitsA, hitsB;           // hits landed
-		int attemptsA, attemptsB;   // hit attempts (melee swings + bow shots)
+		int attemptsA, attemptsB;   // melee swings
 		double healedA, healedB;    // health regained
 		int foodEatenA, foodEatenB; // food eaten
 		int critsA, critsB;         // crits landed
-		int iframesA, iframesB;     // hits into the victim's i-frames
+		int iframesA, iframesB;     // hits the victim's i-frames wasted (no damage)
 		int manaUsedA, manaUsedB;   // mana spent on abilities
 		boolean armed;
+		boolean fast;
 
-		Duel(UUID a, UUID b, Location prevA, Location prevB) {
+		Duel(UUID a, UUID b, Location prevA, Location prevB, DuelArena arena) {
 			this.a = a;
 			this.b = b;
 			this.prevA = prevA;
 			this.prevB = prevB;
+			this.arena = arena;
 		}
 
 		boolean has(UUID id) {

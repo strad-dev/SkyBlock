@@ -99,6 +99,7 @@ public class ItemReloader implements Listener {
 	/** Hotbar switch. Without the sweep's updateInventory the client kept showing what it had cached. */
 	@EventHandler
 	public void onItemHeld(PlayerItemHeldEvent e) {
+		if(e.getPlayer().getScoreboardTags().contains("no_hold_sweep")) return;
 		sweep(e.getPlayer());
 	}
 

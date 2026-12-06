@@ -139,10 +139,10 @@ class DamageRulesTest {
 		}
 
 		@Test
-		@DisplayName("modifiers: a Terminator arrow is a quarter, a shield block halves")
+		@DisplayName("modifiers: a Terminator arrow is a fifth, a shield block halves")
 		void termBlock() {
-			assertEquals(0.25, mods(DamageType.RANGED, 0, 0, false, false, true, false), EPS);
-			assertEquals(0.125, mods(DamageType.RANGED, 0, 0, false, false, true, true), EPS);
+			assertEquals(0.2, mods(DamageType.RANGED, 0, 0, false, false, true, false), EPS);
+			assertEquals(0.1, mods(DamageType.RANGED, 0, 0, false, false, true, true), EPS);
 			assertEquals(0.5, mods(DamageType.MELEE, 0, 0, false, false, false, true), EPS);
 		}
 
@@ -191,7 +191,7 @@ class DamageRulesTest {
 		}
 
 		@Test
-		@DisplayName("a same-tick Terminator volley adds up to 75% of a melee hit's push, with one hit's pop")
+		@DisplayName("a same-tick Terminator volley adds up to 60% of a melee hit's push, with one hit's pop")
 		void terminatorVolley() {
 			Vector dir = new Vector(1, 0, 0), still = new Vector(0, 0, 0);
 			double arrow = CustomDamage.knockback(1, mods(DamageType.RANGED, 0, 0, false, false, true, false)).horizontal();
@@ -199,7 +199,7 @@ class DamageRulesTest {
 			v = CustomDamage.knockbackVelocity(v, dir, arrow, 0.4, true, true);
 			v = CustomDamage.knockbackVelocity(v, dir, arrow, 0.4, true, true);
 			Vector melee = CustomDamage.knockbackVelocity(still, dir, CustomDamage.knockback(1, 1).horizontal(), 0.4, true, false);
-			assertEquals(0.75 * melee.getX(), v.getX(), EPS);
+			assertEquals(0.6 * melee.getX(), v.getX(), EPS);
 			assertEquals(melee.getY(), v.getY(), EPS);
 		}
 	}

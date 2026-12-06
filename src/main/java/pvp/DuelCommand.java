@@ -19,11 +19,12 @@ import java.util.List;
  * /duel accept       accept the latest challenge.
  * /duel decline      decline a pending challenge (receiver).
  * /duel cancel       cancel your outgoing challenge (sender).
- * /duel leave (ff)   forfeit the duel you're currently in.
+ * /duel leave (ff)   forfeit the duel you're currently in, or stop spectating.
+ * /duel spectate <player> watch the duel they're in (boss bar: both players' health + intelligence).
  * /duel start <a> <b> force-pair two players (used by the network plugin / admins).
  */
 public class DuelCommand implements CommandExecutor, TabCompleter {
-	private static final List<String> SUBCOMMANDS = List.of("accept", "decline", "cancel", "leave", "ff");
+	private static final List<String> SUBCOMMANDS = List.of("accept", "decline", "cancel", "leave", "ff", "spectate");
 
 	private final DuelManager duels;
 
@@ -55,12 +56,21 @@ public class DuelCommand implements CommandExecutor, TabCompleter {
 			duels.cancel(p);
 			return true;
 		}
+		if (args.length >= 1 && args[0].equalsIgnoreCase("spectate")) {
+			if (args.length < 2) {
+				if (!duels.stopSpectating(p, "left")) p.sendMessage(Utils.msg("<red>Usage: /duel spectate <player>"));
+				else p.sendMessage(Utils.msg("<yellow>You stopped spectating"));
+				return true;
+			}
+			duels.spectate(p, args[1]);
+			return true;
+		}
 		if (args.length >= 1 && (args[0].equalsIgnoreCase("leave") || args[0].equalsIgnoreCase("ff"))) {
 			duels.leave(p);
 			return true;
 		}
 		if (args.length < 1) {
-			p.sendMessage(Utils.msg("<red>Usage: /duel <player> | /duel accept | /duel decline | /duel cancel | /duel leave (ff)"));
+			p.sendMessage(Utils.msg("<red>Usage: /duel <player> | /duel accept | /duel decline | /duel cancel | /duel leave (ff) | /duel spectate <player>"));
 			return true;
 		}
 		Player target = Bukkit.getPlayerExact(args[0]);
@@ -72,7 +82,7 @@ public class DuelCommand implements CommandExecutor, TabCompleter {
 		return true;
 	}
 
-	/** /duel start <a> <b>: console/op only (network pairing). */
+	/** /duel start <a> <b> [--fast]: console/op only (network pairing). --fast: no countdown, 1s grace after. */
 	private boolean start(CommandSender sender, String[] args) {
 		boolean privileged = !(sender instanceof Player p) || p.isOp();
 		if (!privileged) {
@@ -91,7 +101,8 @@ public class DuelCommand implements CommandExecutor, TabCompleter {
 					Placeholder.unparsed("x", args[1]), Placeholder.unparsed("y", args[2])));
 			return true;
 		}
-		duels.start(a, b);
+		boolean fast = args.length > 3 && args[3].equalsIgnoreCase("--fast");
+		duels.start(a, b, fast);
 		return true;
 	}
 
@@ -120,6 +131,12 @@ public class DuelCommand implements CommandExecutor, TabCompleter {
 
 	@Override
 	public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String alias, @NotNull String[] args) {
+		if (args.length == 2 && args[0].equalsIgnoreCase("spectate")) {
+			String p2 = args[1].toLowerCase();
+			List<String> names = new ArrayList<>();
+			for (String n : duels.fighterNames()) if (n.toLowerCase().startsWith(p2)) names.add(n);
+			return names;
+		}
 		if (args.length != 1) return List.of();
 		String prefix = args[0].toLowerCase();
 		List<String> out = new ArrayList<>();

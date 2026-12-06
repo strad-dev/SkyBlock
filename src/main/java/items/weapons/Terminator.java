@@ -135,8 +135,8 @@ public class Terminator implements AbilityItem {
 
 		// Calculate directions
 		Vector baseDirection = p.getEyeLocation().getDirection().normalize();
-		Vector leftDirection = baseDirection.clone().rotateAroundY(Math.toRadians(-5));
-		Vector rightDirection = baseDirection.clone().rotateAroundY(Math.toRadians(5));
+		Vector leftDirection = baseDirection.clone().rotateAroundY(Math.toRadians(-4.5));
+		Vector rightDirection = baseDirection.clone().rotateAroundY(Math.toRadians(4.5));
 
 		// Calculate spawn position
 		Location spawnLoc = p.getEyeLocation().add(0, -0.1, 0);

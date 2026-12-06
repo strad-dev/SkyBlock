@@ -13,8 +13,13 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * PvP + chat config (config.yml). Everything defaults to off/empty so SkyBlock is inert off the pvp server.
@@ -58,6 +63,18 @@ public class PvpConfig {
 				changed = true;
 			}
 		}
+		if (!live.contains("pvp.duel.arenas", true) && live.contains("pvp.duel.spawns", true)) {
+			Map<String, Object> arena = new LinkedHashMap<>();
+			arena.put("name", "arena1");
+			arena.put("min", live.getDoubleList("pvp.duel.arena.min"));
+			arena.put("max", live.getDoubleList("pvp.duel.arena.max"));
+			arena.put("spawns", live.getMapList("pvp.duel.spawns"));
+			live.set("pvp.duel.arena", null);
+			live.set("pvp.duel.spawns", null);
+			live.set("pvp.duel.arenas", List.of(arena));
+			copyComments(bundled, live, "pvp.duel.arenas");
+			changed = true;
+		}
 		for (String key : bundled.getKeys(true)) {
 			// Leaves only; sections come with their children.
 			if (!bundled.isConfigurationSection(key) && !live.contains(key, true)) {
@@ -92,7 +109,21 @@ public class PvpConfig {
 
 	// ===== FFA =====
 	public boolean ffaEnabled() {
+		return ffaRequested() && ffaProblem() == null;
+	}
+
+	public boolean ffaRequested() {
 		return cfg().getBoolean("pvp.ffa.enabled", false);
+	}
+
+	public String ffaProblem() {
+		if (Bukkit.getWorld(ffaWorld()) == null) return "world '" + ffaWorld() + "' isn't loaded";
+		Region bounds = ffaBounds();
+		if (bounds == null) return "pvp.ffa.bounds needs min and max as [x, y, z]";
+		Location spawn = ffaSpawn();
+		if (spawn == null) return "pvp.ffa.spawn is missing";
+		if (!bounds.contains(spawn)) return "pvp.ffa.spawn is outside pvp.ffa.bounds";
+		return null;
 	}
 
 	/**
@@ -129,10 +160,6 @@ public class PvpConfig {
 
 	public String duelWorld() {
 		return cfg().getString("pvp.duel.world", defaultWorld());
-	}
-
-	public Region duelArena() {
-		return region("pvp.duel.arena", duelWorld());
 	}
 
 	public int duelCountdown() {
@@ -172,15 +199,63 @@ public class PvpConfig {
 		return p.normalize();
 	}
 
-	/** Duel corner i (0 or 1), or null if unset. */
-	public Location duelSpawn(int i) {
-		List<Map<?, ?>> spawns = cfg().getMapList("pvp.duel.spawns");
-		if (i < 0 || i >= spawns.size()) return null;
-		Map<?, ?> m = spawns.get(i);
-		World w = Bukkit.getWorld(duelWorld());
-		if (w == null) return null;
-		return new Location(w, num(m, "x"), num(m, "y"), num(m, "z"),
-				(float) num(m, "yaw"), (float) num(m, "pitch"));
+	public List<DuelArena> duelArenas() {
+		List<DuelArena> out = new ArrayList<>();
+		parseArenas(out, null);
+		return out;
+	}
+
+	public List<String> duelArenaProblems() {
+		List<String> out = new ArrayList<>();
+		parseArenas(null, out);
+		return out;
+	}
+
+	public boolean inDuelArena(Location loc) {
+		for (DuelArena a : duelArenas()) if (a.bounds().contains(loc)) return true;
+		return false;
+	}
+
+	private void parseArenas(List<DuelArena> ok, List<String> problems) {
+		Set<String> seen = new HashSet<>();
+		List<Map<?, ?>> list = cfg().getMapList("pvp.duel.arenas");
+		for (int i = 0; i < list.size(); i++) {
+			Map<?, ?> m = list.get(i);
+			String name = m.get("name") != null ? m.get("name").toString() : "#" + (i + 1);
+			String worldName = m.get("world") != null ? m.get("world").toString() : duelWorld();
+			World w = Bukkit.getWorld(worldName);
+			double[] min = triple(m.get("min")), max = triple(m.get("max"));
+			Region bounds = min == null || max == null ? null : new Region(worldName, min, max);
+			List<?> spawns = m.get("spawns") instanceof List<?> l ? l : List.of();
+			Location a = spawns.size() == 2 ? spawnLoc(spawns.get(0), w) : null;
+			Location b = spawns.size() == 2 ? spawnLoc(spawns.get(1), w) : null;
+			String problem = null;
+			if (!seen.add(name.toLowerCase(Locale.ROOT))) problem = "duplicate name";
+			else if (w == null) problem = "world '" + worldName + "' isn't loaded";
+			else if (bounds == null) problem = "needs min and max as [x, y, z]";
+			else if (a == null || b == null) problem = "needs exactly two spawns";
+			else if (!bounds.contains(a) || !bounds.contains(b)) problem = "a spawn is outside its min/max";
+			if (problem == null) {
+				if (ok != null) ok.add(new DuelArena(name, bounds, a, b));
+			} else if (problems != null) {
+				problems.add("pvp.duel.arenas '" + name + "': " + problem);
+			}
+		}
+	}
+
+	private static Location spawnLoc(Object o, World w) {
+		if (!(o instanceof Map<?, ?> m) || w == null) return null;
+		return new Location(w, num(m, "x"), num(m, "y"), num(m, "z"), (float) num(m, "yaw"), (float) num(m, "pitch"));
+	}
+
+	private static double[] triple(Object o) {
+		if (!(o instanceof List<?> l) || l.size() < 3) return null;
+		double[] out = new double[3];
+		for (int i = 0; i < 3; i++) {
+			if (!(l.get(i) instanceof Number n)) return null;
+			out[i] = n.doubleValue();
+		}
+		return out;
 	}
 
 	// ===== stats =====

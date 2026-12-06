@@ -408,6 +408,10 @@ public final class PvpLoadoutMenu implements CommandExecutor, Listener {
 		String n = it.getType().name();
 		if (n.endsWith("_SWORD") || n.endsWith("_AXE")) {
 			it.addUnsafeEnchantment(Enchantment.SHARPNESS, 7);
+			if (n.endsWith("_SWORD")) {
+				it.addUnsafeEnchantment(Enchantment.SMITE, 7);
+				it.addUnsafeEnchantment(Enchantment.BANE_OF_ARTHROPODS, 7);
+			}
 			it.addUnsafeEnchantment(Enchantment.FIRE_ASPECT, 2);
 		} else if (it.getType() == Material.BOW || it.getType() == Material.CROSSBOW) {
 			it.addUnsafeEnchantment(Enchantment.POWER, 7);

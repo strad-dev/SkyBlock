@@ -32,6 +32,7 @@ import org.bukkit.inventory.meta.Damageable;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
+import org.bukkit.util.BoundingBox;
 import org.bukkit.util.Vector;
 
 import javax.annotation.Nullable;
@@ -803,6 +804,28 @@ public class Utils {
 	 * offsets, so passing the player's own yaw would spin them). Paper deprecated {@code TeleportFlag.Relative}
 	 * rotation, hence the connection; it still fires {@code PlayerTeleportEvent} (PLUGIN). Other worlds go absolute.
 	 */
+	/**
+	 * The last word on a teleport ability's landing: inside the border, and only where the player's hitbox fits,
+	 * trying up to 3 blocks higher. Null = nowhere fits, don't teleport. The searches before this are block checks on
+	 * one column and let Wither Impact land a player inside the floor.
+	 */
+	public static Location landSafely(Player p, Location target) {
+		if(target == null) return null;
+		Location l = keepInsideBorder(target);
+		BoundingBox box = p.getBoundingBox();
+		double halfWidth = box.getWidthX() / 2, height = box.getHeight();
+		for(int up = 0; up <= 3; up++) {
+			Location c = l.clone().add(0, up, 0);
+			BoundingBox at = new BoundingBox(c.getX() - halfWidth, c.getY(), c.getZ() - halfWidth,
+					c.getX() + halfWidth, c.getY() + height, c.getZ() + halfWidth);
+			if(!c.getWorld().hasCollisionsIn(at)) {
+				noRotateTeleport(p, c);
+				return c;
+			}
+		}
+		return null;
+	}
+
 	public static void noRotateTeleport(Player p, Location l) {
 		if(l.getWorld() != p.getWorld()) {
 			p.teleport(l);

@@ -70,7 +70,7 @@ public class HolyIce implements AbilityItem {
 		p.addScoreboardTag("HolyIce");
 		Utils.scheduleTask(() -> p.removeScoreboardTag("HolyIce"), DURATION);
 		p.getWorld().spawnParticle(Particle.DRIPPING_WATER, p.getEyeLocation(), 256);
-		p.playSound(p, Sound.ENTITY_PLAYER_SPLASH_HIGH_SPEED, 0.5F, 1.0F);
+		p.getWorld().playSound(p, Sound.ENTITY_PLAYER_SPLASH_HIGH_SPEED, org.bukkit.SoundCategory.PLAYERS, 0.5F, 1.0F);
 		return true;
 	}
 

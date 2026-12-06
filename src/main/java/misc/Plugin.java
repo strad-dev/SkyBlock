@@ -126,6 +126,8 @@ public class Plugin extends JavaPlugin implements Listener {
 		getServer().getPluginManager().registerEvents(new PlayerLoginHandler(), this);
 		getServer().getPluginManager().registerEvents(new ArmorBar(), this);
 		ArmorBar.installAll();
+		getServer().getPluginManager().registerEvents(new WitherArmorSync(), this);
+		WitherArmorSync.start();
 		getServer().getPluginManager().registerEvents(new AllMobsHaveNames(), this);
 		getServer().getPluginManager().registerEvents(new CustomChestLoot(), this);
 		getServer().getPluginManager().registerEvents(new CustomMining(), this);
@@ -413,6 +415,7 @@ public class Plugin extends JavaPlugin implements Listener {
 	public void onDisable() {
 		pvp.PvpModule.disable(); // hands back the inventory of anyone inside the PvP loadout editor
 		ArmorBar.uninstallAll();
+		WitherArmorSync.stop();
 		DamageNumbers.removeAll();
 		getLogger().info("Stopped SkyBlock in Vanilla!");
 	}

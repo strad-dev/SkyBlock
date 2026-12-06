@@ -54,6 +54,18 @@ public class PvpListener implements Listener {
 		plugin.getServer().getScheduler().runTaskTimer(plugin, this::tickSafezone, 20L, 20L);
 	}
 
+	boolean spectatingDuel(Player p) {
+		return duels != null && duels.spectating(p.getUniqueId());
+	}
+
+	boolean inDuel(Player p) {
+		return duels != null && duels.inDuel(p.getUniqueId());
+	}
+
+	boolean duelArmed(Player p) {
+		return duels != null && duels.armed(p.getUniqueId());
+	}
+
 	/** Max Resistance for anyone in the FFA safezone, stripped as they leave. */
 	private void tickSafezone() {
 		if (!cfg.ffaEnabled() || !cfg.safezoneEnabled()) return;
@@ -127,7 +139,7 @@ public class PvpListener implements Listener {
 		c.last = now;
 		stats.reportCombo(attacker, c.count);
 
-		if (duelHit) duels.recordHit(attacker, victim, finalDamage, crit, iframe);
+		if (duelHit) duels.recordHit(attacker, victim, finalDamage, crit, iframe, arrow);
 	}
 
 	/** Live PvP combat: armed duel, or inside the FFA arena. */
@@ -232,10 +244,20 @@ public class PvpListener implements Listener {
 
 	@EventHandler(ignoreCancelled = true)
 	public void onShootBow(EntityShootBowEvent e) {
-		if (e.getEntity() instanceof Player p) {
-			duels.recordAttempt(p); // bow shot = ranged attempt
-			if (inPvpContext(p)) stats.addHitAttempt(p);
-		}
+		// Lifetime accuracy only: the 1v1 summary's hits/attempts are melee (a Terminator volley is 3 arrows on 1 shot).
+		if (e.getEntity() instanceof Player p && inPvpContext(p)) stats.addHitAttempt(p);
+	}
+
+	double duelDamageDealt(Player p) {
+		return duels.damageDealt(p.getUniqueId());
+	}
+
+	boolean duelQueued(Player p) {
+		return duels.isQueued(p.getUniqueId());
+	}
+
+	int freeDuelArenas() {
+		return duels.freeArenas();
 	}
 
 	// ===== arena protection =====
@@ -246,17 +268,13 @@ public class PvpListener implements Listener {
 		if (inArenaRegion(e.getBlock().getLocation())) e.setCancelled(true);
 	}
 
-	/** Inside FFA or duel arena bounds. */
+	/** Inside FFA or any duel arena's bounds. */
 	private boolean inArenaRegion(Location loc) {
 		if (cfg.ffaEnabled()) {
 			Region b = cfg.ffaBounds();
 			if (b != null && b.contains(loc)) return true;
 		}
-		if (cfg.duelEnabled()) {
-			Region a = cfg.duelArena();
-			if (a != null && a.contains(loc)) return true;
-		}
-		return false;
+		return cfg.duelEnabled() && cfg.inDuelArena(loc);
 	}
 
 	// ===== Free-For-All arena enter/exit detection =====
@@ -287,7 +305,7 @@ public class PvpListener implements Listener {
 
 	/** Once per crossing of the FFA boundary (skipped in a duel). */
 	private void checkArena(Player p, Location to) {
-		if (to == null || !cfg.ffaEnabled() || duels.inDuel(p.getUniqueId())) return;
+		if (to == null || !cfg.ffaEnabled() || duels.inDuel(p.getUniqueId()) || duels.spectating(p.getUniqueId())) return;
 		Region b = cfg.ffaBounds();
 		if (b == null) return;
 		boolean nowIn = b.contains(to);
@@ -308,7 +326,7 @@ public class PvpListener implements Listener {
 
 	private boolean inFfa(Player p) {
 		Region b = cfg.ffaBounds();
-		return b == null || b.contains(p.getLocation());
+		return b != null && b.contains(p.getLocation());
 	}
 
 	private static void healFull(Player p) {

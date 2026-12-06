@@ -437,9 +437,14 @@ public class CustomDamage implements Listener {
 
 	public static final double CRIT_MULTIPLIER = 1.5;
 
+	/** Hyperion's +4 vs Withers is part of the swing, so a crit multiplies it like the rest (a sweep never crits). */
+	static double witherBonus(boolean crit) {
+		return Scylla.WITHER_BONUS * (crit ? CRIT_MULTIPLIER : 1);
+	}
+
 	/**
 	 * Everything but resistance. Knockback (melee only) else Punch, +25% a level; then melee crit x1.2 and sprint x1.5,
-	 * a Terminator arrow x0.25 (three in a volley = 75%), a shield block x0.5.
+	 * a Terminator arrow x0.2 (three in a volley = 60%), a shield block x0.5.
 	 */
 	static double knockbackModifiers(DamageType type, int knockbackLevel, int punchLevel, boolean crit, boolean sprinting,
 									 boolean termArrow, boolean blocking) {
@@ -451,7 +456,7 @@ public class CustomDamage implements Listener {
 			if(crit) modifiers *= 1.2;
 			if(sprinting) modifiers *= 1.5;
 		}
-		if(termArrow) modifiers *= 0.25;
+		if(termArrow) modifiers *= 0.2;
 		if(blocking) modifiers *= 0.5;
 		return modifiers;
 	}
@@ -695,7 +700,7 @@ public class CustomDamage implements Listener {
 
 			// bonus damage to withers from hyperion
 			if(damagee instanceof Wither && (type == DamageType.MELEE || type == DamageType.MELEE_SWEEP) && damager instanceof Player p && Utils.firstLorePlain(p.getInventory().getItemInMainHand()).equals("skyblock/combat/scylla")) {
-				finalDamage += Scylla.WITHER_BONUS;
+				finalDamage += witherBonus(type == DamageType.MELEE && data != null && data.isCrit);
 			}
 
 			// ice spray logic
@@ -952,9 +957,10 @@ public class CustomDamage implements Listener {
 				if(dotColour != null) {
 					misc.DamageNumbers.show(damagee, finalDamage, dotColour, numberFor, damager);
 				} else {
-					// An i-frame upgrade lands only what it beats the last blow by: not a crit's number.
-					boolean critNumber = !upgrade && (data.isCrit || data.e instanceof EntityDamageByEntityEvent byEntity
-							&& byEntity.getDamager() instanceof AbstractArrow arrow && arrow.isCritical());
+					// An i-frame upgrade lands only what it beats the last blow by, but a crit upgrade was still a crit: it
+					// gets the crit number for the extra it dealt.
+					boolean critNumber = data.isCrit || data.e instanceof EntityDamageByEntityEvent byEntity
+							&& byEntity.getDamager() instanceof AbstractArrow arrow && arrow.isCritical();
 					misc.DamageNumbers.show(damagee, finalDamage, critNumber, numberFor, damager);
 				}
 			}
@@ -967,10 +973,11 @@ public class CustomDamage implements Listener {
 					inIFrames(damagee, damager)); // landed during the victim's i-frames
 
 			// Intelligence for a melee hit. Granted here, at the end of the pipeline, so a swing that deals nothing
-			// (soaked to 0, blocked, i-framed, PvP-suppressed) pays nothing. Any living target pays, except in a
+			// (soaked to 0, blocked, i-framed, PvP-suppressed) pays nothing, and neither does an i-frame upgrade: only
+			// the hit that starts the i-frames pays. Any living target pays, except in a
 			// Manhunt, where it must be a player on the OPPOSING team: otherwise a Hunter farms mana off a cow, or two
 			// teammates punch each other in a corner and out-regen anyone actually playing.
-			if(finalDamage > 0 && type == DamageType.MELEE && damager instanceof Player p
+			if(finalDamage > 0 && type == DamageType.MELEE && !upgrade && damager instanceof Player p
 					&& (!manhunt.Manhunt.active()
 							|| (damagee instanceof Player victim && manhunt.Manhunt.opposingTeams(p, victim)))
 					&& manhunt.Manhunt.claimMeleeIntel(p)) {

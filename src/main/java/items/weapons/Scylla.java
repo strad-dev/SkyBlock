@@ -26,7 +26,7 @@ import java.util.*;
 import java.util.function.ToDoubleFunction;
 
 public class Scylla implements AbilityItem {
-	private static final int MANA_COST = 15;
+	private static final int MANA_COST = 16;
 
 	/** Before enchants. Quoted on the lore. */
 	private static final double BASE_DAMAGE = 8;
@@ -41,6 +41,8 @@ public class Scylla implements AbilityItem {
 	 * ManhuntTier column, but absorption already scales, so the rungs differed twice for one effect.
 	 */
 	public static final double HEAL_SHARE = 0.50;
+
+	public static final double SHIELD_REDUCTION = 0.10;
 
 	/** Ticks before absorption converts to healing, same on every rung. */
 	public static final int SHIELD_DURATION = 101;
@@ -99,7 +101,7 @@ public class Scylla implements AbilityItem {
 		lore.addAll(MinecraftFont.wrapLore(
 				"<gray>Teleport <green>10 blocks<gray> ahead of you.  Then implode, dealing <red>"
 				+ Utils.tenthNumber(implosion) + " damage <gray>to enemies within <green>10 blocks<gray>.  Also"
-				+ " reduces damage taken by <red>15%<gray> and grants an Absorption Shield with <red>10 HP"
+				+ " reduces damage taken by <red>" + Utils.percent(SHIELD_REDUCTION) + "<gray> and grants an Absorption Shield with <red>10 HP"
 				+ " <gray>for <green>5<gray> seconds."));
 		lore.add(Utils.mm("<dark_gray>Intelligence Cost: <dark_aqua>" + MANA_COST));
 		lore.add(Utils.mm(""));
@@ -129,7 +131,7 @@ public class Scylla implements AbilityItem {
 		double smite = CustomDamage.smiteBonus(held.getEnchantmentLevel(Enchantment.SMITE));
 		double bane = CustomDamage.smiteBonus(held.getEnchantmentLevel(Enchantment.BANE_OF_ARTHROPODS));
 
-		return witherImpact(p, 10, 10, 10, 0.15, entity -> {
+		return witherImpact(p, 10, 10, 10, SHIELD_REDUCTION, entity -> {
 			double tempDamage = targetDamage;
 			if(entity instanceof Wither) {
 				tempDamage += 4 + smite;
@@ -228,7 +230,7 @@ public class Scylla implements AbilityItem {
 					}
 				}
 
-				Utils.noRotateTeleport(p, Utils.keepInsideBorder(l));
+				l = Utils.landSafely(p, l);
 			} else {
 				switch(result.getHitBlockFace()) {
 					case SELF -> {
@@ -236,11 +238,11 @@ public class Scylla implements AbilityItem {
 					}
 					case UP -> {
 						l = result.getHitBlock().getLocation().add(0.5, 1, 0.5);
-						Utils.noRotateTeleport(p, Utils.keepInsideBorder(l));
+						l = Utils.landSafely(p, l);
 					}
 					case DOWN -> {
 						l = result.getHitBlock().getLocation().add(0.5, -2, 0.5);
-						Utils.noRotateTeleport(p, Utils.keepInsideBorder(l));
+						l = Utils.landSafely(p, l);
 					}
 					default -> {
 						// Hit a side face - backtrack until we find a safe spot
@@ -278,7 +280,7 @@ public class Scylla implements AbilityItem {
 								if(checkLoc.distance(hitLocation) >= 0.5) {
 									// Center on the block we're in
 									l = new Location(checkLoc.getWorld(), Math.floor(checkLoc.getX()) + 0.5, Math.floor(checkLoc.getY()), Math.floor(checkLoc.getZ()) + 0.5);
-									Utils.noRotateTeleport(p, Utils.keepInsideBorder(l));
+									l = Utils.landSafely(p, l);
 									break;
 								}
 							}
@@ -287,7 +289,7 @@ public class Scylla implements AbilityItem {
 						// If we found a safe spot but didn't teleport yet
 						if(lastSafe != null) {
 							l = new Location(lastSafe.getWorld(), Math.floor(lastSafe.getX()) + 0.5, Math.floor(lastSafe.getY()), Math.floor(lastSafe.getZ()) + 0.5);
-							Utils.noRotateTeleport(p, Utils.keepInsideBorder(l));
+							l = Utils.landSafely(p, l);
 						}
 					}
 				}
@@ -363,9 +365,9 @@ public class Scylla implements AbilityItem {
 	/** Damage reduction per live shield, by owner. The {@code WitherShield} tag alone can't tell rungs apart. */
 	private static final Map<UUID, Double> WITHER_SHIELDS = new HashMap<>();
 
-	/** For a {@code WitherShield}-tagged entity. Falls back to the full Hyperion's 15%. */
+	/** For a {@code WitherShield}-tagged entity. Falls back to the full Hyperion's. */
 	public static double witherShieldReduction(LivingEntity e) {
-		return WITHER_SHIELDS.getOrDefault(e.getUniqueId(), 0.15);
+		return WITHER_SHIELDS.getOrDefault(e.getUniqueId(), SHIELD_REDUCTION);
 	}
 
 	@Override

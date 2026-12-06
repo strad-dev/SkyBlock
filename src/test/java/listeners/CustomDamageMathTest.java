@@ -88,4 +88,11 @@ class CustomDamageMathTest {
 	void crit() {
 		assertEquals(1.5, CustomDamage.CRIT_MULTIPLIER);
 	}
+
+	@Test
+	@DisplayName("Hyperion's +4 vs Withers is part of the blow, so a crit makes it 6")
+	void witherBonusCrits() {
+		assertEquals(4, CustomDamage.witherBonus(false), EPS);
+		assertEquals(6, CustomDamage.witherBonus(true), EPS);
+	}
 }

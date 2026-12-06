@@ -171,7 +171,7 @@ public class AOTV implements AbilityItem {
 					}
 				}
 
-				Utils.noRotateTeleport(p, Utils.keepInsideBorder(targetLoc));
+				if(Utils.landSafely(p, targetLoc) == null) return false;
 			} else {
 				switch(result.getHitBlockFace()) {
 					case SELF -> {
@@ -179,11 +179,11 @@ public class AOTV implements AbilityItem {
 					}
 					case UP -> {
 						Location l = result.getHitBlock().getLocation().add(0.5, 1, 0.5);
-						Utils.noRotateTeleport(p, Utils.keepInsideBorder(l));
+						Utils.landSafely(p, l);
 					}
 					case DOWN -> {
 						Location l = result.getHitBlock().getLocation().add(0.5, -2, 0.5);
-						Utils.noRotateTeleport(p, Utils.keepInsideBorder(l));
+						Utils.landSafely(p, l);
 					}
 					default -> {
 						// Hit a side face - backtrack until we find a safe spot
@@ -221,7 +221,7 @@ public class AOTV implements AbilityItem {
 								if(checkLoc.distance(hitLocation) >= 0.5) {
 									// Center on the block we're in
 									Location l = new Location(checkLoc.getWorld(), Math.floor(checkLoc.getX()) + 0.5, Math.floor(checkLoc.getY()), Math.floor(checkLoc.getZ()) + 0.5);
-									Utils.noRotateTeleport(p, Utils.keepInsideBorder(l));
+									Utils.landSafely(p, l);
 									break;
 								}
 							}
@@ -230,7 +230,7 @@ public class AOTV implements AbilityItem {
 						// If we found a safe spot but didn't teleport yet
 						if(lastSafe != null) {
 							Location l = new Location(lastSafe.getWorld(), Math.floor(lastSafe.getX()) + 0.5, Math.floor(lastSafe.getY()), Math.floor(lastSafe.getZ()) + 0.5);
-							Utils.noRotateTeleport(p, Utils.keepInsideBorder(l));
+							Utils.landSafely(p, l);
 						}
 					}
 				}

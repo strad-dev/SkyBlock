@@ -2,12 +2,12 @@ entries:
   - slot: 15
     item: minecraft:crafting_table
     title: "Crafting Recipe"
-  - slot: 23
-    item: minecraft:diamond_sword
-  - slot: 24
+  - slot: 32
     item: minecraft:diamond_sword
   - slot: 33
     link: golden_manhunt_hyperion
+  - slot: 34
+    item: minecraft:diamond_sword
   - slot: 20
     item: minecraft:writable_book
     title: "Item Stats"

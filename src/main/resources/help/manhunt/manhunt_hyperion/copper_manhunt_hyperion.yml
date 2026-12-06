@@ -8,13 +8,13 @@ entries:
     item: minecraft:copper_sword
   - slot: 25
     item: minecraft:copper_sword
-  - slot: 32
-    item: minecraft:copper_sword
   - slot: 33
     link: stone_manhunt_hyperion
-  - slot: 34
-    item: minecraft:copper_sword
   - slot: 41
+    item: minecraft:copper_sword
+  - slot: 42
+    item: minecraft:copper_sword
+  - slot: 43
     item: minecraft:copper_sword
   - slot: 20
     item: minecraft:writable_book

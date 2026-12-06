@@ -32,11 +32,11 @@ entries:
       - ""
       - "The explosion deals <red>60%</red> of your normal melee damage with the sword (enchantments and Strength included). Against Withers, 4 is added first, so they take a bit more. Smite and Bane count for matching mobs."
       - ""
-      - "It costs 15 mana and has no cooldown. Fall damage is reset on teleport."
+      - "It costs 16 mana and has no cooldown. Fall damage is reset on teleport."
   - slot: 21
     item: minecraft:shield
     title: "Wither Shield"
     text:
-      - "Each cast also gives 10 HP of absorption for 5 seconds and 15% less damage taken."
+      - "Each cast also gives 10 HP of absorption for 5 seconds and 10% less damage taken."
       - ""
       - "When it ends, half of the absorption you still have is turned into health. Casting again while the shield is up does not refresh it."

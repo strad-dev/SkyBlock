@@ -2,16 +2,16 @@ entries:
   - slot: 15
     item: minecraft:crafting_table
     title: "Crafting Recipe"
-  - slot: 23
-    item: minecraft:iron_sword
   - slot: 24
-    item: minecraft:iron_sword
-  - slot: 25
     item: minecraft:iron_sword
   - slot: 32
     item: minecraft:iron_sword
   - slot: 33
     link: copper_manhunt_hyperion
+  - slot: 34
+    item: minecraft:iron_sword
+  - slot: 42
+    item: minecraft:iron_sword
   - slot: 20
     item: minecraft:writable_book
     title: "Item Stats"

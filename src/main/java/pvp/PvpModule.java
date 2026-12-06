@@ -37,6 +37,14 @@ public final class PvpModule {
 		// the command map to keep them out of tab-complete and help.
 		boolean ffa = cfg.ffaEnabled();
 		boolean duel = cfg.duelEnabled();
+		if (cfg.ffaRequested() && !ffa) {
+			plugin.getLogger().severe("[PvP] Free-For-All is enabled but not set up correctly, so it is OFF: " + cfg.ffaProblem());
+		}
+
+		if (duel) {
+			for (String problem : cfg.duelArenaProblems()) plugin.getLogger().severe("[PvP] duel arena skipped, " + problem);
+			if (cfg.duelArenas().isEmpty()) plugin.getLogger().severe("[PvP] Duels are enabled but no duel arena is usable");
+		}
 
 		if (ffa) {
 			JoinArenaCommand arena = new JoinArenaCommand(cfg, duels);
@@ -53,6 +61,8 @@ public final class PvpModule {
 			bind(plugin, "pvptop", statsCmd);
 			var topCommand = plugin.getCommand("pvptop");
 			if (topCommand != null) topCommand.setTabCompleter(statsCmd);
+			var statsCommand = plugin.getCommand("pvpstats");
+			if (statsCommand != null) statsCommand.setTabCompleter(statsCmd);
 		} else {
 			unregister(plugin, "pvpstats", "pvptop");
 		}
