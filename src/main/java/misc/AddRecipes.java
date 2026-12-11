@@ -491,12 +491,27 @@ public class AddRecipes {
 		return "manhunt_" + tier.name().toLowerCase(java.util.Locale.ROOT);
 	}
 
+	public static NamespacedKey savingGraceKey(Plugin plugin) {
+		return new NamespacedKey(plugin, "saving_grace");
+	}
+
+	/** Registered only with {@code manhunt.runner-revive}; {@code ManhuntListener.onPrepareCraft} gates who may craft it. */
+	public static ShapedRecipe addSavingGraceRecipe(Plugin plugin) {
+		ShapedRecipe recipe = new ShapedRecipe(savingGraceKey(plugin), SavingGrace.getItem());
+		recipe.shape("DDD", "DGD", "DND");
+		recipe.setIngredient('D', Material.DIAMOND);
+		recipe.setIngredient('G', Material.ENCHANTED_GOLDEN_APPLE);
+		recipe.setIngredient('N', Material.NETHERITE_SCRAP);
+		return recipe;
+	}
+
 	/** Keys of every Manhunt recipe, so they can be force-discovered on join like the rest. */
 	public static Set<NamespacedKey> manhuntRecipeKeys(Plugin plugin) {
 		Set<NamespacedKey> keys = new HashSet<>();
 		for(Recipe recipe : addManhuntRecipes(plugin)) {
 			keys.add(((Keyed) recipe).getKey());
 		}
+		if(manhunt.Manhunt.runnerRevive()) keys.add(savingGraceKey(plugin));
 		return keys;
 	}
 }

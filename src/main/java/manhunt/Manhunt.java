@@ -5,6 +5,7 @@ import items.weapons.ManhuntHyperion;
 import items.weapons.Scylla;
 import misc.Plugin;
 import misc.Utils;
+import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import org.bukkit.Bukkit;
 import org.bukkit.GameRules;
 import org.bukkit.OfflinePlayer;
@@ -19,6 +20,7 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.scoreboard.Score;
 import pvp.PvpJson;
 
 import javax.annotation.Nullable;
@@ -37,6 +39,9 @@ public final class Manhunt {
 	private static boolean enabled;
 	private static boolean shadowWarp = true;
 	private static boolean limitT6 = true;
+	private static boolean manaSteal = true;
+	private static int hunterRespawnMana = 25;
+	private static boolean runnerRevive = true;
 	private static boolean started;
 
 	/** In add order. Order is load-bearing: a compass stores an index into this list. */
@@ -60,6 +65,15 @@ public final class Manhunt {
 
 	/** Capped T6 books spawned in chests this match, by enchantment key. */
 	private static final Map<String, Integer> BOOKS = new LinkedHashMap<>();
+
+	/** Speedrunners who died with a teammate alive: spectators until a Saving Grace revives them. */
+	private static final Set<UUID> GHOSTS = new LinkedHashSet<>();
+
+	/** Ghosts offline when start/reset freed the rest; put back in survival on their next join. */
+	private static final Set<UUID> FREED = new HashSet<>();
+
+	/** Mana a Hunter gets back on respawn, noted at death. Not persisted. */
+	private static final Map<UUID, Integer> RESPAWN_MANA = new HashMap<>();
 
 	/** Rung above Netherite: a real Hyperion, which has no {@link ManhuntTier}. */
 	public static final int FULL_RUNG = ManhuntTier.values().length;
@@ -114,6 +128,20 @@ public final class Manhunt {
 		if(state.locatorBars != null) LOCATOR_BARS.putAll(state.locatorBars);
 		BOOKS.clear();
 		if(state.books != null) BOOKS.putAll(state.books);
+		GHOSTS.clear();
+		if(state.ghosts != null) {
+			for(String id : state.ghosts) {
+				UUID uuid = parse(id);
+				if(uuid != null) GHOSTS.add(uuid);
+			}
+		}
+		FREED.clear();
+		if(state.freed != null) {
+			for(String id : state.freed) {
+				UUID uuid = parse(id);
+				if(uuid != null) FREED.add(uuid);
+			}
+		}
 		// Gamerule is already off in level.dat, but this covers a world that wasn't loaded at match start.
 		// save() so a second restart can restore that new world too.
 		if(started) {
@@ -145,6 +173,14 @@ public final class Manhunt {
 		}
 		state.locatorBars = new LinkedHashMap<>(LOCATOR_BARS);
 		state.books = new LinkedHashMap<>(BOOKS);
+		state.ghosts = new ArrayList<>();
+		for(UUID uuid : GHOSTS) {
+			state.ghosts.add(uuid.toString());
+		}
+		state.freed = new ArrayList<>();
+		for(UUID uuid : FREED) {
+			state.freed.add(uuid.toString());
+		}
 		PvpJson.save(file, state);
 	}
 
@@ -166,6 +202,8 @@ public final class Manhunt {
 		List<String> kitted;
 		Map<String, Boolean> locatorBars;
 		Map<String, Integer> books;
+		List<String> ghosts;
+		List<String> freed;
 	}
 
 	public static boolean enabled() {
@@ -208,6 +246,23 @@ public final class Manhunt {
 		BOOKS.put(key, spawned + 1);
 		save();
 		return true;
+	}
+
+	public static void setManaSteal(boolean on) {
+		manaSteal = on;
+	}
+
+	public static void setHunterRespawnMana(int mana) {
+		hunterRespawnMana = mana;
+	}
+
+	public static void setRunnerRevive(boolean on) {
+		runnerRevive = on;
+	}
+
+	/** Config only: whether the Saving Grace recipe exists. Ghosts and crafting also need a match. */
+	public static boolean runnerRevive() {
+		return enabled && runnerRevive;
 	}
 
 	public static boolean started() {
@@ -292,6 +347,14 @@ public final class Manhunt {
 		NAMES.remove(target.getUniqueId());
 
 		Player online = target.getPlayer();
+		if(GHOSTS.remove(target.getUniqueId())) {
+			if(online != null) {
+				ManhuntGhosts.unghost(online);
+				equip(online);
+			} else {
+				FREED.add(target.getUniqueId());
+			}
+		}
 		if(started && online != null && !hasCompass(online)) {
 			give(online, ManhuntCompass.getItem());
 		}
@@ -300,6 +363,13 @@ public final class Manhunt {
 	}
 
 	/** Refreshes the name on join; the roster outlives restarts, so the stored one can be stale. */
+	/** Ghost freed by start/reset or a team change while offline. */
+	public static void freeOnJoin(Player p) {
+		if(!FREED.remove(p.getUniqueId())) return;
+		ManhuntGhosts.unghost(p);
+		save();
+	}
+
 	public static void noteName(Player p) {
 		if(!isSpeedrunner(p)) return;
 		String previous = NAMES.put(p.getUniqueId(), p.getName());
@@ -321,6 +391,8 @@ public final class Manhunt {
 		BOOKS.clear();
 		LAST_IMPLOSION.clear();
 		STICK_HITS.clear();
+		RESPAWN_MANA.clear();
+		freeGhosts();
 		hideLocatorBar();
 		ManhuntPiglins.demoteLoaded();
 		for(Player p : Bukkit.getOnlinePlayers()) {
@@ -342,12 +414,24 @@ public final class Manhunt {
 		BOOKS.clear();
 		LAST_IMPLOSION.clear();
 		STICK_HITS.clear();
+		RESPAWN_MANA.clear();
+		freeGhosts();
 		restoreLocatorBar();
 		ManhuntHints.clear();
 		for(Player p : Bukkit.getOnlinePlayers()) {
 			removeManhuntItems(p, true, true);
 		}
 		save();
+	}
+
+	/** Back to survival; an offline ghost on their next join. A pending revival then sees no ghost and refunds. */
+	private static void freeGhosts() {
+		for(UUID uuid : GHOSTS) {
+			Player p = Bukkit.getPlayer(uuid);
+			if(p != null) ManhuntGhosts.unghost(p);
+			else FREED.add(uuid);
+		}
+		GHOSTS.clear();
 	}
 
 	/**
@@ -515,6 +599,72 @@ public final class Manhunt {
 
 	private static double normalBedDamage(double vanilla) {
 		return vanilla * BED_MAX_DAMAGE / VANILLA_BED_MAX_DAMAGE;
+	}
+
+	// ---- ghosts ---------------------------------------------------------------------------------------
+
+	public static boolean isGhost(Player p) {
+		return GHOSTS.contains(p.getUniqueId());
+	}
+
+	public static List<UUID> ghosts() {
+		return List.copyOf(GHOSTS);
+	}
+
+	static void addGhost(Player p) {
+		if(GHOSTS.add(p.getUniqueId())) save();
+	}
+
+	static void removeGhost(Player p) {
+		if(GHOSTS.remove(p.getUniqueId())) save();
+	}
+
+	/** Online, not a ghost, not on the death screen. */
+	public static boolean aliveSpeedrunner(Player p) {
+		return isSpeedrunner(p) && !isGhost(p) && !p.isDead();
+	}
+
+	// ---- mana steal / respawn mana --------------------------------------------------------------------
+
+	public static final double MANA_STEAL_SHARE = 0.10;
+	public static final int MANA_STEAL_CAP = 20;
+
+	/** A Speedrunner killing a Hunter takes a share of the Hunter's mana. Before {@link #onDeath} zeroes it. */
+	public static void stealMana(Player victim, @Nullable Player killer) {
+		if(!active() || !manaSteal || killer == null || !isSpeedrunner(killer) || isSpeedrunner(victim)) return;
+		try {
+			Score from = Plugin.getIntelligence(victim);
+			int stolen = Math.min(MANA_STEAL_CAP, (int) (from.getScore() * MANA_STEAL_SHARE));
+			if(stolen <= 0) return;
+			from.setScore(from.getScore() - stolen);
+			Score to = Plugin.getIntelligence(killer);
+			to.setScore(Math.min(Plugin.maxIntelligence(killer), to.getScore() + stolen));
+			killer.sendMessage(Utils.msg("<green>You stole " + stolen + " Intelligence from <name>!",
+					Placeholder.unparsed("name", victim.getName())));
+		} catch(Exception exception) {
+			// the objective is gone; passiveIntel already broadcasts about that
+		}
+	}
+
+	/** Notes what a dying Hunter gets back, capped by {@code hunter-respawn-mana}. After {@link #stealMana}. */
+	public static void noteRespawnMana(Player p) {
+		if(!active() || hunterRespawnMana <= 0 || isSpeedrunner(p)) return;
+		try {
+			RESPAWN_MANA.put(p.getUniqueId(), Math.min(hunterRespawnMana, Plugin.getIntelligence(p).getScore()));
+		} catch(Exception exception) {
+			// the objective is gone; passiveIntel already broadcasts about that
+		}
+	}
+
+	/** After respawn; clamped to the rung they kept. */
+	public static void giveRespawnMana(Player p) {
+		Integer mana = RESPAWN_MANA.remove(p.getUniqueId());
+		if(mana == null || mana <= 0 || !active()) return;
+		try {
+			Plugin.getIntelligence(p).setScore(Math.min(mana, Plugin.maxIntelligence(p)));
+		} catch(Exception exception) {
+			// the objective is gone; passiveIntel already broadcasts about that
+		}
 	}
 
 	// ---- intelligence ---------------------------------------------------------------------------------

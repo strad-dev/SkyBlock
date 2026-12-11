@@ -27,6 +27,12 @@ manhunt:
   # type: direction + type of structure (default)
   # coords: specific coordinates of a structure
   runner-hints: type
+  # Determines if a runner killing a hunter should steal a portion of their mana
+  mana-steal: true
+  # Determines if hunters respawn with this amount of mana or however much they had, whichever is lower.  Set to 0 to disable.
+  hunter-respawn-mana: 25
+  # Allows runners to craft a Saving Grace that can revive another runner
+  runner-revive: true
 
 pvp:
   ffa:

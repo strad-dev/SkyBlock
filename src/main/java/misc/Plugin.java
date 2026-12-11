@@ -187,7 +187,8 @@ public class Plugin extends JavaPlugin implements Listener {
 		// PvpConfig above has already saved and loaded the config file.
 		manhunt.ManhuntModule.enable(this, getConfig().getBoolean("manhunt.enabled", false),
 				getConfig().getBoolean("manhunt.shadow-warp", true), getConfig().getBoolean("manhunt.limit-t6", true),
-				getConfig().getString("manhunt.runner-hints", "type"));
+				getConfig().getString("manhunt.runner-hints", "type"), getConfig().getBoolean("manhunt.mana-steal", true),
+				getConfig().getInt("manhunt.hunter-respawn-mana", 25), getConfig().getBoolean("manhunt.runner-revive", true));
 	}
 
 	/**

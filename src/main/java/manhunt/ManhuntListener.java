@@ -47,6 +47,7 @@ public class ManhuntListener implements Listener {
 		p.discoverRecipes(AddRecipes.manhuntRecipeKeys(Plugin.getInstance()));
 		// Roster is on disk by UUID; this only refreshes the name.
 		Manhunt.noteName(p);
+		Manhunt.freeOnJoin(p);
 		Manhunt.equipOnJoin(p);
 	}
 
@@ -57,6 +58,8 @@ public class ManhuntListener implements Listener {
 	 */
 	@EventHandler(ignoreCancelled = true)
 	public void onPlayerDeath(PlayerDeathEvent e) {
+		Manhunt.stealMana(e.getEntity(), e.getEntity().getKiller());
+		Manhunt.noteRespawnMana(e.getEntity());
 		Manhunt.onDeath(e.getEntity(), demoteHyperion(e));
 		keepCompasses(e);
 		if(Manhunt.active()) e.getDrops().forEach(item -> tagDropper(item, e.getEntity()));
@@ -173,6 +176,7 @@ public class ManhuntListener implements Listener {
 			if(p.isOnline()) {
 				Manhunt.equip(p);
 				Manhunt.arrangeKit(p);
+				Manhunt.giveRespawnMana(p);
 			}
 		}, 1);
 	}
@@ -238,6 +242,15 @@ public class ManhuntListener implements Listener {
 				? upgradeOf(keyed.getKey().getKey())
 				: null;
 		ManhuntTier tier = upgrade == null ? null : upgrade.to();
+
+		// Saving Grace: a Speedrunner's, mid-match, with a teammate to revive.
+		if(recipe instanceof Keyed grace && grace.getKey().equals(AddRecipes.savingGraceKey(Plugin.getInstance()))) {
+			if(!Manhunt.active() || !(e.getView().getPlayer() instanceof Player p) || !Manhunt.isSpeedrunner(p)
+					|| Manhunt.speedrunners().size() < 2) {
+				e.getInventory().setResult(null);
+			}
+			return;
+		}
 
 		if(tier != ManhuntTier.WOOD && holdsStick(e.getInventory().getMatrix())) {
 			e.getInventory().setResult(null);

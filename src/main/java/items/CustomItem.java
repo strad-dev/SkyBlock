@@ -35,6 +35,7 @@ public interface CustomItem {
 			ITEMS.put("skyblock/combat/sword_of_bad_health", new SwordOfBadHealth());
 			ITEMS.put("skyblock/manhunt/hyperion", new ManhuntHyperion());
 			ITEMS.put("skyblock/manhunt/compass", new ManhuntCompass());
+			ITEMS.put(SavingGrace.ID, new SavingGrace());
 			ITEMS.put("skyblock/summon/wither_skeleton_spawn_egg", new HighlyInfuriatedWitherSkeletonSpawnEgg());
 		}
 

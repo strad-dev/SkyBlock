@@ -8,11 +8,15 @@ import org.bukkit.plugin.java.JavaPlugin;
 public final class ManhuntModule {
 	private ManhuntModule() {}
 
-	public static void enable(JavaPlugin plugin, boolean on, boolean shadowWarp, boolean limitT6, String runnerHints) {
+	public static void enable(JavaPlugin plugin, boolean on, boolean shadowWarp, boolean limitT6, String runnerHints,
+			boolean manaSteal, int hunterRespawnMana, boolean runnerRevive) {
 		Manhunt.setEnabled(on);
 		Manhunt.setShadowWarp(shadowWarp);
 		Manhunt.setLimitT6(limitT6);
 		ManhuntHints.setLevel(runnerHints);
+		Manhunt.setManaSteal(manaSteal);
+		Manhunt.setHunterRespawnMana(hunterRespawnMana);
+		Manhunt.setRunnerRevive(runnerRevive);
 
 		if(!on) {
 			unregister(plugin, "manhunt");
@@ -32,10 +36,13 @@ public final class ManhuntModule {
 		}
 
 		plugin.getServer().getPluginManager().registerEvents(new ManhuntListener(), plugin);
+		plugin.getServer().getPluginManager().registerEvents(new ManhuntGhosts(), plugin);
+		ManhuntGhosts.start();
 
 		for(Recipe recipe : AddRecipes.addManhuntRecipes(plugin)) {
 			plugin.getServer().addRecipe(recipe);
 		}
+		if(runnerRevive) plugin.getServer().addRecipe(AddRecipes.addSavingGraceRecipe(plugin));
 
 		plugin.getLogger().info("[Manhunt] enabled");
 	}

@@ -438,6 +438,7 @@ public class ItemReloader implements Listener {
 				yield tier == null ? null : ManhuntHyperion.getItem(tier, item.getEnchantments(), p);
 			}
 			case "skyblock/manhunt/compass" -> ManhuntCompass.refresh(item);
+			case SavingGrace.ID -> SavingGrace.getItem();
 			case "skyblock/combat/terminator" -> Terminator.getItem(item.getEnchantments());
 			case "skyblock/combat/ice_spray_wand" -> IceSpray.getItem();
 			case "skyblock/combat/wand_of_restoration" -> WandOfRestoration.getItem();
