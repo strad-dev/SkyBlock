@@ -151,7 +151,7 @@ public class CustomMining implements Listener {
 					}
 					if(random.nextDouble() < 0.001 * fortuneMulti) {
 						ItemStack rare = ConcentratedStone.getItem();
-						world.dropItemNaturally(l, rare);
+						world.dropItemNaturally(dropLocation, rare);
 						sendRareDropMessage(p, rare, "Concentrated Stone");
 					}
 				}
@@ -177,7 +177,7 @@ public class CustomMining implements Listener {
 					}
 					if(random.nextDouble() < 0.0025 * fortuneMulti) {
 						ItemStack rare = RefinedLapis.getItem();
-						world.dropItemNaturally(l, rare);
+						world.dropItemNaturally(dropLocation, rare);
 						sendRareDropMessage(p, rare, "Refined Lapis");
 					}
 				}
@@ -189,7 +189,7 @@ public class CustomMining implements Listener {
 					}
 					if(random.nextDouble() < 0.0025 * fortuneMulti) {
 						ItemStack rare = RefinedIron.getItem();
-						world.dropItemNaturally(l, rare);
+						world.dropItemNaturally(dropLocation, rare);
 						sendRareDropMessage(p, rare, "Refined Iron");
 					}
 				}
@@ -201,7 +201,7 @@ public class CustomMining implements Listener {
 					}
 					if(random.nextDouble() < 0.0025 * fortuneMulti) {
 						ItemStack rare = RefinedGold.getItem();
-						world.dropItemNaturally(l, rare);
+						world.dropItemNaturally(dropLocation, rare);
 						sendRareDropMessage(p, rare, "Refined Gold");
 					}
 				}
@@ -213,7 +213,7 @@ public class CustomMining implements Listener {
 					}
 					if(random.nextDouble() < 0.0025 * fortuneMulti) {
 						ItemStack rare = RefinedRedstone.getItem();
-						world.dropItemNaturally(l, rare);
+						world.dropItemNaturally(dropLocation, rare);
 						sendRareDropMessage(p, rare, "Refined Redstone");
 					}
 				}
@@ -225,14 +225,14 @@ public class CustomMining implements Listener {
 					}
 					if(random.nextDouble() < 0.005 * fortuneMulti) {
 						ItemStack rare = RefinedDiamond.getItem();
-						world.dropItemNaturally(l, rare);
+						world.dropItemNaturally(dropLocation, rare);
 						sendRareDropMessage(p, rare, "Refined Diamond");
 					}
 				}
 				case ANCIENT_DEBRIS -> {
 					if(autoSmeltDebris(e, itemInHand) && random.nextDouble() < 0.01 * fortuneMulti) {
 						ItemStack rare = RefinedNetherite.getItem();
-						world.dropItemNaturally(l, rare);
+						world.dropItemNaturally(dropLocation, rare);
 						sendRareDropMessage(p, rare, "Refined Netherite");
 					}
 				}
@@ -244,7 +244,7 @@ public class CustomMining implements Listener {
 					}
 					if(random.nextDouble() < 0.02 * fortuneMulti) {
 						ItemStack rare = RefinedEmerald.getItem();
-						world.dropItemNaturally(l, rare);
+						world.dropItemNaturally(dropLocation, rare);
 						sendRareDropMessage(p, rare, "Refined Emerald");
 					}
 				}

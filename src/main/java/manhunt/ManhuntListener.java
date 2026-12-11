@@ -5,6 +5,7 @@ import misc.AddRecipes;
 import misc.Plugin;
 import misc.Utils;
 import org.bukkit.Keyed;
+import org.bukkit.NamespacedKey;
 import org.bukkit.block.Furnace;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
@@ -21,12 +22,14 @@ import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.inventory.FurnaceBurnEvent;
 import org.bukkit.event.inventory.InventoryOpenEvent;
 import org.bukkit.event.inventory.PrepareItemCraftEvent;
+import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.event.world.EntitiesLoadEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.Recipe;
+import org.bukkit.persistence.PersistentDataType;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
@@ -36,6 +39,8 @@ import java.util.Map;
 
 /** Event-driven Manhunt rules: kits, death reset, upgrade crafts, nether rules. Registered only when on. */
 public class ManhuntListener implements Listener {
+	private static final NamespacedKey DROPPED_BY = new NamespacedKey(Plugin.getInstance(), "manhunt_dropped_by");
+
 	@EventHandler
 	public void onPlayerJoin(PlayerJoinEvent e) {
 		Player p = e.getPlayer();
@@ -54,12 +59,23 @@ public class ManhuntListener implements Listener {
 	public void onPlayerDeath(PlayerDeathEvent e) {
 		Manhunt.onDeath(e.getEntity(), demoteHyperion(e));
 		keepCompasses(e);
+		if(Manhunt.active()) e.getDrops().forEach(item -> tagDropper(item, e.getEntity()));
+	}
+
+	@EventHandler(ignoreCancelled = true)
+	public void onDrop(PlayerDropItemEvent e) {
+		if(Manhunt.active()) tagDropper(e.getItemDrop().getItemStack(), e.getPlayer());
+	}
+
+	private static void tagDropper(ItemStack item, Player p) {
+		if(ManhuntTier.of(item) == null) return;
+		item.editPersistentDataContainer(pdc -> pdc.set(DROPPED_BY, PersistentDataType.STRING, p.getUniqueId().toString()));
 	}
 
 	/**
-	 * Keeps the rung below the Hunter's best Manhunt Hyperion, unenchanted; the original still drops, for anyone to
-	 * pick up ({@link #onPickup}). A Stick is kept, not dropped. Null for a Speedrunner, or a Hunter who had none
-	 * (respawn hands out a Stick).
+	 * Keeps the rung below the Hunter's best Manhunt Hyperion, unenchanted; the original still drops, and only they
+	 * get the upgrade back from it ({@link #onPickup}). A Stick is kept, not dropped. Null for a Speedrunner, or a
+	 * Hunter who had none (respawn hands out a Stick).
 	 */
 	@Nullable
 	private static ManhuntTier demoteHyperion(PlayerDeathEvent e) {
@@ -98,15 +114,20 @@ public class ManhuntListener implements Listener {
 	}
 
 	/**
-	 * Walking over a Manhunt Hyperion above your best one upgrades yours to it, keeping your enchants, and the drop
-	 * is used up. The drop's enchants raise yours to their level or are added, replacing conflicting ones unless
-	 * yours is Sharpness. Anything else, or no Manhunt Hyperion to upgrade, is a normal pickup.
+	 * Walking over a Manhunt Hyperion you dropped, above your best one, upgrades yours to it, keeping your enchants,
+	 * and the drop is used up. The drop's enchants raise yours to their level or are added, replacing conflicting
+	 * ones unless yours is Sharpness. Anything else, someone else's drop, or no Manhunt Hyperion to upgrade, is a
+	 * normal pickup. Any pickup clears the dropper tag.
 	 */
 	@EventHandler(ignoreCancelled = true)
 	public void onPickup(EntityPickupItemEvent e) {
 		if(!Manhunt.active() || !(e.getEntity() instanceof Player p)) return;
-		ManhuntTier dropped = ManhuntTier.of(e.getItem().getItemStack());
+		ItemStack stack = e.getItem().getItemStack();
+		ManhuntTier dropped = ManhuntTier.of(stack);
 		if(dropped == null) return;
+		String dropper = stack.getPersistentDataContainer().get(DROPPED_BY, PersistentDataType.STRING);
+		if(dropper != null) stack.editPersistentDataContainer(pdc -> pdc.remove(DROPPED_BY));
+		if(!p.getUniqueId().toString().equals(dropper)) return;
 		PlayerInventory inventory = p.getInventory();
 		int slot = -1;
 		ManhuntTier own = null;
