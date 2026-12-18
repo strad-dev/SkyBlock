@@ -32,7 +32,7 @@ public class ManhuntCompass implements AbilityItem {
 	}
 
 	public static ItemStack getItem() {
-		return getItem(Math.max(0, Manhunt.nextOnlineSpeedrunner(0)), null);
+		return getItem(Math.max(0, Manhunt.nextTrackableSpeedrunner(0)), null);
 	}
 
 	/** For {@code ItemReloader}: keeps needle and target. */
@@ -121,7 +121,7 @@ public class ManhuntCompass implements AbilityItem {
 	@Override
 	public boolean onLeftClick(Player p) {
 		ItemStack held = p.getInventory().getItemInMainHand();
-		int next = Manhunt.nextOnlineSpeedrunner(targetOf(held) + 1);
+		int next = Manhunt.nextTrackableSpeedrunner(targetOf(held) + 1);
 		if(next < 0) {
 			p.sendMessage(Utils.msg("<red>No players to track!"));
 			p.playSound(p, Sound.ENTITY_ENDERMAN_TELEPORT, 1.0F, 0.50F);

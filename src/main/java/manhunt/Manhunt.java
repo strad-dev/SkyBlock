@@ -321,11 +321,13 @@ public final class Manhunt {
 		return at < 0 ? null : Bukkit.getPlayer(SPEEDRUNNERS.get(at));
 	}
 
-	public static int nextOnlineSpeedrunner(int from) {
+	public static int nextTrackableSpeedrunner(int from) {
+		boolean onlyOne = onlineSpeedrunners().size() == 1;
 		int n = SPEEDRUNNERS.size();
 		for(int i = 0; i < n; i++) {
 			int at = Math.floorMod(from + i, n);
-			if(Bukkit.getPlayer(SPEEDRUNNERS.get(at)) != null) return at;
+			Player p = Bukkit.getPlayer(SPEEDRUNNERS.get(at));
+			if(p != null && (onlyOne || aliveSpeedrunner(p))) return at;
 		}
 		return -1;
 	}
