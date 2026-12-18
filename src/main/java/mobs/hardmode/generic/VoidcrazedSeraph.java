@@ -2,6 +2,7 @@ package mobs.hardmode.generic;
 
 import listeners.CustomDamage;
 import listeners.DamageType;
+import misc.BossHitters;
 import misc.DamageData;
 import misc.GuardianBeams;
 import misc.Plugin;
@@ -125,6 +126,7 @@ public class VoidcrazedSeraph implements CustomMob {
 			damagee.getWorld().playSound(damagee, Sound.BLOCK_ANVIL_PLACE, 0.5F, 0.5F);
 			return false;
 		} else if(damagee.getHealth() - originalDamage < 833 && damagee.getScoreboardTags().contains("833Trigger")) {
+			if(damager instanceof Player p) BossHitters.record(damagee, p);
 			damagee.addScoreboardTag("Invulnerable");
 			damagee.removeScoreboardTag("833Trigger");
 			damagee.setHealth(833.0);
@@ -160,7 +162,7 @@ public class VoidcrazedSeraph implements CustomMob {
 				if(tickCounter[0] % 10 == 0) {
 					Set<Player> damagedPlayers = new HashSet<>();
 					for(Player player : Bukkit.getOnlinePlayers()) {
-						if(!player.getWorld().equals(center.getWorld())) continue;
+						if(!player.getWorld().equals(center.getWorld()) || !BossHitters.hit(damagee, player)) continue;
 						Location playerLoc = player.getLocation();
 
 						// Over 24 blocks out takes the beam's 4 damage per 0.5s, so the phase can't be range-cheesed.

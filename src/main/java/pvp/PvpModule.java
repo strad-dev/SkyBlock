@@ -30,6 +30,7 @@ public final class PvpModule {
 		DuelManager duels = new DuelManager(plugin, cfg, stats, loadouts);
 		PvpListener listener = new PvpListener(cfg, stats, duels);
 		plugin.getServer().getPluginManager().registerEvents(listener, plugin);
+		plugin.getServer().getPluginManager().registerEvents(new ArenaBuckets(), plugin);
 		listener.start(plugin);
 		PvpHooks.install(listener);
 

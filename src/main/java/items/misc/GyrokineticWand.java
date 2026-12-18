@@ -16,7 +16,10 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.RayTraceResult;
+import org.bukkit.util.Transformation;
 import org.bukkit.util.Vector;
+import org.joml.AxisAngle4f;
+import org.joml.Vector3f;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -91,154 +94,79 @@ public class GyrokineticWand implements AbilityItem {
 			}
 		}.runTaskTimer(Plugin.getInstance(), 0L, 1L);
 
-		Material[] blockTypes = {Material.OBSIDIAN, Material.PURPLE_CONCRETE, Material.PURPLE_STAINED_GLASS};
-		List<FallingBlock> fallingBlocks = new ArrayList<>();
-		boolean[] effectEnded = {false}; // Flag to track if effect has ended
+Material[] blockTypes = {Material.OBSIDIAN, Material.PURPLE_CONCRETE, Material.PURPLE_STAINED_GLASS};
+		World world = Objects.requireNonNull(rift.getWorld());
+		List<BlockDisplay> blocks = new ArrayList<>();
+		List<Vector> startPositions = new ArrayList<>();
 
-		// Initial block spawning
 		for(double angle = 0; angle < Math.PI * 2; angle += Math.PI / 32) {
 			double x = rift.getX() + Math.cos(angle) * 10;
 			double z = rift.getZ() + Math.sin(angle) * 10;
+			Location blockLoc = new Location(world, x, airAbove(world, x, rift.getY(), z), z);
 
-			// Find the next air block going upwards from the requested location
-			double y = rift.getY();
-			while (!Objects.requireNonNull(rift.getWorld()).getBlockAt((int) x, (int) y, (int) z).getType().isAir() && y < rift.getWorld().getMaxHeight()) {
-				y++;
-			}
-			y += 0.05; // Place falling block 0.05 above the air block
-			Location blockLoc = new Location(rift.getWorld(), x, Math.max(y, rift.getY()), z);
-
-			Material blockType = blockTypes[(int) (Random.of(rift.getWorld()).nextDouble() * blockTypes.length)];
-			FallingBlock block = rift.getWorld().spawn(blockLoc, FallingBlock.class, fb -> fb.setBlockData(blockType.createBlockData()));
-			block.setGravity(false);
-			block.setDropItem(false);
-			block.setInvulnerable(true);
-
-			block.setHurtEntities(false);
-			block.setPersistent(true);
-			block.setCancelDrop(true);
-
-			fallingBlocks.add(block);
+			Material blockType = blockTypes[(int) (Random.of(world).nextDouble() * blockTypes.length)];
+			blocks.add(world.spawn(blockLoc, BlockDisplay.class, d -> {
+				d.setBlock(blockType.createBlockData());
+				d.setTransformation(new Transformation(new Vector3f(-0.5f, 0, -0.5f), new AxisAngle4f(), new Vector3f(1, 1, 1), new AxisAngle4f()));
+				d.setTeleportDuration(2);
+				d.setPersistent(false);
+			}));
+			startPositions.add(blockLoc.toVector());
 		}
-
-		// Ensure blocks don't place by constantly checking and respawning if needed
-		BukkitRunnable blockChecker = new BukkitRunnable() {
-			@Override
-			public void run() {
-				if(effectEnded[0]) {
-					cancel();
-					return;
-				}
-
-				List<FallingBlock> toRemove = new ArrayList<>();
-				List<FallingBlock> toAdd = new ArrayList<>();
-
-				for(FallingBlock block : fallingBlocks) {
-					if(block.isDead() || !block.isValid()) {
-						// The block has turned into a real block or disappeared
-						toRemove.add(block);
-
-						// Create a new block at the same location
-						Material blockType = blockTypes[(int) (Random.of(rift.getWorld()).nextDouble() * blockTypes.length)];
-						Location respawnLoc = block.getLocation().clone().add(0, 0.1, 0);
-
-						FallingBlock newBlock = respawnLoc.getWorld().spawn(respawnLoc, FallingBlock.class, fb -> fb.setBlockData(blockType.createBlockData()));
-						newBlock.setGravity(false);
-						newBlock.setDropItem(false);
-						newBlock.setInvulnerable(true);
-						newBlock.setHurtEntities(false);
-						newBlock.setPersistent(true);
-						newBlock.setCancelDrop(true);
-
-						toAdd.add(newBlock);
-					}
-				}
-
-				// Update our block list
-				fallingBlocks.removeAll(toRemove);
-				fallingBlocks.addAll(toAdd);
-
-				if(fallingBlocks.isEmpty()) {
-					cancel();
-				}
-			}
-		};
-		blockChecker.runTaskTimer(Plugin.getInstance(), 5L, 5L);
 
 		new BukkitRunnable() {
 			int tick = 0;
-			final List<Location> initialPositions = new ArrayList<>();
 			final double TOTAL_TICKS = 60.0; // 3 seconds
 			final double CONVERGE_TICKS = 40.0; // 2 seconds to converge
 
 			@Override
 			public void run() {
-				if(tick == 0) {
-					for(FallingBlock block : fallingBlocks) {
-						initialPositions.add(block.getLocation());
-					}
-				}
-
 				if(tick >= TOTAL_TICKS) {
-					effectEnded[0] = true;
-					fallingBlocks.forEach(block -> {
+					blocks.forEach(block -> {
 						if(block.isValid()) {
 							block.remove();
 						}
 					});
-					fallingBlocks.clear();
 					cancel();
 					return;
 				}
 
 				double progress = Math.min(tick / CONVERGE_TICKS, 1.0);
 
-				for(int i = 0; i < fallingBlocks.size(); i++) {
-					FallingBlock block = fallingBlocks.get(i);
-					if(!block.isValid()) continue; // Skip invalid blocks
+				for(int i = 0; i < blocks.size(); i++) {
+					BlockDisplay block = blocks.get(i);
+					if(!block.isValid()) continue;
 
-					Location startLoc = i < initialPositions.size() ?
-							initialPositions.get(i) : block.getLocation();
+					Vector startLoc = startPositions.get(i);
 
 					// Linear interpolation between start and rift
-					Vector direction = rift.toVector().subtract(startLoc.toVector());
-					Vector currentPos = startLoc.toVector().add(direction.multiply(progress));
+					Vector direction = rift.toVector().subtract(startLoc);
+					Vector currentPos = startLoc.clone().add(direction.multiply(progress));
 
 					if(progress < 1.0) {
-						// Add constant wobble effect 
+						// Add constant wobble effect
 						Vector wobble = new Vector(
-								(Random.of(rift.getWorld()).nextDouble() - 0.5) * 4,
-								(Random.of(rift.getWorld()).nextDouble() - 0.5) * 4,
-								(Random.of(rift.getWorld()).nextDouble() - 0.5) * 4
+								(Random.of(world).nextDouble() - 0.5) * 4,
+								(Random.of(world).nextDouble() - 0.5) * 4,
+								(Random.of(world).nextDouble() - 0.5) * 4
 						);
 
 						currentPos.add(wobble);
 					} else {
 						// Keep blocks at center with slight wobble
 						Vector wobble = new Vector(
-								(Random.of(rift.getWorld()).nextDouble() - 0.5) * 2,
-								(Random.of(rift.getWorld()).nextDouble() - 0.5) * 2,
-								(Random.of(rift.getWorld()).nextDouble() - 0.5) * 2
+								(Random.of(world).nextDouble() - 0.5) * 2,
+								(Random.of(world).nextDouble() - 0.5) * 2,
+								(Random.of(world).nextDouble() - 0.5) * 2
 						);
 						currentPos = rift.toVector().add(wobble);
 					}
 
-					Location targetLoc = currentPos.toLocation(rift.getWorld());
-
 					// Ensure minimum height above ground
-					// Find the next air block going upwards from the requested location
-					double minY = rift.getY();
-					while (!Objects.requireNonNull(rift.getWorld()).getBlockAt(targetLoc.getBlockX(), (int) minY, targetLoc.getBlockY()).getType().isAir() && minY < rift.getWorld().getMaxHeight()) {
-						minY++;
-					}
-					minY += 0.05; // Place falling block 0.05 above the air block
-					targetLoc.setY(Math.max(targetLoc.getY(), minY));
-					targetLoc.setY(Math.max(targetLoc.getY(), minY));
+					currentPos.setY(Math.max(currentPos.getY(), airAbove(world, currentPos.getX(), rift.getY(), currentPos.getZ())));
 
-					// Calculate velocity vector based on distance to target with increased speed
-					Vector velocity = targetLoc.toVector().subtract(block.getLocation().toVector()).multiply(0.3);
-
-					block.setVelocity(velocity);
+					Location now = block.getLocation();
+					block.teleport(now.add(currentPos.subtract(now.toVector()).multiply(0.3)));
 				}
 
 				tick++;
@@ -287,6 +215,16 @@ public class GyrokineticWand implements AbilityItem {
 		return true;
 	}
 
+	private static double airAbove(World world, double x, double fromY, double z) {
+		int bx = Location.locToBlock(x);
+		int bz = Location.locToBlock(z);
+		double y = fromY;
+		while(!world.getBlockAt(bx, Location.locToBlock(y), bz).getType().isAir() && y < world.getMaxHeight()) {
+			y++;
+		}
+		return y + 0.05;
+	}
+
 	@Override
 	public int manaCost() {
 		return MANA_COST;
@@ -301,4 +239,4 @@ public class GyrokineticWand implements AbilityItem {
 	public int cooldown() {
 		return COOLDOWN;
 	}
-}
+}

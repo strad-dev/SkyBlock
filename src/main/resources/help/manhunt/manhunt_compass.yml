@@ -15,7 +15,9 @@ entries:
     item: minecraft:name_tag
     title: "Changing Target"
     text:
-      - "Sneak and right click to move to the next Speedrunner. This only works with 2 or more Speedrunners, otherwise it just tracks."
+      - "Left click to move to the next Speedrunner. With only one Speedrunner it stays on them."
+      - ""
+      - "The compass can't break blocks while held, since left click is its ability."
       - ""
       - "The target is stored on each compass, so two compasses can follow two players."
   - slot: 16

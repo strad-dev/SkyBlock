@@ -28,7 +28,7 @@ public class SavingGrace implements AbilityItem {
 		lore.add(Utils.mm(ID));
 		lore.add(Utils.mm(""));
 		lore.add(Utils.mm("<gold>Ability: Revive <green><bold>RIGHT CLICK"));
-		lore.addAll(MinecraftFont.wrapLore("<gray>Pick a dead teammate. After 5 seconds they come back to life on you, starting from scratch. Consumed on use."));
+		lore.addAll(MinecraftFont.wrapLore("<gray>Revive a dead teammate.  After <green>5</green> seconds, they are respawned at your position."));
 		lore.add(Utils.mm(""));
 		lore.add(Utils.mm("<red><bold><obfuscated>a</obfuscated> VERY SPECIAL ITEM <obfuscated>a</obfuscated>"));
 

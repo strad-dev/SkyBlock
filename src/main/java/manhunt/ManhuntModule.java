@@ -37,6 +37,9 @@ public final class ManhuntModule {
 
 		plugin.getServer().getPluginManager().registerEvents(new ManhuntListener(), plugin);
 		plugin.getServer().getPluginManager().registerEvents(new ManhuntGhosts(), plugin);
+		plugin.getServer().getPluginManager().registerEvents(new ManhuntLocatorBar(), plugin);
+		ManhuntLocatorBar.installAll();
+		ManhuntLocatorBar.refresh();
 		ManhuntGhosts.start();
 
 		for(Recipe recipe : AddRecipes.addManhuntRecipes(plugin)) {

@@ -42,6 +42,11 @@ public final class BossHitters {
 		pdc.set(key(), PersistentDataType.LIST.strings(), updated);
 	}
 
+	public static boolean hit(LivingEntity boss, Player player) {
+		return boss.getPersistentDataContainer().getOrDefault(key(), PersistentDataType.LIST.strings(), List.of())
+				.contains(player.getUniqueId().toString());
+	}
+
 	public static void grant(String advancement, LivingEntity boss, @Nullable Player killer) {
 		award(advancement, killer);
 		for(String id : boss.getPersistentDataContainer().getOrDefault(key(), PersistentDataType.LIST.strings(), List.of())) {

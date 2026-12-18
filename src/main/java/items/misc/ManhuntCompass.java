@@ -21,7 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Hunters' tracker. Right click points the needle at the target; sneak right click cycles targets. Target is
+ * Hunters' tracker. Right click points the needle at the target; left click cycles targets. Target is
  * on the stack (an index into {@link Manhunt#speedrunners()}), so two compasses can track two players.
  */
 public class ManhuntCompass implements AbilityItem {
@@ -32,7 +32,7 @@ public class ManhuntCompass implements AbilityItem {
 	}
 
 	public static ItemStack getItem() {
-		return getItem(0, null);
+		return getItem(Math.max(0, Manhunt.nextOnlineSpeedrunner(0)), null);
 	}
 
 	/** For {@code ItemReloader}: keeps needle and target. */
@@ -67,7 +67,7 @@ public class ManhuntCompass implements AbilityItem {
 		lore.add(Utils.mm("<gold>Ability: Track <green><bold>RIGHT CLICK"));
 		lore.addAll(MinecraftFont.wrapLore("<gray>Point the needle at the tracked Speedrunner's position right now."));
 		lore.add(Utils.mm(""));
-		lore.add(Utils.mm("<gold>Ability: Change Target <green><bold>SNEAK RIGHT CLICK"));
+		lore.add(Utils.mm("<gold>Ability: Change Target <green><bold>LEFT CLICK"));
 		lore.addAll(MinecraftFont.wrapLore("<gray>Move to the next Speedrunner."));
 		lore.add(Utils.mm(""));
 		lore.add(Utils.mm("<red><bold><obfuscated>a</obfuscated> VERY SPECIAL ITEM <obfuscated>a</obfuscated>"));
@@ -86,22 +86,12 @@ public class ManhuntCompass implements AbilityItem {
 
 	@Override
 	public boolean hasLeftClickAbility() {
-		return false;
+		return true;
 	}
 
 	@Override
 	public boolean onRightClick(Player p) {
 		ItemStack held = p.getInventory().getItemInMainHand();
-
-		// With one or no Speedrunner, sneak right click is just a Track.
-		if(p.isSneaking() && Manhunt.speedrunners().size() > 1) {
-			int next = (targetOf(held) + 1) % Manhunt.speedrunners().size();
-			p.getInventory().setItemInMainHand(getItem(next, needleOf(held)));
-			p.sendMessage(Utils.msg("<green>Now tracking " + Manhunt.speedrunnerName(next) + "."));
-			p.playSound(p, Sound.UI_BUTTON_CLICK, 1, 1.5F);
-			return true;
-		}
-
 		Player target = Manhunt.speedrunnerAt(targetOf(held));
 		// Offline or other dimension: leave the needle on their last known spot.
 		if(target == null || !target.getWorld().equals(p.getWorld())) {
@@ -124,8 +114,23 @@ public class ManhuntCompass implements AbilityItem {
 	}
 
 	@Override
+	public boolean leftClickAirOnly() {
+		return true;
+	}
+
+	@Override
 	public boolean onLeftClick(Player p) {
-		return false;
+		ItemStack held = p.getInventory().getItemInMainHand();
+		int next = Manhunt.nextOnlineSpeedrunner(targetOf(held) + 1);
+		if(next < 0) {
+			p.sendMessage(Utils.msg("<red>No players to track!"));
+			p.playSound(p, Sound.ENTITY_ENDERMAN_TELEPORT, 1.0F, 0.50F);
+			return true;
+		}
+		p.getInventory().setItemInMainHand(getItem(next, needleOf(held)));
+		p.sendMessage(Utils.msg("<green>Now tracking " + Manhunt.speedrunnerName(next) + "."));
+		p.playSound(p, Sound.UI_BUTTON_CLICK, 1, 1.5F);
+		return true;
 	}
 
 	@Override

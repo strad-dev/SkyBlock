@@ -3,6 +3,7 @@ package pvp;
 import items.armor.*;
 import items.misc.*;
 import items.weapons.Claymore;
+import items.weapons.RagnarockAxe;
 import items.weapons.Scylla;
 import items.weapons.SwordOfBadHealth;
 import items.weapons.Terminator;
@@ -28,6 +29,15 @@ public final class DuelKit {
 	 * starts from and resets to.
 	 */
 	public static ItemStack[] defaultLoadout() {
+		if (built == null) built = build();
+		ItemStack[] a = new ItemStack[built.length];
+		for (int i = 0; i < a.length; i++) a[i] = built[i] == null ? null : built[i].clone();
+		return a;
+	}
+
+	private static ItemStack[] built;
+
+	private static ItemStack[] build() {
 		ItemStack[] a = new ItemStack[41];
 		a[0] = k(Scylla.getItem());        // "sharpness hyperion"
 		a[1] = k(AOTV.getItem());
@@ -36,14 +46,15 @@ public final class DuelKit {
 		a[4] = k(Terminator.getItem());
 		a[5] = k(WandOfAtonement.getItem());
 		a[6] = k(SwordOfBadHealth.getItem());
-		a[7] = k(HolyIce.getItem());
+		a[7] = k(RagnarockAxe.getItem());
 		a[8] = new ItemStack(Material.GOLDEN_CARROT, 64);
 		a[9] = k(WardenHelmet.getItem());
 		a[10] = k(NecronElytra.getItem());
 		a[11] = k(GoldorLeggings.getItem());
 		a[28] = k(BonzoStaff.getItem());
 		a[33] = k(GyrokineticWand.getItem());
-		a[34] = new ItemStack(Material.WATER_BUCKET);
+		a[34] = k(HolyIce.getItem());
+		a[35] = ArenaBuckets.stamp(new ItemStack(Material.WATER_BUCKET));
 		a[36] = k(WitherKingCrown.getItem());
 		a[37] = k(PrimalDragonChestplate.getItem());
 		a[38] = k(NecromancerLordLeggings.getItem());
@@ -52,13 +63,17 @@ public final class DuelKit {
 		return a;
 	}
 
+	static boolean keptClean(ItemStack item) {
+		return misc.Utils.firstLorePlain(item).equals("skyblock/combat/sword_of_bad_health");
+	}
+
 	/** Kit enchants by material type. */
 	private static ItemStack k(ItemStack item) {
 		if (item == null) return null;
 		Material m = item.getType();
 		String n = m.name();
 
-		if (n.endsWith("_SWORD")) {
+		if (n.endsWith("_SWORD") && !keptClean(item)) {
 			// Sharpness, Smite and Bane VII (they stack here), plus the sword set.
 			item.addUnsafeEnchantment(Enchantment.SHARPNESS, 7);
 			item.addUnsafeEnchantment(Enchantment.SMITE, 7);
@@ -66,6 +81,8 @@ public final class DuelKit {
 			item.addUnsafeEnchantment(Enchantment.SWEEPING_EDGE, 4);
 			item.addUnsafeEnchantment(Enchantment.FIRE_ASPECT, 2);
 			item.addUnsafeEnchantment(Enchantment.KNOCKBACK, 2);
+		} else if (n.endsWith("_AXE")) {
+			item.addUnsafeEnchantment(Enchantment.SHARPNESS, 7);
 		}
 
 		boolean helmet = n.endsWith("_HELMET");
@@ -75,19 +92,13 @@ public final class DuelKit {
 		if (helmet || chest || legs || boots) {
 			item.addUnsafeEnchantment(Enchantment.PROTECTION, 5);
 		}
-		if (helmet) {
-			item.addUnsafeEnchantment(Enchantment.AQUA_AFFINITY, 1);
-			item.addUnsafeEnchantment(Enchantment.RESPIRATION, 3);
-		}
 		if (legs) {
 			item.addUnsafeEnchantment(Enchantment.SWIFT_SNEAK, 3);
 		}
 		if (boots) {
 			item.addUnsafeEnchantment(Enchantment.FEATHER_FALLING, 5);
-			item.addUnsafeEnchantment(Enchantment.SOUL_SPEED, 3);
-			item.addUnsafeEnchantment(Enchantment.DEPTH_STRIDER, 3);
 		}
-		if (n.endsWith("_SHOVEL") || n.endsWith("_PICKAXE")) {
+		if (n.endsWith("_PICKAXE")) {
 			item.addUnsafeEnchantment(Enchantment.EFFICIENCY, 6);
 		}
 		if (m == Material.BOW) {

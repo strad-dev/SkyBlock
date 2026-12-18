@@ -2,6 +2,7 @@ package pvp;
 
 import listeners.ItemReloader;
 import misc.Utils;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
 
 import java.util.HashMap;
@@ -13,9 +14,9 @@ import java.util.UUID;
  * copies, and only the palette is rebuilt ({@link PvpLoadoutMenu#palette()}) every open.
  *
  * Same job as the network's {@code pvp.PvpItemRefresh}, but with the real items: a SkyBlock item goes through
- * {@link ItemReloader#refreshItem}, which keeps enchants and stack size (and glint items free of real
- * enchants). Plain vanilla entries match a template by material, so {@code PvpLoadoutMenu.preEnchant}
- * changes reach them too. An item that resolves to nothing is LEFT AS IS, never deleted.
+ * {@link ItemReloader#refreshItem}, which keeps stack size (and glint items free of real enchants). Enchants are
+ * the template's exactly (the editor can't enchant), so a kit enchant removed is removed from saved copies too.
+ * Plain vanilla entries match a template by material. An item that resolves to nothing is LEFT AS IS, never deleted.
  */
 public final class PvpItemRefresh {
 	private PvpItemRefresh() {}
@@ -50,12 +51,16 @@ public final class PvpItemRefresh {
 	/** Current version of a saved item, or null if already current or it resolves to nothing. */
 	public static ItemStack refresh(ItemStack saved, Map<String, ItemStack> templates) {
 		if (saved == null || saved.getType().isAir()) return null;
-		ItemStack fresh = ItemReloader.refreshItem(saved); // custom item: rebuilt from its getItem()
+		ItemStack tmpl = templates.get(key(saved));
+		ItemStack base = saved.clone();
+		if (tmpl != null) {
+			for (Enchantment e : saved.getEnchantments().keySet()) base.removeEnchantment(e);
+			base.addUnsafeEnchantments(tmpl.getEnchantments());
+		}
+		ItemStack fresh = ItemReloader.refreshItem(base); // custom item: rebuilt from its getItem()
 		if (fresh == null) {
-			ItemStack tmpl = templates.get(key(saved));    // vanilla: palette's current version
-			if (tmpl == null) return null;
+			if (tmpl == null) return null;                 // vanilla: palette's current version
 			fresh = tmpl.clone();
-			fresh.addUnsafeEnchantments(saved.getEnchantments()); // player's enchants win, as in refreshItem
 			fresh.setAmount(saved.getAmount());
 		}
 		ItemReloader.modifyVanillaArmor(fresh); // no-op for skyblock/ items; same fixup as login

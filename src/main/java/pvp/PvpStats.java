@@ -72,7 +72,7 @@ public class PvpStats {
 
 	// ===== FFA =====
 	public void recordKill(Player killer, Player victim) {
-		if (!enabled) return;
+		if (!enabled || exempt(killer) && exempt(victim)) return;
 		if (!exempt(killer)) {
 			Entry k = entry(killer);
 			k.kills++;
@@ -99,7 +99,7 @@ public class PvpStats {
 
 	// ===== 1v1 =====
 	public void recordDuel(Player winner, Player loser) {
-		if (!enabled) return;
+		if (!enabled || exempt(winner) && exempt(loser)) return;
 		if (!exempt(winner)) {
 			Entry w = entry(winner);
 			w.wins++;
@@ -121,7 +121,7 @@ public class PvpStats {
 
 	// ===== combat (frequent, flushed on the timer) =====
 	public void addDamage(Player dealer, Player taker, double amount) {
-		if (!enabled) return;
+		if (!enabled || exempt(dealer) && exempt(taker)) return;
 		if (!exempt(dealer)) entry(dealer).damageDealt += amount;
 		if (!exempt(taker)) entry(taker).damageTaken += amount;
 		dirty = true;

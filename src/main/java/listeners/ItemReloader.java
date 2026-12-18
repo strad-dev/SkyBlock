@@ -75,9 +75,11 @@ public class ItemReloader implements Listener {
 	}
 
 	private static final Set<UUID> queued = new HashSet<>();
+	private static final String NO_SWEEP_TAG = "no_item_sweep";
 
 	/** One sweep per player per tick: breaking a chest minecart dropped 27 stacks, each pickup queuing its own. */
 	private static void sweepNextTick(Player p) {
+		if(p.getScoreboardTags().contains(NO_SWEEP_TAG)) return;
 		if(!queued.add(p.getUniqueId())) return;
 		Utils.scheduleTask(() -> {
 			queued.remove(p.getUniqueId());
@@ -99,7 +101,7 @@ public class ItemReloader implements Listener {
 	/** Hotbar switch. Without the sweep's updateInventory the client kept showing what it had cached. */
 	@EventHandler
 	public void onItemHeld(PlayerItemHeldEvent e) {
-		if(e.getPlayer().getScoreboardTags().contains("no_hold_sweep")) return;
+		if(e.getPlayer().getScoreboardTags().contains(NO_SWEEP_TAG)) return;
 		sweep(e.getPlayer());
 	}
 
@@ -451,6 +453,7 @@ public class ItemReloader implements Listener {
 			case "skyblock/combat/dark_claymore" -> Claymore.getItem(item.getEnchantments());
 			// Was missing here, so a saved Sword of Bad Health's lore never matched its enchantments.
 			case "skyblock/combat/sword_of_bad_health" -> SwordOfBadHealth.getItem(item.getEnchantments());
+			case "skyblock/combat/ragnarock_axe" -> RagnarockAxe.getItem(item.getEnchantments());
 			case "skyblock/combat/warden_helmet" -> WardenHelmet.getItem();
 			case "skyblock/combat/wither_king_crown" -> WitherKingCrown.getItem();
 			case NecronElytra.ID -> NecronElytra.getItem(NecronElytra.isChestplate(item));

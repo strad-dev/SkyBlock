@@ -17,14 +17,14 @@ entries:
     item: minecraft:gold_nugget
     title: "Costs"
     text:
-      - "Hyperion <dark_aqua>16<gray>, Gyrokinetic Wand <dark_aqua>50<gray>, Holy Ice <dark_aqua>20<gray>, Ice Spray Wand <dark_aqua>6<gray>, Tactical Insertion <dark_aqua>10<gray>, both wands <dark_aqua>10<gray>."
+      - "Hyperion <dark_aqua>16<gray>, Gyrokinetic Wand <dark_aqua>50<gray>, Ragnarock Axe <dark_aqua>30<gray>, Holy Ice <dark_aqua>20<gray>, Ice Spray Wand <dark_aqua>6<gray>, Tactical Insertion <dark_aqua>10<gray>, both wands <dark_aqua>10<gray>."
       - ""
       - "Aspect of the Void and Bonzo's Staff cost <dark_aqua>1<gray>. Terminator and Sword of Bad Health are free."
   - slot: 16
     item: minecraft:recovery_compass
     title: "Cooldowns"
     text:
-      - "Gyrokinetic Wand <green>30s<gray>, Tactical Insertion <green>20s<gray>, Ice Spray Wand, wands and Sword of Bad Health <green>5s<gray>, Holy Ice <green>3s<gray>, Terminator's Salvation <green>0.8s<gray>."
+      - "Gyrokinetic Wand <green>30s<gray>, Tactical Insertion and Ragnarock Axe <green>20s<gray>, Ice Spray Wand, wands and Sword of Bad Health <green>5s<gray>, Holy Ice <green>3s<gray>, Terminator's Salvation <green>0.8s<gray>."
       - ""
       - "Hyperion, Aspect of the Void and Bonzo's Staff have no cooldown."
       - ""

@@ -20,6 +20,13 @@ public final class DamageNumbers {
 			"<green>", "<gold>", "<red>"};
 
 	private static final Map<UUID, Deque<TextDisplay>> LIVE = new HashMap<>();
+	private static final int TEXT_CACHE = 1024;
+	private static final Map<String, net.kyori.adventure.text.Component> TEXT = new LinkedHashMap<>(256, 0.75f, true) {
+		@Override
+		protected boolean removeEldestEntry(Map.Entry<String, net.kyori.adventure.text.Component> e) {
+			return size() > TEXT_CACHE;
+		}
+	};
 
 	private static boolean enabled = true;
 
@@ -53,14 +60,21 @@ public final class DamageNumbers {
 			if(oldest != null && oldest.isValid()) oldest.remove();
 		}
 
+		pvp.DuelArena arena = pvp.PvpHooks.duelArenaAt(at);
 		TextDisplay display = target.getWorld().spawn(at, TextDisplay.class, d -> {
-			d.text(Utils.msg(format(damage, colour)));
+			d.text(TEXT.computeIfAbsent(format(damage, colour), Utils::msg));
 			d.setBillboard(Display.Billboard.CENTER);
 			d.setSeeThrough(true);
 			d.setShadowed(true);
 			d.setViewRange(0.4f);
 			d.setPersistent(false);
+			if(arena != null) d.setVisibleByDefault(false);
 		});
+		if(arena != null) {
+			for(Player p : target.getWorld().getPlayers()) {
+				if(arena.bounds().contains(p.getLocation()) || pvp.PvpHooks.spectatingDuel(p)) p.showEntity(Plugin.getInstance(), display);
+			}
+		}
 		q.addLast(display);
 
 		Bukkit.getScheduler().runTaskLater(Plugin.getInstance(), () -> {

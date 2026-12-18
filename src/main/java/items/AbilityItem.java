@@ -29,6 +29,10 @@ public interface AbilityItem extends CustomItem {
 		return false;
 	}
 
+	default boolean leftClickAirOnly() {
+		return false;
+	}
+
 	String cooldownTag();
 
 	int cooldown();

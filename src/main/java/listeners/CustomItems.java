@@ -163,6 +163,9 @@ public class CustomItems implements Listener {
 			} else {
 				item = null;
 			}
+			if(item != null && item.leftClickAirOnly() && (e.getAction() == Action.LEFT_CLICK_BLOCK || e.getAction() == Action.PHYSICAL)) {
+				item = null;
+			}
 			if(item != null) {
 				// Left click on an item with no left-click ability does nothing, and must not spam ability messages.
 				boolean leftClickNoAbility = (e.getAction().equals(Action.LEFT_CLICK_AIR) || e.getAction().equals(Action.LEFT_CLICK_BLOCK)) && !item.hasLeftClickAbility();

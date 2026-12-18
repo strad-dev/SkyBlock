@@ -392,7 +392,7 @@ public final class PvpLoadoutMenu implements CommandExecutor, Listener {
 	public static List<ItemStack> palette() {
 		List<ItemStack> out = new ArrayList<>(CreativeMenu.loadoutPalette());
 		out.add(new ItemStack(Material.GOLDEN_CARROT, 64));
-		out.add(new ItemStack(Material.WATER_BUCKET));
+		out.add(ArenaBuckets.stamp(new ItemStack(Material.WATER_BUCKET)));
 		out.add(new ItemStack(Material.TOTEM_OF_UNDYING));
 		out.replaceAll(PvpLoadoutMenu::preEnchant);
 		return out;
@@ -406,20 +406,27 @@ public final class PvpLoadoutMenu implements CommandExecutor, Listener {
 	private static ItemStack preEnchant(ItemStack it) {
 		if (it == null) return null;
 		String n = it.getType().name();
-		if (n.endsWith("_SWORD") || n.endsWith("_AXE")) {
+		if ((n.endsWith("_SWORD") || n.endsWith("_AXE")) && !DuelKit.keptClean(it)) {
 			it.addUnsafeEnchantment(Enchantment.SHARPNESS, 7);
 			if (n.endsWith("_SWORD")) {
 				it.addUnsafeEnchantment(Enchantment.SMITE, 7);
 				it.addUnsafeEnchantment(Enchantment.BANE_OF_ARTHROPODS, 7);
+				it.addUnsafeEnchantment(Enchantment.SWEEPING_EDGE, 4);
+				it.addUnsafeEnchantment(Enchantment.FIRE_ASPECT, 2);
+				it.addUnsafeEnchantment(Enchantment.KNOCKBACK, 2);
 			}
-			it.addUnsafeEnchantment(Enchantment.FIRE_ASPECT, 2);
 		} else if (it.getType() == Material.BOW || it.getType() == Material.CROSSBOW) {
 			it.addUnsafeEnchantment(Enchantment.POWER, 7);
+			if (it.getType() == Material.BOW) {
+				it.addUnsafeEnchantment(Enchantment.FLAME, 1);
+				it.addUnsafeEnchantment(Enchantment.PUNCH, 2);
+			}
 		} else if (n.endsWith("_PICKAXE")) {
 			it.addUnsafeEnchantment(Enchantment.EFFICIENCY, 6);
 			it.addUnsafeEnchantment(Enchantment.FORTUNE, 4);
 		} else if (n.endsWith("_HELMET") || n.endsWith("_CHESTPLATE") || n.endsWith("_LEGGINGS") || n.endsWith("_BOOTS") || it.getType() == Material.ELYTRA) {
 			it.addUnsafeEnchantment(Enchantment.PROTECTION, 5);
+			if (n.endsWith("_LEGGINGS")) it.addUnsafeEnchantment(Enchantment.SWIFT_SNEAK, 3);
 			if (n.endsWith("_BOOTS")) it.addUnsafeEnchantment(Enchantment.FEATHER_FALLING, 5);
 		}
 		ItemStack refreshed = ItemReloader.refreshItem(it);

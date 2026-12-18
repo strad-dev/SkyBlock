@@ -26,10 +26,9 @@ import java.util.Map;
 public class SwordOfBadHealth implements AbilityItem {
 	private static final String COOLDOWN_TAG = "BadHealthCooldown";
 	private static final int COOLDOWN = 100;
-	/** Cost is a share of max health so it scales with a bigger pool. {@code DAMAGE_BONUS} is read by
-	 *  {@link CustomDamage#calculateFinalDamage}; all three are quoted by the lore. */
-	public static final double HEALTH_SHARE = 0.10;
-	public static final double DAMAGE_BONUS = 1.1;
+	/** {@code DAMAGE_BONUS} is read by {@link CustomDamage#calculateFinalDamage}; all three are quoted by the lore. */
+	public static final double HEALTH_COST = 1;
+	public static final double DAMAGE_BONUS = 1.2;
 	public static final long BUFF_TICKS = 100L;
 
 	/** Before enchants. Quoted on the lore. */
@@ -59,10 +58,10 @@ public class SwordOfBadHealth implements AbilityItem {
 		lore.addAll(Utils.bonusDamageLore(enchants));
 		lore.add(Utils.mm(""));
 		lore.add(Utils.mm("<gold>Ability: Bad Health <green><bold>RIGHT CLICK"));
-		lore.add(Utils.mm("<gray>Use <red>" + Utils.percent(HEALTH_SHARE) + "<gray> of your max health"));
+		lore.add(Utils.mm("<gray>Use <red>" + Utils.damageNumber(HEALTH_COST) + "<gray> health"));
 		lore.add(Utils.mm("<gray>to gain <red>+" + Utils.percent(DAMAGE_BONUS - 1)
 				+ " Damage<gray> for <green>" + BUFF_TICKS / 20 + "s<gray>."));
-		lore.add(Utils.mm("<dark_gray>Health Cost: <red>" + Utils.percent(HEALTH_SHARE) + " of max"));
+		lore.add(Utils.mm("<dark_gray>Health Cost: <red>" + Utils.damageNumber(HEALTH_COST)));
 		lore.add(Utils.mm("<dark_gray>Cooldown: <green>" + COOLDOWN / 20 + "s"));
 		lore.add(Utils.mm(""));
 		lore.add(Utils.mm("<blue><bold><obfuscated>a</obfuscated> RARE SWORD <obfuscated>a</obfuscated>"));
@@ -81,13 +80,13 @@ public class SwordOfBadHealth implements AbilityItem {
 
 	@Override
 	public boolean onRightClick(Player p) {
-		// Was a flat 2, which is only 10% on 20 max health. Absolute damage, so armour can't soak it.
-		double cost = p.getAttribute(Attribute.MAX_HEALTH).getValue() * HEALTH_SHARE;
+		// Absolute damage, so armour can't soak it.
+		double cost = HEALTH_COST;
 		if(p.getHealth() > cost) {
 			CustomDamage.calculateFinalDamage(p, p, cost, DamageType.ABSOLUTE);
 			p.addScoreboardTag("BadHealthBuffed");
 			Utils.scheduleTask(() -> p.removeScoreboardTag("BadHealthBuffed"), BUFF_TICKS);
-			p.playSound(p, Sound.ENTITY_GENERIC_EAT, 2.0F, 1.0F);
+			p.getWorld().playSound(p, Sound.ENTITY_GENERIC_EAT, org.bukkit.SoundCategory.PLAYERS, 2.0F, 1.0F);
 			p.sendMessage(Utils.msg("<red>Ouch!  That hurt!  But you have buffed your damage by "
 					+ Utils.percent(DAMAGE_BONUS - 1) + " for " + BUFF_TICKS / 20 + " seconds!"));
 			return true;

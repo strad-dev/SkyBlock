@@ -982,6 +982,7 @@ public class Utils {
 	 */
 	public static void damageItem(Entity user, ItemStack item, double damage) {
 		int maxDurability = item.getType().getMaxDurability();
+		if(maxDurability == 0 || item.hasData(io.papermc.paper.datacomponent.DataComponentTypes.UNBREAKABLE)) return;
 		if(item.getItemMeta() instanceof Damageable d && !d.isUnbreakable() && maxDurability != 0) {
 			if(!(user instanceof Player p) || (p.getGameMode() == GameMode.SURVIVAL || p.getGameMode() == GameMode.ADVENTURE)) {
 				double finalDamage = damage / (double) (d.getEnchantLevel(Enchantment.UNBREAKING) + 1);

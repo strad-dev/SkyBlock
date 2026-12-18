@@ -5,15 +5,19 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 
+import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.attribute.FileTime;
 import java.util.*;
 
 /**
  * One PvP loadout per player at {@code pvp.duel.loadouts-file}: default {@code plugins/SkyBlock/pvp-loadouts.json}
  * (per-server), or shared {@code ~/data/pvp-loadouts.json} on the network so it follows the player.
  *
- * No cache: straight to disk, so an edit from another server's {@code /pvploadout} shows at the next duel.
- * Writes are read-modify-write (load, change one player, atomic save).
+ * Reads are cached until the file's modified time or size changes, so an edit from another server's
+ * {@code /pvploadout} still shows at the next duel. Writes are read-modify-write (fresh load, change one player,
+ * atomic save).
  *
  * 41 slots: [0..35] main, [36] helmet, [37] chestplate, [38] leggings, [39] boots, [40] off-hand.
  */
@@ -26,19 +30,41 @@ public final class PvpLoadouts {
 		this.file = file;
 	}
 
+	private Data cached;
+	private FileTime cachedTime;
+	private long cachedSize = -1;
+
 	private Data load() {
 		Data d = PvpJson.load(file, Data.class, new Data());
 		if (d.players == null) d.players = new HashMap<>();
 		return d;
 	}
 
+	private Data cached() {
+		FileTime time = null;
+		long size = -1;
+		try {
+			if (file != null && Files.exists(file)) {
+				time = Files.getLastModifiedTime(file);
+				size = Files.size(file);
+			}
+		} catch (IOException ignored) {
+		}
+		if (cached == null || !Objects.equals(time, cachedTime) || size != cachedSize) {
+			cached = load();
+			cachedTime = time;
+			cachedSize = size;
+		}
+		return cached;
+	}
+
 	public boolean has(UUID uuid) {
-		return load().players.containsKey(uuid.toString());
+		return cached().players.containsKey(uuid.toString());
 	}
 
 	/** Saved 41-slot loadout, or null if none. */
 	public ItemStack[] get(UUID uuid) {
-		List<String> ser = load().players.get(uuid.toString());
+		List<String> ser = cached().players.get(uuid.toString());
 		return ser == null ? null : fromSer(ser);
 	}
 
@@ -46,11 +72,13 @@ public final class PvpLoadouts {
 		Data data = load();
 		data.players.put(uuid.toString(), toSer(arr));
 		PvpJson.save(file, data);
+		cached = null;
 	}
 
 	public void clear(UUID uuid) {
 		Data data = load();
 		if (data.players.remove(uuid.toString()) != null) PvpJson.save(file, data);
+		cached = null;
 	}
 
 	// ===== array <-> json =====

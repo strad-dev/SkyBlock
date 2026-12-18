@@ -48,6 +48,7 @@ public class ManhuntListener implements Listener {
 		// Roster is on disk by UUID; this only refreshes the name.
 		Manhunt.noteName(p);
 		Manhunt.freeOnJoin(p);
+		ManhuntGhosts.clearStrayBlind(p);
 		Manhunt.equipOnJoin(p);
 	}
 

@@ -85,6 +85,10 @@ public final class PvpHooks {
 		return listener == null ? -1 : listener.freeDuelArenas();
 	}
 
+	public static DuelArena duelArenaAt(org.bukkit.Location loc) {
+		return listener == null ? null : listener.duelArenaAt(loc);
+	}
+
 	/** /stats' armor figure: share of damage left after {@code armor} points. For other plugins (read reflectively). */
 	public static double armorTakenMultiplier(double armor) {
 		return listeners.CustomDamage.armorMultiplier(armor);

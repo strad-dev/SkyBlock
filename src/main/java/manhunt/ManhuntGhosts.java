@@ -132,6 +132,14 @@ public final class ManhuntGhosts implements Listener {
 		p.clearTitle();
 	}
 
+	static void clearStrayBlind(Player p) {
+		if(Manhunt.isGhost(p)) return;
+		PotionEffect effect = p.getPotionEffect(PotionEffectType.BLINDNESS);
+		if(effect != null && effect.isInfinite() && effect.getAmplifier() == BLIND.getAmplifier()) {
+			p.removePotionEffect(PotionEffectType.BLINDNESS);
+		}
+	}
+
 	// ---- ticker ---------------------------------------------------------------------------------------
 
 	private static void tick() {

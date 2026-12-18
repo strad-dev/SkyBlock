@@ -35,6 +35,7 @@ public final class SkyblockId {
 			Map.entry("skyblock/combat/dark_claymore", "DARK_CLAYMORE"),
 			Map.entry("skyblock/combat/terminator", "TERMINATOR"),
 			Map.entry("skyblock/combat/sword_of_bad_health", "SWORD_OF_BAD_HEALTH"),
+			Map.entry("skyblock/combat/ragnarock_axe", "RAGNAROCK_AXE"),
 			Map.entry("skyblock/combat/aspect_of_the_void", "ASPECT_OF_THE_VOID"),
 			// The STARRED_ (dungeon-upgraded) variants, the same ones M7 uses.
 			Map.entry("skyblock/combat/bonzo_staff", "STARRED_BONZO_STAFF"),

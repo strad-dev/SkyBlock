@@ -199,10 +199,27 @@ public class PvpConfig {
 		return p.normalize();
 	}
 
+	private List<DuelArena> arenasCache;
+	private ConfigurationSection arenasFrom;
+	private long arenasAt;
+
 	public List<DuelArena> duelArenas() {
-		List<DuelArena> out = new ArrayList<>();
-		parseArenas(out, null);
-		return out;
+		ConfigurationSection from = cfg();
+		long now = System.nanoTime();
+		if (arenasCache == null || arenasFrom != from || now - arenasAt > 1_000_000_000L) {
+			List<DuelArena> out = new ArrayList<>();
+			parseArenas(out, null);
+			arenasCache = List.copyOf(out);
+			arenasFrom = from;
+			arenasAt = now;
+		}
+		return arenasCache;
+	}
+
+	public DuelArena duelArenaAt(Location loc) {
+		if (!duelEnabled()) return null;
+		for (DuelArena a : duelArenas()) if (a.bounds().contains(loc)) return a;
+		return null;
 	}
 
 	public List<String> duelArenaProblems() {

@@ -106,8 +106,10 @@ public class Plugin extends JavaPlugin implements Listener {
 		}
 
 		getServer().getPluginManager().registerEvents(new CustomItems(), this);
+		getServer().getPluginManager().registerEvents(new items.weapons.RagnarockAxe.SwapOff(), this);
 		getServer().getPluginManager().registerEvents(new BetterAnvil(), this);
 		getServer().getPluginManager().registerEvents(new KeepEnchantsOnCraft(), this);
+		getServer().getPluginManager().registerEvents(new AlloyRules(), this);
 		getServer().getPluginManager().registerEvents(new NoArrows(), this);
 		getServer().getPluginManager().registerEvents(new ArrowSounds(), this);
 		getServer().getPluginManager().registerEvents(new ArrowMechanicsHandler(), this);
@@ -416,6 +418,7 @@ public class Plugin extends JavaPlugin implements Listener {
 	public void onDisable() {
 		pvp.PvpModule.disable(); // hands back the inventory of anyone inside the PvP loadout editor
 		ArmorBar.uninstallAll();
+		manhunt.ManhuntLocatorBar.uninstallAll();
 		WitherArmorSync.stop();
 		DamageNumbers.removeAll();
 		getLogger().info("Stopped SkyBlock in Vanilla!");

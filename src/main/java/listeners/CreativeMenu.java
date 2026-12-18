@@ -65,7 +65,8 @@ public class CreativeMenu implements Listener {
 				BonzoStaff.getItem(),
 				TacticalInsertion.getItem(),
 				GyrokineticWand.getItem(),
-				SwordOfBadHealth.getItem()
+				SwordOfBadHealth.getItem(),
+				RagnarockAxe.getItem()
 		));
 
 		// Initialize ingredients
@@ -145,6 +146,8 @@ public class CreativeMenu implements Listener {
 		for (manhunt.ManhuntTier tier : manhunt.ManhuntTier.values()) {
 			out.add(ManhuntHyperion.getItem(tier));
 		}
+		out.add(ManhuntCompass.getItem());
+		if (manhunt.Manhunt.runnerRevive()) out.add(SavingGrace.getItem());
 		return out;
 	}
 

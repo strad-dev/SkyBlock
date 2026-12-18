@@ -3,6 +3,7 @@ package listeners;
 import io.papermc.paper.event.player.PrePlayerAttackEntityEvent;
 import items.misc.HolyIce;
 import items.misc.IceSpray;
+import items.weapons.RagnarockAxe;
 import items.weapons.Scylla;
 import items.weapons.SwordOfBadHealth;
 import misc.DamageData;
@@ -725,6 +726,8 @@ public class CustomDamage implements Listener {
 				if(entity1.getScoreboardTags().contains("BadHealthBuffed")) {
 					finalDamage *= SwordOfBadHealth.DAMAGE_BONUS;
 				}
+
+				finalDamage *= RagnarockAxe.damageMultiplier(entity1);
 			}
 
 			// Golden-sword piglins hit too hard for how often they spawn; shave 25%. Multiplicative, so the
@@ -733,6 +736,17 @@ public class CustomDamage implements Listener {
 					&& piglin.getEquipment().getItemInMainHand().getType() == Material.GOLDEN_SWORD) || (damager instanceof WitherSkeleton skeleton
 					&& skeleton.getEquipment().getItemInMainHand().getType() == Material.STONE_SWORD)) {
 				finalDamage *= 0.75;
+			}
+
+			if(type == DamageType.MELEE && damager instanceof Piglin piglin
+					&& piglin.getEquipment().getItemInMainHand().getType().name().endsWith("_SPEAR")) {
+				finalDamage *= 0.8;
+			}
+
+			// Thrown (shooter already swapped in by customMobs) or stabbed.
+			if(damager instanceof Drowned drowned && (data.isTridentAttack
+					|| (type == DamageType.MELEE && drowned.getEquipment().getItemInMainHand().getType() == Material.TRIDENT))) {
+				finalDamage *= 0.8;
 			}
 
 			// shield logic (for weirdos).  Only a blow from the FRONT counts (blockedFromFront); the multiplier
@@ -942,8 +956,9 @@ public class CustomDamage implements Listener {
 			data.damageDealt = finalDamage;
 			Player numberFor = damager instanceof Player attacker ? attacker
 					: damager instanceof Projectile projectile && projectile.getShooter() instanceof Player shooter ? shooter : null;
-			if(damagee instanceof Player) {
+			if(damagee instanceof Player hurt) {
 				noteKillCredit(damagee, damager);
+				if(finalDamage > 0) RagnarockAxe.interrupt(hurt);
 			}
 			String dotColour = null;
 			if(numberFor != null) {
@@ -1338,7 +1353,7 @@ public class CustomDamage implements Listener {
 					// Endermen shouldn't swarm the dragon over its breath/fireball AoE at the fountain; only a direct
 					// MELEE hit pulls their aggro.
 					boolean dragonAoeOnEnderman = damagee instanceof Enderman && damager instanceof EnderDragon && type != DamageType.MELEE;
-					if(!(damagee instanceof Wolf wolf && damager instanceof Player player && wolf.getOwner().getUniqueId().equals(player.getUniqueId())) && !dragonAoeOnEnderman) {
+					if(!(damagee instanceof Wolf wolf && damager instanceof Player player && wolf.getOwner() != null && wolf.getOwner().getUniqueId().equals(player.getUniqueId())) && !dragonAoeOnEnderman) {
 						((Mob) damagee).setTarget((LivingEntity) damager);
 					}
 				}

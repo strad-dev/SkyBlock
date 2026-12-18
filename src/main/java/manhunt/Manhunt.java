@@ -142,10 +142,10 @@ public final class Manhunt {
 				if(uuid != null) FREED.add(uuid);
 			}
 		}
-		// Gamerule is already off in level.dat, but this covers a world that wasn't loaded at match start.
+		// Gamerule is already on in level.dat, but this covers a world that wasn't loaded at match start.
 		// save() so a second restart can restore that new world too.
 		if(started) {
-			hideLocatorBar();
+			showLocatorBar();
 			save();
 		}
 	}
@@ -321,6 +321,15 @@ public final class Manhunt {
 		return at < 0 ? null : Bukkit.getPlayer(SPEEDRUNNERS.get(at));
 	}
 
+	public static int nextOnlineSpeedrunner(int from) {
+		int n = SPEEDRUNNERS.size();
+		for(int i = 0; i < n; i++) {
+			int at = Math.floorMod(from + i, n);
+			if(Bukkit.getPlayer(SPEEDRUNNERS.get(at)) != null) return at;
+		}
+		return -1;
+	}
+
 	/** Online or not, for lore and chat. */
 	public static String speedrunnerName(int i) {
 		int at = index(i);
@@ -337,6 +346,7 @@ public final class Manhunt {
 		if(started && online != null) {
 			removeManhuntItems(online, false, true);
 		}
+		ManhuntLocatorBar.refresh();
 		save();
 		return true;
 	}
@@ -358,6 +368,7 @@ public final class Manhunt {
 		if(started && online != null && !hasCompass(online)) {
 			give(online, ManhuntCompass.getItem());
 		}
+		ManhuntLocatorBar.refresh();
 		save();
 		return true;
 	}
@@ -381,7 +392,7 @@ public final class Manhunt {
 	/**
 	 * Everyone gets a Stick Hyperion, Hunters a compass, and every ceiling resets, so a match opens on 200
 	 * ticks and 250. Mana is zeroed (banked regen ticks too), not left to passiveIntel's clamp, which would let
-	 * anyone on 2500 start with 250. Locator bar goes off everywhere ({@link #reset} restores it). Loaded
+	 * anyone on 2500 start with 250. Locator bar goes on everywhere, teammates only ({@link #reset} restores it). Loaded
 	 * piglin brutes become piglins, permanently: see {@link ManhuntPiglins#demote}.
 	 */
 	public static void start() {
@@ -393,9 +404,11 @@ public final class Manhunt {
 		STICK_HITS.clear();
 		RESPAWN_MANA.clear();
 		freeGhosts();
-		hideLocatorBar();
+		showLocatorBar();
+		ManhuntLocatorBar.refresh();
 		ManhuntPiglins.demoteLoaded();
 		for(Player p : Bukkit.getOnlinePlayers()) {
+			ManhuntGhosts.clearStrayBlind(p);
 			Plugin.zeroIntelligence(p);
 			equip(p);
 		}
@@ -417,6 +430,7 @@ public final class Manhunt {
 		RESPAWN_MANA.clear();
 		freeGhosts();
 		restoreLocatorBar();
+		ManhuntLocatorBar.refresh();
 		ManhuntHints.clear();
 		for(Player p : Bukkit.getOnlinePlayers()) {
 			removeManhuntItems(p, true, true);
@@ -436,12 +450,12 @@ public final class Manhunt {
 
 	/**
 	 * Loaded worlds only; Paper keeps all three dimensions up, but a world loaded mid-match is missed.
-	 * {@code putIfAbsent} so a second {@code start} doesn't record our own off as the original.
+	 * {@code putIfAbsent} so a second {@code start} doesn't record our own on as the original.
 	 */
-	private static void hideLocatorBar() {
+	private static void showLocatorBar() {
 		for(World world : Bukkit.getWorlds()) {
 			LOCATOR_BARS.putIfAbsent(world.getName(), Boolean.TRUE.equals(world.getGameRuleValue(GameRules.LOCATOR_BAR)));
-			world.setGameRule(GameRules.LOCATOR_BAR, false);
+			world.setGameRule(GameRules.LOCATOR_BAR, true);
 		}
 	}
 

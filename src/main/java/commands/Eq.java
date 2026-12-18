@@ -5,6 +5,7 @@ import io.papermc.paper.datacomponent.item.TooltipDisplay;
 import items.misc.HolyIce;
 import items.misc.IceSpray;
 import items.weapons.Scylla;
+import items.weapons.RagnarockAxe;
 import items.weapons.SwordOfBadHealth;
 import listeners.CustomDamage;
 import misc.Menus;
@@ -112,6 +113,11 @@ public class Eq implements CommandExecutor, Listener {
 		if(p.getScoreboardTags().contains("BadHealthBuffed")) {
 			multiplier *= SwordOfBadHealth.DAMAGE_BONUS;
 			modifiers.add(modifierLine("Sword of Bad Health", SwordOfBadHealth.DAMAGE_BONUS, true));
+		}
+		double ragnarock = RagnarockAxe.damageMultiplier(p);
+		if(ragnarock != 1) {
+			multiplier *= ragnarock;
+			modifiers.add(modifierLine("Ragnarock", ragnarock, true));
 		}
 
 		boolean breakdown = showBreakdown.contains(p.getUniqueId());

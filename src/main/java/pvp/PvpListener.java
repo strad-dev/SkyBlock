@@ -260,6 +260,10 @@ public class PvpListener implements Listener {
 		return duels.freeArenas();
 	}
 
+	DuelArena duelArenaAt(org.bukkit.Location loc) {
+		return cfg.duelArenaAt(loc);
+	}
+
 	// ===== arena protection =====
 	@EventHandler(ignoreCancelled = true)
 	public void onBlockBreak(BlockBreakEvent e) {

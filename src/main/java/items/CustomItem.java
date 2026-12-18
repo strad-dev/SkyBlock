@@ -3,6 +3,7 @@ package items;
 import items.misc.*;
 import items.summonItems.HighlyInfuriatedWitherSkeletonSpawnEgg;
 import items.weapons.ManhuntHyperion;
+import items.weapons.RagnarockAxe;
 import items.weapons.Scylla;
 import items.weapons.SwordOfBadHealth;
 import items.weapons.Terminator;
@@ -33,6 +34,7 @@ public interface CustomItem {
 			ITEMS.put("skyblock/combat/tactical_insertion", new TacticalInsertion());
 			ITEMS.put("skyblock/combat/gyro", new GyrokineticWand());
 			ITEMS.put("skyblock/combat/sword_of_bad_health", new SwordOfBadHealth());
+			ITEMS.put("skyblock/combat/ragnarock_axe", new RagnarockAxe());
 			ITEMS.put("skyblock/manhunt/hyperion", new ManhuntHyperion());
 			ITEMS.put("skyblock/manhunt/compass", new ManhuntCompass());
 			ITEMS.put(SavingGrace.ID, new SavingGrace());
