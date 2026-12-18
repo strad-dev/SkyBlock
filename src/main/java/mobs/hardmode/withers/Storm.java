@@ -172,6 +172,7 @@ public class Storm implements CustomWither {
 
 	@Override
 	public boolean whenDamaged(LivingEntity damagee, Entity damager, double originalDamage, DamageType type, DamageData data) {
+		double landed = CustomDamage.projectedDamage(damagee, damager, originalDamage, type, data);
 		if(((Wither) damagee).getInvulnerableTicks() != 0 && type != DamageType.LETHAL_ABSOLUTE || type == DamageType.IFRAME_ENVIRONMENTAL) {
 			return false;
 		}
@@ -189,7 +190,7 @@ public class Storm implements CustomWither {
 				damagee.getWorld().playSound(damagee, Sound.BLOCK_ANVIL_PLACE, 0.5F, 0.5F);
 			}
 			return false;
-		} else if(damagee.getScoreboardTags().contains("Survival2Trigger") && hp - originalDamage < 500) {
+		} else if(damagee.getScoreboardTags().contains("Survival2Trigger") && hp - landed < 500) {
 			data.feedbackOnly = true;
 			damagee.setHealth(500.0);
 			Utils.changeName(damagee);
@@ -230,7 +231,7 @@ public class Storm implements CustomWither {
 			WitherBoss nmsWither = ((CraftWither) damagee).getHandle();
 			nmsWither.bossEvent.setProgress(nmsWither.getHealth() / 1000);
 			return false;
-		} else if(hp - originalDamage < 1) {
+		} else if(hp - landed < 1) {
 			data.feedbackOnly = true;
 			damagee.addScoreboardTag("Invulnerable");
 			damagee.addScoreboardTag("Dead");

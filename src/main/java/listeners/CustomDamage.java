@@ -694,6 +694,14 @@ public class CustomDamage implements Listener {
 
 	public static void calculateFinalDamage(LivingEntity damagee, Entity damager, double finalDamage, DamageType type, DamageData data) {
 		if(isDyingDragon(damagee)) return; // see customMobs; a boss's whenDamaged calls in here directly
+		dealDamage(damagee, damager, modifiedDamage(damagee, damager, finalDamage, type, data, true), type, data);
+	}
+
+	public static double projectedDamage(LivingEntity damagee, Entity damager, double damage, DamageType type, DamageData data) {
+		return modifiedDamage(damagee, damager, damage, type, data, false);
+	}
+
+	private static double modifiedDamage(LivingEntity damagee, Entity damager, double finalDamage, DamageType type, DamageData data, boolean apply) {
 		if(!(DamageType.isAbsoluteDamage(type))) {
 			if(curledArmadillo(damagee)) {
 				finalDamage = Math.max(0, (finalDamage - 1) / 2);
@@ -760,7 +768,7 @@ public class CustomDamage implements Listener {
 				boolean reduced = finalDamage > 0;
 				finalDamage *= SHIELD_BLOCK_MULTIPLIER;
 				// Vanilla only disables blocking on MELEE: it tests the DIRECT entity, a projectile for anything shot.
-				if(reduced) onShieldBlock(damagee, damager, type == DamageType.MELEE || type == DamageType.MELEE_SWEEP);
+				if(reduced && apply) onShieldBlock(damagee, damager, type == DamageType.MELEE || type == DamageType.MELEE_SWEEP);
 			}
 
 			double breach = 0;
@@ -782,7 +790,7 @@ public class CustomDamage implements Listener {
 				ItemStack pants = eq.getLeggings();
 				ItemStack boots = eq.getBoots();
 
-				if(affectedByArmor) {
+				if(affectedByArmor && apply) {
 					Utils.damageItem(damagee, helmet, Math.max(0.25, data.originalDamage / 33.33));
 					if(chestplate.getType() != Material.ELYTRA) {
 						Utils.damageItem(damagee, chestplate, Math.max(0.25, data.originalDamage / 12.5));
@@ -806,7 +814,7 @@ public class CustomDamage implements Listener {
 				}
 			}
 		}
-		dealDamage(damagee, damager, finalDamage, type, data);
+		return finalDamage;
 	}
 
 	// The MobEffectInstance.onMobHurt pass LivingEntity.hurtServer runs after a hit lands, which the cancelled event

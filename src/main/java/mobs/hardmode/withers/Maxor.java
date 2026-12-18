@@ -1,5 +1,6 @@
 package mobs.hardmode.withers;
 
+import listeners.CustomDamage;
 import listeners.CustomMobs;
 import listeners.DamageType;
 import misc.DamageData;
@@ -103,6 +104,7 @@ public class Maxor implements CustomWither {
 
 	@Override
 	public boolean whenDamaged(LivingEntity damagee, Entity damager, double originalDamage, DamageType type, DamageData data) {
+		double landed = CustomDamage.projectedDamage(damagee, damager, originalDamage, type, data);
 		if(((Wither) damagee).getInvulnerableTicks() != 0 && type != DamageType.LETHAL_ABSOLUTE || type == DamageType.IFRAME_ENVIRONMENTAL) {
 			return false;
 		}
@@ -135,17 +137,17 @@ public class Maxor implements CustomWither {
 				damagee.removeScoreboardTag("InvulnerableReminder");
 			}
 			return false;
-		} else if(damagee.getScoreboardTags().contains("600Crystal") && hp - originalDamage < 600) {
+		} else if(damagee.getScoreboardTags().contains("600Crystal") && hp - landed < 600) {
 			data.feedbackOnly = true;
 			spawnCrystal((Wither) damagee, 600);
 			Utils.changeName(damagee);
 			return false;
-		} else if(damagee.getScoreboardTags().contains("300Crystal") && hp - originalDamage < 300) {
+		} else if(damagee.getScoreboardTags().contains("300Crystal") && hp - landed < 300) {
 			data.feedbackOnly = true;
 			spawnCrystal((Wither) damagee, 300);
 			Utils.changeName(damagee);
 			return false;
-		} else if(hp - originalDamage < 1) {
+		} else if(hp - landed < 1) {
 			data.feedbackOnly = true;
 			damagee.addScoreboardTag("Invulnerable");
 			damagee.addScoreboardTag("Dead");

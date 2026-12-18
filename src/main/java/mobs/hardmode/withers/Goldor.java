@@ -1,5 +1,6 @@
 package mobs.hardmode.withers;
 
+import listeners.CustomDamage;
 import listeners.CustomMobs;
 import listeners.DamageType;
 import misc.DamageData;
@@ -58,6 +59,7 @@ public class Goldor implements CustomWither {
 
 	@Override
 	public boolean whenDamaged(LivingEntity damagee, Entity damager, double originalDamage, DamageType type, DamageData data) {
+		double landed = CustomDamage.projectedDamage(damagee, damager, originalDamage, type, data);
 		if(((Wither) damagee).getInvulnerableTicks() != 0 && type != DamageType.LETHAL_ABSOLUTE || type == DamageType.IFRAME_ENVIRONMENTAL) {
 			return false;
 		}
@@ -67,7 +69,7 @@ public class Goldor implements CustomWither {
 		if(damagee.getScoreboardTags().contains("Invulnerable")) {
 			Utils.changeName(damagee);
 			return false;
-		} else if(damagee.getHealth() - originalDamage < 1) {
+		} else if(damagee.getHealth() - landed < 1) {
 			data.feedbackOnly = true;
 			damagee.addScoreboardTag("Invulnerable");
 			damagee.addScoreboardTag("Dead");

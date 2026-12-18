@@ -1,5 +1,6 @@
 package mobs.hardmode.withers;
 
+import listeners.CustomDamage;
 import listeners.DamageType;
 import misc.DamageData;
 import misc.Utils;
@@ -36,7 +37,8 @@ public class WitherSkeletonMartial implements CustomMob {
 
 	@Override
 	public boolean whenDamaged(LivingEntity damagee, Entity damager, double originalDamage, DamageType type, DamageData data) {
-		if(damagee.getHealth() - originalDamage < 1) {
+		double landed = CustomDamage.projectedDamage(damagee, damager, originalDamage, type, data);
+		if(damagee.getHealth() - landed < 1) {
 			List<EntityType> immune = new ArrayList<>();
 			immune.add(EntityType.WITHER_SKELETON);
 			immune.add(EntityType.WITHER);

@@ -2,6 +2,7 @@ package mobs.hardmode.withers;
 
 import items.armor.WitherKingCrown;
 import items.ingredients.witherLords.*;
+import listeners.CustomDamage;
 import listeners.CustomMobs;
 import listeners.DamageType;
 import misc.BossHitters;
@@ -43,6 +44,7 @@ public class WitherKing implements CustomWither {
 		}
 
 		witherKing = wither;
+		henchmen.clear();
 		List<EntityType> immune = new ArrayList<>();
 		immune.add(EntityType.WITHER_SKELETON);
 		Utils.spawnTNT(wither, wither.getLocation(), 0, 48, 100, immune);
@@ -108,7 +110,7 @@ public class WitherKing implements CustomWither {
 
 	private static void henchmanChecker() {
 		if(witherKing.isValid() && !witherKing.isDead() && !witherKing.getScoreboardTags().contains("Dead")) {
-			for(WitherSkeleton henchman : henchmen) {
+			for(WitherSkeleton henchman : List.copyOf(henchmen)) {
 				if(!henchman.isValid() || henchman.isDead()) {
 					for(String tag : henchman.getScoreboardTags()) {
 						defeatHenchman(tag);
@@ -247,6 +249,7 @@ public class WitherKing implements CustomWither {
 
 	@Override
 	public boolean whenDamaged(LivingEntity damagee, Entity damager, double originalDamage, DamageType type, DamageData data) {
+		double landed = CustomDamage.projectedDamage(damagee, damager, originalDamage, type, data);
 		if(((Wither) damagee).getInvulnerableTicks() != 0 && type != DamageType.LETHAL_ABSOLUTE || type == DamageType.IFRAME_ENVIRONMENTAL) {
 			return false;
 		}
@@ -259,7 +262,7 @@ public class WitherKing implements CustomWither {
 		if(damagee.getScoreboardTags().contains("Invulnerable")) {
 			Utils.changeName(damagee);
 			return false;
-		} else if(hp - originalDamage < minHealth && countHenchmenLeft() != 0) {
+		} else if(hp - landed < minHealth && countHenchmenLeft() != 0) {
 			if(hp == minHealth) {
 				if(damager instanceof Player p) {
 					p.showTitle(Title.title(Utils.msg("<red><bold>IMMUNE"), Utils.msg("<yellow>You cannot damage <obfuscated>Wither-King</obfuscated><green>!"), Title.Times.times(Duration.ZERO, Duration.ofMillis(20L * 50L), Duration.ZERO)));
@@ -273,7 +276,7 @@ public class WitherKing implements CustomWither {
 			WitherBoss nmsWither = ((CraftWither) damagee).getHandle();
 			nmsWither.bossEvent.setProgress((float) (witherKing.getHealth() / 2000));
 			return false;
-		} else if(hp - originalDamage < 1) {
+		} else if(hp - landed < 1) {
 			data.feedbackOnly = true;
 			damagee.addScoreboardTag("Invulnerable");
 			damagee.addScoreboardTag("Dead");

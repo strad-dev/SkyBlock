@@ -119,13 +119,14 @@ public class VoidcrazedSeraph implements CustomMob {
 
 	@Override
 	public boolean whenDamaged(LivingEntity damagee, Entity damager, double originalDamage, DamageType type, DamageData data) {
+		double landed = CustomDamage.projectedDamage(damagee, damager, originalDamage, type, data);
 		if(damagee.getScoreboardTags().contains("Invulnerable")) {
 			if(damager instanceof Player p) {
 				p.showTitle(Title.title(Utils.msg(""), Utils.msg("<yellow>You cannot damage the Voidcrazed Seraph."), Title.Times.times(Duration.ZERO, Duration.ofMillis(20L * 50L), Duration.ZERO)));
 			}
 			damagee.getWorld().playSound(damagee, Sound.BLOCK_ANVIL_PLACE, 0.5F, 0.5F);
 			return false;
-		} else if(damagee.getHealth() - originalDamage < 833 && damagee.getScoreboardTags().contains("833Trigger")) {
+		} else if(damagee.getHealth() - landed < 833 && damagee.getScoreboardTags().contains("833Trigger")) {
 			if(damager instanceof Player p) BossHitters.record(damagee, p);
 			damagee.addScoreboardTag("Invulnerable");
 			damagee.removeScoreboardTag("833Trigger");
