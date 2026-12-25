@@ -86,9 +86,9 @@ public class RagnarockAxe implements AbilityItem {
 		lore.add(Utils.mm(""));
 		lore.add(Utils.mm("<gold>Ability: Ragnarock <yellow><bold>RIGHT CLICK"));
 		lore.add(Utils.mm("<gray>Begin a channel."));
-		lore.add(Utils.mm("<gray>After not taking damage for <green>" + Utils.damageNumber(channel / 20.0) + "s"));
-		lore.add(Utils.mm("<gray>, gain <green>" + Utils.damageNumber(DAMAGE_BONUS) + "x<red>Damage<gray> for <green>" + Utils.damageNumber(buff / 20.0) + "s<gray>."));
-		lore.add(Utils.mm("<gray>If you take damage, only gain <green>" + Utils.damageNumber(HURT_DAMAGE_BONUS) + "x<gray> damage."));
+		lore.add(Utils.mm("<gray>After not taking damage for <green>" + Utils.damageNumber(channel / 20.0) + "s,"));
+		lore.add(Utils.mm("<gray>gain <green>" + Utils.damageNumber(DAMAGE_BONUS) + "x<red> Damage<gray> for <green>" + Utils.damageNumber(buff / 20.0) + "s<gray>.  If you"));
+		lore.add(Utils.mm("<gray>take damage, only gain <green>" + Utils.damageNumber(HURT_DAMAGE_BONUS) + "x<gray> damage."));
 		lore.add(Utils.mm("<dark_gray>Intelligence Cost: <dark_aqua>" + (fragged ? FRAGGED_MANA_COST : MANA_COST)));
 		lore.add(Utils.mm("<dark_gray>Cooldown: <green>" + COOLDOWN / 20 + "s"));
 		lore.add(Utils.mm(""));

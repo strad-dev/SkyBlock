@@ -57,7 +57,7 @@ public class AOTV implements AbilityItem {
 		lore.add(Utils.mm("<dark_gray>Intelligence Cost: <dark_aqua>" + MANA_COST));
 		lore.add(Utils.mm(""));
 		lore.add(Utils.mm("<gold>Ability: Ether Transmission <green><bold>SNEAK RIGHT CLICK"));
-		lore.add(Utils.mm("<gray>Teleport to your targetted block"));
+		lore.add(Utils.mm("<gray>Teleport to your targeted block"));
 		lore.add(Utils.mm("<gray>up to <green>" + (fragged ? FRAGGED_ETHER_DISTANCE : ETHER_DISTANCE) + " blocks<gray> away."));
 		lore.add(Utils.mm("<dark_gray>Intelligence Cost: <dark_aqua>" + MANA_COST));
 		lore.add(Utils.mm(""));

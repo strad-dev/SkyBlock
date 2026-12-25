@@ -80,7 +80,7 @@ public class IceSpray implements AbilityItem {
 	}
 
 	private static String seconds(long ticks) {
-		return Utils.damageNumber(ticks / 10 / 2.0);
+		return Utils.damageNumber((double) ticks / 10 / 2.0);
 	}
 
 	public static ItemStack getItem() {
@@ -109,11 +109,11 @@ public class IceSpray implements AbilityItem {
 		lore.add(Utils.mm(""));
 		lore.add(Utils.mm("<gold>Ability: Ice Spray <green><bold>RIGHT CLICK"));
 		lore.add(Utils.mm("<gray>Produces a ring of ice around"));
-		lore.add(Utils.mm("<gray>the caster that deals"));
-		lore.add(Utils.mm("<red>" + Utils.damageNumber(damage(fragged)) + "<gray> damage to enemies within"));
-		lore.add(Utils.mm("<green>" + RADIUS + "<gray> blocks and halves their speed"));
-		lore.add(Utils.mm("<gray>for <green>" + seconds(ticks) + "<gray> seconds!  Frozen enemies"));
-		lore.add(Utils.mm("<gray>take <red>+" + Utils.percent(taken - 1) + "<gray> increased damage"));
+		lore.add(Utils.mm("<gray>the caster that deals <red>" + Utils.damageNumber(damage(fragged)) + "<gray> damage"));
+		lore.add(Utils.mm("<gray>to enemies within <green>" + RADIUS + "<gray> blocks"));
+		lore.add(Utils.mm("<gray>and halves their speed for <green>" + seconds(ticks)));
+		lore.add(Utils.mm("<gray> seconds!  Frozen enemies take"));
+		lore.add(Utils.mm("<red>+" + Utils.percent(taken - 1) + "<gray> increased damage"));
 		lore.add(Utils.mm("<gray>and deal <red>-" + Utils.percent(1 - dealt) + "<gray> damage!"));
 		lore.add(Utils.mm("<dark_gray>Intelligence Cost: <dark_aqua>" + MANA_COST));
 		lore.add(Utils.mm("<dark_gray>Cooldown: <green>" + COOLDOWN / 20 + "s"));
