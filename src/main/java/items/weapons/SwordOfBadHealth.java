@@ -76,8 +76,8 @@ public class SwordOfBadHealth implements AbilityItem {
 		lore.addAll(Utils.bonusDamageLore(enchants));
 		lore.add(Utils.mm(""));
 		lore.add(Utils.mm("<gold>Ability: Bad Health <green><bold>RIGHT CLICK"));
-		lore.add(Utils.mm("<gray>Use <red>" + Utils.damageNumber(HEALTH_COST) + "<gray> health"));
-		lore.add(Utils.mm("<gray>to gain <red>+" + Utils.percent(bonus - 1)
+		lore.add(Utils.mm("<gray>Take <red>" + Utils.damageNumber(HEALTH_COST) + "<gray> damage to gain"));
+		lore.add(Utils.mm("<red>+" + Utils.percent(bonus - 1)
 				+ " Damage<gray> for <green>" + Utils.damageNumber(ticks / 20.0) + "s<gray>."));
 		lore.add(Utils.mm("<dark_gray>Health Cost: <red>" + Utils.damageNumber(HEALTH_COST)));
 		lore.add(Utils.mm("<dark_gray>Cooldown: <green>" + COOLDOWN / 20 + "s"));

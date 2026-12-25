@@ -273,7 +273,6 @@ public class Eq implements CommandExecutor, Listener {
 			case items.weapons.Terminator.ID ->
 					items.weapons.Terminator.salvationDamage(held.getEnchantmentLevel(Enchantment.POWER), fragged);
 			case IceSpray.ID -> IceSpray.damage(fragged);
-			case items.misc.TacticalInsertion.ID -> items.misc.TacticalInsertion.burnDamage(p, fragged);
 			default -> null;
 		};
 	}

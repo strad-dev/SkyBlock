@@ -24,7 +24,7 @@ public class Claymore implements CustomItem {
 	public static final String ID = "skyblock/combat/dark_claymore";
 	/** Before enchants. Quoted on the lore. */
 	private static final double BASE_DAMAGE = 9;
-	private static final double FRAGGED_BASE_DAMAGE = 9.5;
+	private static final double FRAGGED_BASE_DAMAGE = 10;
 	private static final double RANGE = 2;
 	private static final double FRAGGED_RANGE = 2.1;
 

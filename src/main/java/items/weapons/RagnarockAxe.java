@@ -86,11 +86,9 @@ public class RagnarockAxe implements AbilityItem {
 		lore.add(Utils.mm(""));
 		lore.add(Utils.mm("<gold>Ability: Ragnarock <yellow><bold>RIGHT CLICK"));
 		lore.add(Utils.mm("<gray>Begin a channel."));
-		lore.add(Utils.mm("<gray>After not taking damage for <green>" + Utils.damageNumber(channel / 20.0) + "s<gray>, gain <green>"
-				+ Utils.damageNumber(DAMAGE_BONUS) + "x"));
-		lore.add(Utils.mm("<red>Damage<gray> for <green>" + Utils.damageNumber(buff / 20.0) + "s<gray>."));
-		lore.add(Utils.mm("<gray>If you take damage, you only gain <green>" + Utils.damageNumber(HURT_DAMAGE_BONUS)
-				+ "x<gray> damage."));
+		lore.add(Utils.mm("<gray>After not taking damage for <green>" + Utils.damageNumber(channel / 20.0) + "s"));
+		lore.add(Utils.mm("<gray>, gain <green>" + Utils.damageNumber(DAMAGE_BONUS) + "x<red>Damage<gray> for <green>" + Utils.damageNumber(buff / 20.0) + "s<gray>."));
+		lore.add(Utils.mm("<gray>If you take damage, only gain <green>" + Utils.damageNumber(HURT_DAMAGE_BONUS) + "x<gray> damage."));
 		lore.add(Utils.mm("<dark_gray>Intelligence Cost: <dark_aqua>" + (fragged ? FRAGGED_MANA_COST : MANA_COST)));
 		lore.add(Utils.mm("<dark_gray>Cooldown: <green>" + COOLDOWN / 20 + "s"));
 		lore.add(Utils.mm(""));
@@ -166,18 +164,18 @@ public class RagnarockAxe implements AbilityItem {
 		@EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
 		public void onHeld(PlayerItemHeldEvent e) {
 			if(!channelling.containsKey(e.getPlayer().getUniqueId())) return;
-			if(!isAxe(e.getPlayer().getInventory().getItem(e.getNewSlot()))) interrupt(e.getPlayer());
+			if(isNotAxe(e.getPlayer().getInventory().getItem(e.getNewSlot()))) interrupt(e.getPlayer());
 		}
 
 		@EventHandler(priority = EventPriority.MONITOR)
 		public void onSlot(PlayerInventorySlotChangeEvent e) {
 			Player p = e.getPlayer();
 			if(!channelling.containsKey(p.getUniqueId()) || e.getSlot() != p.getInventory().getHeldItemSlot()) return;
-			if(!isAxe(e.getNewItemStack())) interrupt(p);
+			if(isNotAxe(e.getNewItemStack())) interrupt(p);
 		}
 
-		private static boolean isAxe(ItemStack it) {
-			return it != null && Fragged.matches(it, ID);
+		private static boolean isNotAxe(ItemStack it) {
+			return it == null || !Fragged.matches(it, ID);
 		}
 	}
 

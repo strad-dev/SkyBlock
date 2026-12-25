@@ -33,6 +33,8 @@ public final class WitherLords {
 	public static final double INGREDIENT_CHANCE = 0.20;
 	public static final double SECRETS_CHANCE = 0.10;
 	public static final int HARD_FRAGMENT_MULTIPLIER = 2;
+	public static final int LORDS = 4;
+	public static final int WITHER_KING_STAR_MULTIPLIER = 2;
 
 	public static boolean hard(Entity lord) {
 		return lord.getScoreboardTags().contains("HardMode");
@@ -69,17 +71,23 @@ public final class WitherLords {
 		return p == null ? 0 : Math.min(5, p.getInventory().getItemInMainHand().getEnchantmentLevel(org.bukkit.enchantments.Enchantment.LOOTING));
 	}
 
-	public static void dropStar(LivingEntity lord, Entity damager) {
-		Player p = killer(lord, damager);
-		double bonus = CustomDrops.lootingBonus(lootingLevel(p));
-		int stars = (int) bonus + (Random.of(lord.getWorld()).nextDouble() < bonus % 1 ? 1 : 0);
-		lord.getWorld().dropItemNaturally(lord.getLocation(), new ItemStack(Material.NETHER_STAR, stars));
+	public static int stars(Random random, int lootingLevel, boolean hard) {
+		int stars = 0;
+		for(int lord = 0; lord < LORDS; lord++) stars += 1 + random.nextInt(lootingLevel + 1);
+		if(hard) stars += WITHER_KING_STAR_MULTIPLIER * (1 + random.nextInt(lootingLevel + 1));
+		return stars;
 	}
 
 	public static void rollDrops(Location l, @Nullable Player p, int lootingLevel, boolean hard) {
 		World world = l.getWorld();
 		Random random = Random.of(world);
 		double bonus = CustomDrops.lootingBonus(lootingLevel);
+		int stars = stars(random, lootingLevel, hard);
+		while(stars > 0) {
+			int stack = Math.min(stars, 64);
+			world.dropItemNaturally(l, new ItemStack(Material.NETHER_STAR, stack));
+			stars -= stack;
+		}
 		List<Supplier<ItemStack>> ingredients = List.of(ShadowWarp::getItem, Implosion::getItem, WitherShield::getItem, Handle::getItem);
 		List<Supplier<ItemStack>> secrets = List.of(MaxorSecrets::getItem, StormSecrets::getItem, GoldorSecrets::getItem, NecronSecrets::getItem);
 		for(Supplier<ItemStack> item : ingredients) roll(world, l, p, random, INGREDIENT_CHANCE * bonus, item);

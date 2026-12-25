@@ -78,7 +78,6 @@ public class Goldor implements CustomWither {
 			WitherLords.progress(damagee);
 			Bukkit.broadcast(Utils.msg(name + "<red><bold>: How did you break through my shield???"));
 			Utils.playGlobalSound(Sound.ENTITY_WITHER_AMBIENT);
-			WitherLords.dropStar(damagee, damager);
 			damagee.remove();
 			Utils.playGlobalSound(Sound.ENTITY_WITHER_DEATH);
 			Utils.spawnTNT(damagee, damagee.getLocation(), 0, 32, 50, new ArrayList<>());

@@ -17,6 +17,6 @@ entries:
     item: minecraft:bedrock
     title: "Safe Keeping"
     text:
-      - "Fragments can't be placed, eaten or used in vanilla recipes, brewing, smithing, trades or composters."
+      - "Like every ingredient and summon item, fragments can't be placed, eaten, fed to mobs or used in vanilla recipes, brewing, smithing, trades or composters."
       - ""
-      - "Dropped ones do not burn or despawn."
+      - "Dropped ones, like every SkyBlock item, do not burn or despawn."

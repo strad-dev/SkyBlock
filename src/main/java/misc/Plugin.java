@@ -114,8 +114,7 @@ public class Plugin extends JavaPlugin implements Listener {
 		getServer().getPluginManager().registerEvents(new items.weapons.RagnarockAxe.SwapOff(), this);
 		getServer().getPluginManager().registerEvents(new BetterAnvil(), this);
 		getServer().getPluginManager().registerEvents(new KeepEnchantsOnCraft(), this);
-		getServer().getPluginManager().registerEvents(new AlloyRules(), this);
-		getServer().getPluginManager().registerEvents(new FragmentRules(), this);
+		getServer().getPluginManager().registerEvents(new ItemRules(), this);
 		getServer().getPluginManager().registerEvents(new NoArrows(), this);
 		getServer().getPluginManager().registerEvents(new ArrowSounds(), this);
 		getServer().getPluginManager().registerEvents(new ArrowMechanicsHandler(), this);
@@ -252,12 +251,10 @@ public class Plugin extends JavaPlugin implements Listener {
 		loadAdvancement("defeat_melog_nori", "skyblock:root", "minecraft:writable_book", "Master's in Antimatter", "Granted by the University of SkyBlock.", "task", true, true, 1, 2, null);
 		loadAdvancement("defeat_hard_melog_nori", "skyblock:defeat_melog_nori", "minecraft:enchanted_book", "Doctorate in Antimatter", "Also granted by the University of SkyBlock.", "task", true, true, 2, 2, null);
 
-		// Zealot / Ender branch (y=1)
-		loadAdvancement("defeat_zealot", "skyblock:root", "minecraft:ender_pearl", "The End?", "???", "task", true, true, 1, 1, null);
-		loadAdvancement("defeat_zealot_brusier", "skyblock:defeat_zealot", "minecraft:ender_eye", "The End.", "Or is it?", "task", true, true, 2, 1, null);
-		loadAdvancement("defeat_voidgloom_seraph", "skyblock:defeat_zealot_brusier", "minecraft:end_crystal", "Ender of Ender", "Silence falls across the land.", "task", true, true, 3, 1.5f, null);
-		loadAdvancement("defeat_voidcrazed_seraph", "skyblock:defeat_voidgloom_seraph", "minecraft:beacon", "The Line Between Genius and Insanity", "??????????!!!!!!!!!!", "challenge", true, true, 4, 1.5f, null);
-		loadAdvancement("defeat_primal_dragon", "skyblock:defeat_zealot_brusier", "minecraft:dragon_egg", "The Beginning.", "The start of something new.", "challenge", true, true, 3, 0.5f, null);
+		// Ender branch (y=1, Primal forks above at y=0)
+		loadAdvancement("defeat_voidgloom_seraph", "skyblock:root", "minecraft:end_crystal", "Ender of Ender", "Silence falls across the land.", "task", true, true, 1, 1, null);
+		loadAdvancement("defeat_voidcrazed_seraph", "skyblock:defeat_voidgloom_seraph", "minecraft:beacon", "The Line Between Genius and Insanity", "??????????!!!!!!!!!!", "challenge", true, true, 2, 1, null);
+		loadAdvancement("defeat_primal_dragon", "skyblock:defeat_voidgloom_seraph", "minecraft:dragon_egg", "The Beginning.", "The start of something new.", "challenge", true, true, 2, 0, null);
 
 		if(keptAdvancements > 0) {
 			instance.getLogger().info("Reused " + keptAdvancements + " advancement(s) already in the server's registry. "

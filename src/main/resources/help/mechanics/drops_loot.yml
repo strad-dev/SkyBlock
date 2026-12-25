@@ -19,7 +19,7 @@ entries:
     text:
       - "Rare drops announce themselves to you in chat, coloured by rarity. Chances on this page are the base chance before Looting."
       - ""
-      - "Each Wither Lord drops a Nether Star, more with Looting. When the fight ends, the Hyperion ingredients roll at 20% each and the Secrets at 10% each."
+      - "When the Wither Lords fight ends it drops 1 Nether Star per lord, up to 1 more each per Looting level, the Wither King's doubled. The Hyperion ingredients roll at 20% each and the Secrets at 10% each."
   - slot: 16
     item: minecraft:zombie_spawn_egg
     title: "Summon Item Drops"
@@ -34,6 +34,8 @@ entries:
       - "Bosses and the Warden drop crafting ingredients such as Judgement Cores, Null Ovoids, Tarantula Silk and Warden Hearts. Check each item or mob page for its chance."
       - ""
       - "Killing a boss for the first time grants its advancement to everyone who hit it."
+      - ""
+      - "No SkyBlock item can be used up by accident: none can be placed, eaten, dispensed, smelted, brewed, traded or used in a vanilla recipe, and dropped ones never burn or despawn. Ingredients and summon items also can't be fed to mobs or used in a smithing table."
   - slot: 24
     item: minecraft:quartz
     title: "Fragments"

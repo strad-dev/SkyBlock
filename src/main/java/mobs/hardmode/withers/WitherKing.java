@@ -311,7 +311,6 @@ public class WitherKing implements CustomWither {
 				damagee.remove();
 				Utils.playGlobalSound(Sound.ENTITY_WITHER_DEATH, 1.0F, 1.0F);
 			}, 220);
-			WitherLords.dropStar(damagee, damager);
 			Player killer = WitherLords.killer(damagee, damager);
 			int looting = WitherLords.lootingLevel(killer);
 			Location l = damagee.getLocation();

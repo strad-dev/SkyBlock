@@ -10,7 +10,7 @@ entries:
     text:
       - "It marks where you stand, then pulls you back there after 3 seconds. A ticking sound counts the delay down."
       - ""
-      - "On coming back it burns all enemies within <aqua>4</aqua> blocks, dealing <red>50%</red> of the melee damage of your best hotbar weapon."
+      - "On coming back it burns all enemies within <aqua>4</aqua> blocks, dealing <red>50%</red> of your melee damage at that moment, from whatever you are holding when you land back."
       - ""
       - "You keep facing the same way and your speed is reset. It costs 15 mana, cooldown 20 seconds."
   - slot: 20

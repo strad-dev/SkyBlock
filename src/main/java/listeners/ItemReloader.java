@@ -450,7 +450,7 @@ public class ItemReloader implements Listener {
 			case "skyblock/combat/divan_pickaxe" -> DivanPickaxe.getItem(fragged);
 			case "skyblock/combat/holy_ice" -> HolyIce.getItem(fragged);
 			case "skyblock/combat/bonzo_staff" -> BonzoStaff.getItem(fragged);
-			case "skyblock/combat/tactical_insertion" -> TacticalInsertion.getItem(fragged, p);
+			case "skyblock/combat/tactical_insertion" -> TacticalInsertion.getItem(fragged);
 			case "skyblock/combat/gyro" -> GyrokineticWand.getItem(fragged);
 			case "skyblock/combat/dark_claymore" -> Claymore.getItem(item.getEnchantments(), fragged);
 			// Was missing here, so a saved Sword of Bad Health's lore never matched its enchantments.

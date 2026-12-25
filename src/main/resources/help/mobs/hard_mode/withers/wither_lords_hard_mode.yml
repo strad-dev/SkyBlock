@@ -79,7 +79,7 @@ entries:
     title: "Drops"
     locked: true
     text:
-      - "Every lord drops 1 Nether Star when it dies. Looting multiplies it (x1.15, x1.3, x1.5, x1.7, x2), and a fraction is the chance of one more."
+      - "All the Nether Stars drop together when the fight ends: 1 per lord, plus up to 1 more per Looting level (Looting V: 1-6 each). The Wither King's count is doubled."
       - ""
       - "10 seconds after the Wither King falls, each of these is rolled on its own:"
       - "<yellow>20%:</yellow> Shadow Warp, Implosion, Wither Shield, Necron's Handle."

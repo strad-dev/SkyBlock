@@ -42,7 +42,7 @@ public class WandOfRestoration implements AbilityItem {
 		lore.addAll(Utils.statLore(data));
 		lore.add(Utils.mm(""));
 		lore.add(Utils.mm("<gold>Ability: Heal <green><bold>RIGHT CLICK"));
-		lore.add(Utils.mm("<gray>Gain +<red>0.5❤<gray> every <green>1.25"));
+		lore.add(Utils.mm("<gray>Gain <red>1 HP<gray> every <green>1.25"));
 		lore.add(Utils.mm("<gray>seconds for <green>2.5<gray> seconds!"));
 		lore.add(Utils.mm("<dark_gray>Intelligence Cost: <dark_aqua>" + MANA_COST));
 		lore.add(Utils.mm("<dark_gray>Cooldown: <green>" + COOLDOWN / 20 + "s"));

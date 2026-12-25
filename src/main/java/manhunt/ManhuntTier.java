@@ -25,7 +25,7 @@ public enum ManhuntTier {
 	IRON(Material.IRON_SWORD, "Iron", Rarity.RARE,                     4, 4.75, 20, 5, 0.07, 180, 8,  140, 350, 16),
 	GOLD(Material.GOLDEN_SWORD, "Golden", Rarity.RARE,                 4, 4.75, 20, 5, 0.07, 160, 9,  140, 450, 18),
 	DIAMOND(Material.DIAMOND_SWORD, "Diamond", Rarity.EPIC,            2, 5.75, 20, 6, 0.08, 160, 9,  120, 450, 20),
-	NETHERITE(Material.NETHERITE_SWORD, "Netherite", Rarity.LEGENDARY, 1, 6.75, 20, 7, 0.10, 150, 10, 100, 600, 25);
+	NETHERITE(Material.NETHERITE_SWORD, "Netherite", Rarity.LEGENDARY, 1, 6.75, 20, 7, 0.09, 150, 10, 100, 600, 25);
 
 	/** Full Hyperion's regen and cap. */
 	public static final int FULL_TICKS_PER_MANA = 80;

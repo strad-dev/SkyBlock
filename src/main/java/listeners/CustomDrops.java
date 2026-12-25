@@ -310,7 +310,12 @@ public class CustomDrops implements Listener {
 					world.dropItemNaturally(l, item);
 					sendRareDropMessage(p, item, "Ancient Dragon Egg");
 				}
-				if(hardMode) dropFragments(l, p, Fragment.DRAGON, lootingLevel, 1);
+				if(hardMode) {
+					item = new ItemStack(Material.DRAGON_EGG);
+					world.dropItemNaturally(l, item);
+					sendRareDropMessage(p, item, "Dragon Egg");
+					dropFragments(l, p, Fragment.DRAGON, lootingLevel, 1);
+				}
 			}
 			case Enderman enderman -> {
 				item = new ItemStack(Material.ENDER_PEARL);

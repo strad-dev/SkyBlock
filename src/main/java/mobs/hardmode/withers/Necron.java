@@ -125,7 +125,6 @@ public class Necron implements CustomWither {
 			damagee.setAI(false);
 			Utils.changeName(damagee);
 			WitherLords.progress(damagee);
-			WitherLords.dropStar(damagee, damager);
 			if(WitherLords.hard(damagee)) {
 				hardDeath(damagee, damager);
 			} else {

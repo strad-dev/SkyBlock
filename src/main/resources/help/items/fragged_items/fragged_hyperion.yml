@@ -28,7 +28,7 @@ entries:
     item: minecraft:nether_star
     title: "What Changes"
     text:
-      - "Damage 8 to 8.5."
+      - "Damage 8 to 9."
       - "Wither Impact's explosion: 60% to 65% of your melee damage."
       - "Absorption shield: 9 to 10 HP."
       - ""

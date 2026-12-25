@@ -28,7 +28,7 @@ entries:
     item: minecraft:nether_star
     title: "What Changes"
     text:
-      - "Damage 9 to 9.5."
+      - "Damage 9 to 10."
       - "Extra reach: 2 to 2.1 blocks."
       - ""
       - "Crafting keeps the item's enchantments."

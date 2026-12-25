@@ -31,7 +31,7 @@ public class Scylla implements AbilityItem {
 
 	/** Before enchants. Quoted on the lore. */
 	private static final double BASE_DAMAGE = 8;
-	private static final double FRAGGED_BASE_DAMAGE = 8.5;
+	private static final double FRAGGED_BASE_DAMAGE = 9;
 
 	/** Share of the wielder's melee damage the implosion deals. */
 	public static final double IMPLOSION_SHARE = 0.60;
@@ -99,7 +99,7 @@ public class Scylla implements AbilityItem {
 		scylla.addUnsafeEnchantments(enchants);
 
 		// Read off the finished stack so the lore quotes exactly what the ability pays.
-		double implosion = implosionDamage(p, scylla);
+		double implosion = Utils.meleeDamageWith(p, scylla) * implosionShare(fragged);
 
 		List<Component> lore = new ArrayList<>();
 		lore.add(Utils.mm(Fragged.id(ID, fragged)));

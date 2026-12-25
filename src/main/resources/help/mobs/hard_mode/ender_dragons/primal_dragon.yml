@@ -75,7 +75,7 @@ entries:
     title: "Drops"
     locked: true
     text:
-      - "<green>Guaranteed:</green> 1 Dragon Fragment, plus up to 1 more per Looting level."
+      - "<green>Guaranteed:</green> a Dragon Egg, and 1 Dragon Fragment plus up to 1 more per Looting level."
       - "<yellow>10%:</yellow> Ancient Dragon Egg."
       - "<yellow>2%:</yellow> Corrupted Pearl."
       - ""

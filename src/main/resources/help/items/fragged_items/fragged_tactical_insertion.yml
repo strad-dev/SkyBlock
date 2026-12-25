@@ -12,4 +12,4 @@ entries:
     item: minecraft:nether_star
     title: "What Changes"
     text:
-      - "Damage on return: 50% to 55% of your best hotbar melee damage."
+      - "Damage on return: 50% to 55% of your melee damage when you land back."

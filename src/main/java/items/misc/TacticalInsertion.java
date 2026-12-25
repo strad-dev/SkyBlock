@@ -23,7 +23,6 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.util.Vector;
 
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -37,28 +36,18 @@ public class TacticalInsertion implements AbilityItem {
 	private static final int COOLDOWN = 400;
 
 	public static ItemStack getItem() {
-		return getItem(false, null);
+		return getItem(false);
 	}
 
 	public static double damageShare(boolean fragged) {
 		return fragged ? FRAGGED_DAMAGE_SHARE : DAMAGE_SHARE;
 	}
 
-	public static double meleeDamage(@Nullable Player p) {
-		if(p == null) return Utils.meleeDamageWith(null, null);
-		double best = Utils.meleeDamageWith(p, null);
-		for(int slot = 0; slot < 9; slot++) {
-			ItemStack item = p.getInventory().getItem(slot);
-			if(item != null && !item.isEmpty()) best = Math.max(best, Utils.meleeDamageWith(p, item));
-		}
-		return best;
+	public static double burnDamage(Player p, boolean fragged) {
+		return Utils.meleeDamageWith(p, p.getInventory().getItemInMainHand()) * damageShare(fragged);
 	}
 
-	public static double burnDamage(@Nullable Player p, boolean fragged) {
-		return meleeDamage(p) * damageShare(fragged);
-	}
-
-	public static ItemStack getItem(boolean fragged, @Nullable Player p) {
+	public static ItemStack getItem(boolean fragged) {
 		ItemStack tac = new ItemStack(Material.BLAZE_ROD);
 
 		ItemMeta data = tac.getItemMeta();
@@ -79,7 +68,7 @@ public class TacticalInsertion implements AbilityItem {
 		lore.add(Utils.mm("<gray>back there after <green>3s"));
 		lore.add(Utils.mm(""));
 		lore.addAll(MinecraftFont.wrapLore("<gray>On coming back, <gold>burn<gray> all enemies within <aqua>" + Utils.damageNumber(RADIUS)
-				+ "<gray> blocks, dealing <red>" + Utils.tenthNumber(burnDamage(p, fragged)) + "<gray> damage to them."));
+				+ "<gray> blocks, dealing <red>" + Utils.percent(damageShare(fragged)) + "<gray> of your melee damage to them."));
 		lore.add(Utils.mm("<dark_gray>Intelligence Cost: <dark_aqua>" + MANA_COST));
 		lore.add(Utils.mm("<dark_gray>Cooldown: <green>" + COOLDOWN / 20 + "s"));
 		lore.add(Utils.mm(""));
