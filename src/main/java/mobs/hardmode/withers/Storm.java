@@ -88,10 +88,7 @@ public class Storm implements CustomWither {
 			wither.removeScoreboardTag("Survival1");
 			wither.removeScoreboardTag("Invulnerable");
 			wither.setAI(true);
-			if(!hard) {
-				spawnGuards(wither);
-				spawnLightning(wither);
-			}
+			if(!hard) spawnLightning(wither);
 		}, survival);
 
 		return name;

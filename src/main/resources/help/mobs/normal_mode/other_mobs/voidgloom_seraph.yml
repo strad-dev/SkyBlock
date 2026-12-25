@@ -21,7 +21,7 @@ entries:
     text:
       - "<yellow>Dissonance:</yellow> every second, everyone within 16 blocks takes <red>18</red> magic damage."
       - ""
-      - "<yellow>Yang Glyph:</yellow> below 444 HP, every 30 seconds it places a beacon within 16 blocks and slows to a crawl. Mine the beacon within 10 seconds or it explodes for <red>1000</red> damage over 64 blocks. Mining takes 1.5 seconds, 1 with Divan's Pickaxe."
+      - "<yellow>Yang Glyph:</yellow> the moment it drops below 444 HP it raises a beacon, throws it within 16 blocks 3 seconds later, then repeats every 30 seconds and slows to a crawl. Mine the beacon within 10 seconds or it explodes for <red>1000</red> damage over 64 blocks. Mining takes 1.5 seconds, 1 with Divan's Pickaxe."
       - ""
       - "<yellow>Spinning beams:</yellow> at 333 HP it is immune for 8 seconds while rotating beams sweep the area, 2 damage every half second on a hit. Once you have hit it, staying more than 24 blocks away does not help, you take the same damage."
   - slot: 16

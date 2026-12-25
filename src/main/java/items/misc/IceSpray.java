@@ -34,12 +34,12 @@ public class IceSpray implements AbilityItem {
 	/** Burst damage; slow and {@code IceSprayed} tag length. */
 	public static final double DAMAGE = 1;
 	public static final int RADIUS = 6;
-	public static final long SLOW_TICKS = 101L;
+	public static final long SLOW_TICKS = 100L;
 	/** Damage a frozen enemy takes and deals. Read by {@link listeners.CustomDamage#calculateFinalDamage} and the lore. */
 	public static final double DAMAGE_TAKEN_BONUS = 1.1;
 	public static final double DAMAGE_DEALT_PENALTY = 0.90;
 	public static final double FRAGGED_DAMAGE = 1.5;
-	public static final long FRAGGED_SLOW_TICKS = 111L;
+	public static final long FRAGGED_SLOW_TICKS = 110L;
 	public static final double FRAGGED_DAMAGE_TAKEN_BONUS = 1.15;
 	public static final double FRAGGED_DAMAGE_DEALT_PENALTY = 0.85;
 	public static final double SLOW = 0.5;

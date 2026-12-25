@@ -27,7 +27,7 @@ entries:
       - ""
       - "He starts immune for 15 seconds: 3 wither skulls every 0.75 seconds, 24 block lightning (6 damage) every 3.75 seconds and a guard every 3 seconds. His hits deal +12. Ends in a <red>100</red> damage blast, 64 blocks."
       - ""
-      - "After that: lightning every 10 seconds (16 blocks) and 2 guards every 15."
+      - "After that: lightning every 10 seconds (16 blocks), and no more guards."
       - ""
       - "His hits always strike lightning on you (6)."
   - slot: 15

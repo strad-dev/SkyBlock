@@ -80,11 +80,10 @@ public final class SkyblockId {
 			// Mineral - none of which is our Gold, Iron, Lapis, Redstone, Emerald or Netherite.
 			Map.entry("skyblock/ingredient/refined_diamond", "REFINED_DIAMOND"),
 
-			Map.entry("skyblock/ingredient/dragon_fragment", "SUPERIOR_DRAGON_FRAGMENT"),
-			Map.entry("skyblock/ingredient/zombie_fragment", "ZOMBIE_CATALYST"),
+			Map.entry("skyblock/ingredient/dragon_fragment", "SUPERIOR_FRAGMENT"),
+			Map.entry("skyblock/ingredient/zombie_fragment", "REVENANT_CATALYST"),
 			Map.entry("skyblock/ingredient/golem_fragment", "DWARVEN_IRON_HAMMER"),
 			Map.entry("skyblock/ingredient/spider_fragment", "SPIDER_CATALYST"),
-			Map.entry("skyblock/ingredient/necromancer_fragment", "JOLLY_PINK_ROCK"),
 			Map.entry("skyblock/ingredient/enderman_fragment", "NULL_ATOM"),
 			Map.entry("skyblock/ingredient/wither_fragment", "WITHER_CATALYST"),
 

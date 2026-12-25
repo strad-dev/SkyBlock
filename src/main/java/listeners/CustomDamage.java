@@ -457,7 +457,7 @@ public class CustomDamage implements Listener {
 			if(crit) modifiers *= 1.2;
 			if(sprinting) modifiers *= 1.5;
 		}
-		if(termArrow) modifiers *= 0.2;
+		if(termArrow) modifiers *= 0.0833;
 		if(blocking) modifiers *= 0.5;
 		return modifiers;
 	}

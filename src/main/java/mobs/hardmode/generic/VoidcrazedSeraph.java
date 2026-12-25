@@ -28,7 +28,7 @@ public class VoidcrazedSeraph implements CustomMob {
 	public record Stats(String name, String tag, double health, double damage, double speed, double dissonance,
 			double yangStart, double defuseMultiplier, int[] radiation, int radiationTicks, double radiationDamage) {}
 
-	public static final Stats NORMAL = new Stats("Voidgloom Seraph", "VoidgloomSeraph", 666, 30, 0.35, 18, 444, 0.5, new int[]{333}, 160, 2);
+	public static final Stats NORMAL = new Stats("Voidgloom Seraph", "VoidgloomSeraph", 666, 25, 0.35, 15, 444, 0.5, new int[]{333}, 160, 2);
 	public static final Stats HARD = new Stats("Voidcrazed Seraph", "VoidcrazedSeraph", 2666, 60, 0.4, 35, 2000, 1, new int[]{1777, 888}, 240, 4);
 
 	private final boolean hard;
@@ -63,7 +63,6 @@ public class VoidcrazedSeraph implements CustomMob {
 		p.playSound(p.getLocation(), Sound.ENTITY_WITHER_SPAWN, 1.0F, 1.0F);
 		enderman.setAware(true);
 		Utils.scheduleTask(() -> dissonance(enderman), 20);
-		Utils.scheduleTask(() -> yangGlyph(enderman), 600);
 
 		net.minecraft.world.entity.monster.Enderman nmsEnderman = ((CraftEnderman) enderman).getHandle();
 		nmsEnderman.setPersistentAngerEndTime(2147483647);
@@ -150,6 +149,11 @@ public class VoidcrazedSeraph implements CustomMob {
 			}
 		}
 		int radiation = triggered;
+		if(!damagee.getScoreboardTags().contains("Invulnerable") && !damagee.getScoreboardTags().contains("YangStarted")
+				&& damagee.getHealth() - landed < stats.yangStart() && damagee instanceof Enderman seraph) {
+			seraph.addScoreboardTag("YangStarted");
+			Utils.scheduleTask(() -> yangGlyph(seraph), 1);
+		}
 		if(damagee.getScoreboardTags().contains("Invulnerable")) {
 			if(damager instanceof Player p) {
 				p.showTitle(Title.title(Utils.msg(""), Utils.msg("<yellow>You cannot damage the " + stats.name() + "."), Title.Times.times(Duration.ZERO, Duration.ofMillis(20L * 50L), Duration.ZERO)));

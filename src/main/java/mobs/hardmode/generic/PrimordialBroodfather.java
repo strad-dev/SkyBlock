@@ -5,6 +5,7 @@ import listeners.DamageType;
 import misc.DamageData;
 import misc.Utils;
 import mobs.CustomMob;
+import mobs.generic.TarantulaBroodfather;
 import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -102,8 +103,8 @@ public class PrimordialBroodfather implements CustomMob {
 				}
 			}, 160);
 		} else {
-			teleport(damagee, 10, true);
-			CustomDamage.calculateFinalDamage(damagee, damager, finalDamage, type);
+			TarantulaBroodfather.teleportStrike(damagee, damager, 10);
+			CustomDamage.calculateFinalDamage(damagee, damager, finalDamage, type, data);
 		}
 		return false;
 	}

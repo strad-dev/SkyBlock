@@ -37,10 +37,10 @@ public class Sadan implements CustomMob {
 			double bigfootDamage, double lasrDamage, double sadanHealth, double sadanDamage, double sadanSpeed,
 			double swordSwingDamage, double groundSlamDamage, double laserEyesDamage, boolean doubleAnvilRain) {}
 
-	public static final Stats NORMAL = new Stats(8, 2, 100, 15, 0.5, 4, 0, 150, 25, 0.5,
-			250, 30, 0.6, 40, 30, 4, 400, 39, 0.8, 50, 40, 6, false);
-	public static final Stats HARD = new Stats(16, 4, 500, 40, 0.6, 5, 1, 800, 60, 0.6,
-			1200, 60, 0.75, 90, 70, 8, 3000, 94, 1.0, 120, 90, 11, true);
+	public static final Stats NORMAL = new Stats(8, 2, 100, 15, 0.4, 4, 0, 150, 25, 0.4,
+			200, 25, 0.5, 35, 25, 4, 400, 39, 0.6, 45, 35, 6, false);
+	public static final Stats HARD = new Stats(16, 4, 500, 40, 0.5, 5, 1, 800, 60, 0.5,
+			1200, 60, 0.6, 90, 70, 8, 3000, 94, 0.75, 120, 90, 11, true);
 
 	private final boolean hard;
 
@@ -62,8 +62,9 @@ public class Sadan implements CustomMob {
 		zombie.getEquipment().clear();
 		zombie.setAdult();
 		zombie.eject();
-		zombie.getAttribute(Attribute.MAX_HEALTH).setBaseValue(100.0);
-		zombie.setHealth(100.0);
+		double health = (hard ? HARD : NORMAL).sadanHealth();
+		zombie.getAttribute(Attribute.MAX_HEALTH).setBaseValue(health);
+		zombie.setHealth(health);
 		zombie.getAttribute(Attribute.KNOCKBACK_RESISTANCE).setBaseValue(1.0);
 		zombie.getAttribute(Attribute.SCALE).setBaseValue(0.625);
 		Utils.setupBoss(zombie, p, "DummySadan", "Invulnerable");
@@ -400,7 +401,7 @@ public class Sadan implements CustomMob {
 					leashToSadan(zombie, sadan);
 				}
 			}
-			sadan.setHealth(Math.max(1, Math.min(currentHP, sadan.getAttribute(Attribute.MAX_HEALTH).getValue())));
+			sadan.setHealth(Math.clamp(currentHP, 1, sadan.getAttribute(Attribute.MAX_HEALTH).getValue()));
 			Utils.changeName(sadan);
 			int finalDead = dead;
 			Utils.scheduleTask(() -> updateHealthGiants(sadan, giants, finalDead), 1);

@@ -390,11 +390,11 @@ public class CreativeMenu implements Listener {
 			}
 			// Navigation
 			else if (slot == 45 && clicked.getType() == Material.ARROW) {
-				playerPages.compute(player.getUniqueId(), (k, currentPage) -> Math.max(0, currentPage - 1));
+				playerPages.merge(player.getUniqueId(), 0, (currentPage, ignored) -> Math.max(0, currentPage - 1));
 				openCreativeMenu(player);
 			}
 			else if (slot == 53 && clicked.getType() == Material.ARROW) {
-				playerPages.compute(player.getUniqueId(), (k, currentPage) -> currentPage + 1);
+				playerPages.merge(player.getUniqueId(), 1, (currentPage, ignored) -> currentPage + 1);
 				openCreativeMenu(player);
 			}
 			// Item clicks - behave like creative

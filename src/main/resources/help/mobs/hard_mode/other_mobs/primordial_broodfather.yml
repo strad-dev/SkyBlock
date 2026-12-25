@@ -13,7 +13,7 @@ entries:
     text:
       - "<red>200 HP</red>, very fast, 25 damage. Hitting it costs you 1 damage every time."
       - ""
-      - "Any hit above 5 damage counts as 5 plus a twentieth of the excess, so big hits are wasted. Every hit also teleports it up to 10 blocks."
+      - "Any hit above 5 damage counts as 5 plus a twentieth of the excess, so big hits are wasted. Every hit also teleports it up to 10 blocks, striking you for half its melee damage (<red>12.5</red>) as it goes."
       - ""
       - "At 100 HP it sits in webs, immune, for 8 seconds. Everyone within 32 blocks takes 1 damage every half second, 2 if within 3 blocks."
   - slot: 14

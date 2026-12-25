@@ -13,6 +13,18 @@ import org.bukkit.entity.*;
 import static misc.Utils.teleport;
 
 public class TarantulaBroodfather implements CustomMob {
+	public static final double TELEPORT_STRIKE_SHARE = 0.5;
+
+	public static void teleportStrike(LivingEntity boss, Entity attacker, int radius) {
+		if(attacker instanceof LivingEntity target && !target.isDead()) {
+			double damage = boss.getAttribute(Attribute.ATTACK_DAMAGE).getValue() * TELEPORT_STRIKE_SHARE;
+			DamageData strike = new DamageData(target, boss, damage);
+			strike.bonus = true;
+			CustomDamage.calculateFinalDamage(target, boss, damage, DamageType.MELEE, strike);
+		}
+		teleport(boss, radius, true);
+	}
+
 	@Override
 	public String onSpawn(Player p, Mob e) {
 		e.setCanPickupItems(false);
@@ -43,7 +55,7 @@ public class TarantulaBroodfather implements CustomMob {
 		if(originalDamage > 5) {
 			double finalDamage = 5 + (originalDamage - 5) / 10;
 			if(finalDamage < damagee.getHealth()) {
-				teleport(damagee, 8, true);
+				teleportStrike(damagee, damager, 8);
 			}
 			// Pass data, not the 4-arg overload: same blow, reduced. Rebuilding DamageData dropped isCrit, so
 			// the hit dealt crit damage with no crit particles.
@@ -51,7 +63,7 @@ public class TarantulaBroodfather implements CustomMob {
 			return false;
 		}
 		if(originalDamage < damagee.getHealth()) {
-			teleport(damagee, 8, true);
+			teleportStrike(damagee, damager, 8);
 		}
 		return true;
 	}

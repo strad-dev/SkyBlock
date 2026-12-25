@@ -645,6 +645,31 @@ public class Utils {
 		l.getWorld().spawnParticle(Particle.EXPLOSION, l, 0, 2.0 - radius, 0.0, 0.0, 1.0, null, true);
 	}
 
+	public static void showAs(Entity hidden, Material block) {
+		Location at = hidden.getLocation();
+		at.setYaw(0);
+		at.setPitch(0);
+		BlockDisplay display = hidden.getWorld().spawn(at, BlockDisplay.class, d -> {
+			d.setBlock(block.createBlockData());
+			d.setTransformation(new org.bukkit.util.Transformation(new org.joml.Vector3f(-0.5F, 0, -0.5F),
+					new org.joml.AxisAngle4f(), new org.joml.Vector3f(1, 1, 1), new org.joml.AxisAngle4f()));
+			d.setTeleportDuration(1);
+			d.setPersistent(false);
+		});
+		org.bukkit.scheduler.BukkitTask[] follow = new org.bukkit.scheduler.BukkitTask[1];
+		follow[0] = Bukkit.getScheduler().runTaskTimer(Plugin.getInstance(), () -> {
+			if(!hidden.isValid() || !display.isValid()) {
+				follow[0].cancel();
+				display.remove();
+				return;
+			}
+			Location now = hidden.getLocation();
+			now.setYaw(0);
+			now.setPitch(0);
+			display.teleport(now);
+		}, 1L, 1L);
+	}
+
 	public static void spawnTNT(Entity spawner, Location l, int fuse, int radius, double damage, List<EntityType> immune) {
 		if(fuse == 0) {
 			List<Entity> entities = (List<Entity>) l.getWorld().getNearbyEntities(l, radius, radius, radius);
@@ -656,17 +681,15 @@ public class Utils {
 			bigExplosion(spawner.getLocation(), radius);
 			spawner.getWorld().playSound(spawner.getLocation(), Sound.ENTITY_GENERIC_EXPLODE, 2.0F, 0.6F);
 		} else {
-			BlockDisplay tnt = l.getWorld().spawn(l, BlockDisplay.class, d -> {
-				d.setBlock(Material.TNT.createBlockData());
-				d.setTransformation(new org.bukkit.util.Transformation(new org.joml.Vector3f(-0.5F, 0, -0.5F),
-						new org.joml.AxisAngle4f(), new org.joml.Vector3f(1, 1, 1), new org.joml.AxisAngle4f()));
-				d.setGlowColorOverride(Color.WHITE);
-				d.setPersistent(false);
+			Location at = l.clone();
+			at.setYaw(0);
+			at.setPitch(0);
+			TNTPrimed tnt = l.getWorld().spawn(at, TNTPrimed.class, t -> {
+				t.setVisibleByDefault(false);
+				t.setPersistent(false);
+				t.setFuseTicks(fuse + 20);
 			});
-			for(long flash = 0; flash < fuse; flash += 5) {
-				boolean on = flash % 10 == 0;
-				Utils.scheduleTask(() -> tnt.setGlowing(on), flash);
-			}
+			showAs(tnt, Material.TNT);
 			spawner.getWorld().playSound(spawner.getLocation(), Sound.ENTITY_TNT_PRIMED, 2.0F, 1.0F);
 
 			Utils.scheduleTask(() -> {
@@ -697,7 +720,9 @@ public class Utils {
 		}
 		// Vanilla arms anvil damage only in AnvilBlock.falling() (placed block -> entity); a spawned falling block
 		// has hurtEntities = false and 0 per block, so set both to match a real anvil (2 per block, max 40).
-		l.getWorld().spawn(b.getLocation().add(0.5, 0, 0.5), FallingBlock.class, fb -> {
+		FallingBlock anvil = l.getWorld().spawn(b.getLocation().add(0.5, 0, 0.5), FallingBlock.class, fb -> {
+			fb.setVisibleByDefault(false);
+			fb.setPersistent(false);
 			fb.setBlockData(Material.DAMAGED_ANVIL.createBlockData());
 			fb.setHurtEntities(true);
 			fb.setDamagePerBlock(2.0F);
@@ -705,6 +730,7 @@ public class Utils {
 			fb.setCancelDrop(true); // on landing: discard the entity, place no block, drop nothing
 			fb.setDropItem(false); // ...and drop nothing either if it never lands and times out over a void
 		});
+		showAs(anvil, Material.DAMAGED_ANVIL);
 		return true;
 	}
 

@@ -443,28 +443,28 @@ public class AddRecipes {
 	}
 
 
-	private record FraggedRecipe(String name, String baseId, Fragment fragment, ItemStack result, Material... centre) {}
+	private record FraggedRecipe(String name, String baseId, Fragment fragment, ItemStack result, ItemStack... centre) {}
 
 	private static List<FraggedRecipe> fraggedRecipes() {
 		return List.of(
-				new FraggedRecipe("hyperion", Scylla.ID, Fragment.WITHER, Scylla.getItem(java.util.Map.of(), null, true), Material.NETHERITE_SWORD),
-				new FraggedRecipe("dark_claymore", Claymore.ID, Fragment.NECROMANCER, Claymore.getItem(java.util.Map.of(), true), Material.STONE_SWORD),
-				new FraggedRecipe("terminator", Terminator.ID, Fragment.ENDERMAN, Terminator.getItem(java.util.Map.of(), true), Material.BOW),
-				new FraggedRecipe("warden_helmet", "skyblock/combat/warden_helmet", Fragment.ZOMBIE, WardenHelmet.getItem(true), Material.NETHERITE_HELMET),
-				new FraggedRecipe("wither_king_crown", "skyblock/combat/wither_king_crown", Fragment.WITHER, WitherKingCrown.getItem(true), Material.GOLDEN_HELMET),
-				new FraggedRecipe("necron_elytra", NecronElytra.ID, Fragment.WITHER, NecronElytra.getItem(false, true), NecronElytra.ELYTRA_FORM, NecronElytra.CHESTPLATE_FORM),
-				new FraggedRecipe("primal_chestplate", "skyblock/combat/primal_chestplate", Fragment.DRAGON, PrimalDragonChestplate.getItem(true), Material.NETHERITE_CHESTPLATE),
-				new FraggedRecipe("goldor_pants", "skyblock/combat/goldor_pants", Fragment.WITHER, GoldorLeggings.getItem(true), Material.NETHERITE_LEGGINGS),
-				new FraggedRecipe("necromancer_pants", "skyblock/combat/necromancer_pants", Fragment.NECROMANCER, NecromancerLordLeggings.getItem(true), Material.NETHERITE_LEGGINGS),
-				new FraggedRecipe("maxor_boots", "skyblock/combat/maxor_boots", Fragment.WITHER, MaxorBoots.getItem(true), Material.NETHERITE_BOOTS),
-				new FraggedRecipe("aspect_of_the_void", AOTV.ID, Fragment.ENDERMAN, AOTV.getItem(true), Material.NETHERITE_SHOVEL),
+				new FraggedRecipe("hyperion", Scylla.ID, Fragment.WITHER, Scylla.getItem(java.util.Map.of(), null, true), Scylla.getItem()),
+				new FraggedRecipe("dark_claymore", Claymore.ID, Fragment.NECROMANCER, Claymore.getItem(java.util.Map.of(), true), Claymore.getItem()),
+				new FraggedRecipe("terminator", Terminator.ID, Fragment.ENDERMAN, Terminator.getItem(java.util.Map.of(), true), Terminator.getItem()),
+				new FraggedRecipe("warden_helmet", "skyblock/combat/warden_helmet", Fragment.ZOMBIE, WardenHelmet.getItem(true), WardenHelmet.getItem()),
+				new FraggedRecipe("wither_king_crown", "skyblock/combat/wither_king_crown", Fragment.WITHER, WitherKingCrown.getItem(true), WitherKingCrown.getItem()),
+				new FraggedRecipe("necron_elytra", NecronElytra.ID, Fragment.WITHER, NecronElytra.getItem(false, true), NecronElytra.getItem(false), NecronElytra.getItem(true)),
+				new FraggedRecipe("primal_chestplate", "skyblock/combat/primal_chestplate", Fragment.DRAGON, PrimalDragonChestplate.getItem(true), PrimalDragonChestplate.getItem()),
+				new FraggedRecipe("goldor_pants", "skyblock/combat/goldor_pants", Fragment.WITHER, GoldorLeggings.getItem(true), GoldorLeggings.getItem()),
+				new FraggedRecipe("necromancer_pants", "skyblock/combat/necromancer_pants", Fragment.NECROMANCER, NecromancerLordLeggings.getItem(true), NecromancerLordLeggings.getItem()),
+				new FraggedRecipe("maxor_boots", "skyblock/combat/maxor_boots", Fragment.WITHER, MaxorBoots.getItem(true), MaxorBoots.getItem()),
+				new FraggedRecipe("aspect_of_the_void", AOTV.ID, Fragment.ENDERMAN, AOTV.getItem(true), AOTV.getItem()),
 				// TODO: change to a more appropriate fragment when one is added
-				new FraggedRecipe("ice_spray_wand", IceSpray.ID, Fragment.GOLEM, IceSpray.getItem(true), Material.STICK),
-				new FraggedRecipe("divan_pickaxe", DivanPickaxe.ID, Fragment.GOLEM, DivanPickaxe.getItem(true), Material.NETHERITE_PICKAXE),
-				new FraggedRecipe("wand_of_atonement", WandOfAtonement.ID, Fragment.ZOMBIE, WandOfAtonement.getItem(true), Material.STICK),
+				new FraggedRecipe("ice_spray_wand", IceSpray.ID, Fragment.GOLEM, IceSpray.getItem(true), IceSpray.getItem()),
+				new FraggedRecipe("divan_pickaxe", DivanPickaxe.ID, Fragment.GOLEM, DivanPickaxe.getItem(true), DivanPickaxe.getItem()),
+				new FraggedRecipe("wand_of_atonement", WandOfAtonement.ID, Fragment.ZOMBIE, WandOfAtonement.getItem(true), WandOfAtonement.getItem()),
 				// TODO: change to a more appropriate fragment when one is added
-				new FraggedRecipe("holy_ice", HolyIce.ID, Fragment.GOLEM, HolyIce.getItem(true), Material.DIAMOND),
-				new FraggedRecipe("gyro", GyrokineticWand.ID, Fragment.ENDERMAN, GyrokineticWand.getItem(true), Material.BLAZE_ROD));
+				new FraggedRecipe("holy_ice", HolyIce.ID, Fragment.GOLEM, HolyIce.getItem(true), HolyIce.getItem()),
+				new FraggedRecipe("gyro", GyrokineticWand.ID, Fragment.ENDERMAN, GyrokineticWand.getItem(true), GyrokineticWand.getItem()));
 	}
 
 	private static NamespacedKey fraggedKey(Plugin plugin, String name) {
@@ -478,7 +478,7 @@ public class AddRecipes {
 			ShapedRecipe recipe = new ShapedRecipe(fraggedKey(plugin, r.name()), r.result());
 			recipe.shape("FFF", "FIF", "FFF");
 			recipe.setIngredient('F', RecipeChoice.exactChoice(r.fragment().getItem()));
-			recipe.setIngredient('I', new RecipeChoice.MaterialChoice(r.centre()));
+			recipe.setIngredient('I', new RecipeChoice.ExactChoice(r.centre()));
 			out.add(recipe);
 		}
 		out.add(bookUpgrade(plugin, "smite7", Enchantment.SMITE, 7, Fragment.ZOMBIE));
@@ -503,6 +503,23 @@ public class AddRecipes {
 	}
 
 	private static final java.util.Map<String, String> FRAGGED_CENTRES = new java.util.HashMap<>();
+
+	public static void installFraggedMatchers(Plugin plugin) {
+		net.minecraft.world.item.crafting.RecipeManager manager = net.minecraft.server.MinecraftServer.getServer().getRecipeManager();
+		for(java.util.Map.Entry<String, String> entry : FRAGGED_CENTRES.entrySet()) {
+			String baseId = entry.getValue();
+			net.minecraft.resources.ResourceKey<net.minecraft.world.item.crafting.Recipe<?>> key = net.minecraft.resources.ResourceKey.create(
+					net.minecraft.core.registries.Registries.RECIPE,
+					org.bukkit.craftbukkit.util.CraftNamespacedKey.toMinecraft(fraggedKey(plugin, entry.getKey())));
+			manager.byKey(key).ifPresent(holder -> {
+				if(!(holder.value() instanceof net.minecraft.world.item.crafting.ShapedRecipe shaped)) return;
+				shaped.getIngredients().get(4).ifPresent(centre -> centre.stackPredicate = stack -> {
+					ItemStack item = org.bukkit.craftbukkit.inventory.CraftItemStack.asBukkitMirror(stack);
+					return !items.Fragged.is(item) && items.Fragged.matches(item, baseId);
+				});
+			});
+		}
+	}
 
 	public static String fraggedCentre(Recipe recipe) {
 		if(!(recipe instanceof Keyed keyed) || !keyed.getKey().getKey().startsWith("fragged_")) return null;

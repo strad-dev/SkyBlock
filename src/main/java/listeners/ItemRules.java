@@ -105,6 +105,11 @@ public class ItemRules implements Listener {
 		return false;
 	}
 
+	@EventHandler
+	public void onResourcesReloaded(io.papermc.paper.event.server.ServerResourcesReloadedEvent e) {
+		AddRecipes.installFraggedMatchers(Plugin.getInstance());
+	}
+
 	@EventHandler(ignoreCancelled = true)
 	public void onPlace(BlockPlaceEvent e) {
 		if(custom(e.getItemInHand())) e.setCancelled(true);

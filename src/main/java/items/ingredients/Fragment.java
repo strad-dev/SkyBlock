@@ -17,7 +17,7 @@ public enum Fragment {
 	ZOMBIE("zombie_fragment", "Zombie Fragment", Material.ROTTEN_FLESH, "the Atoned Horror"),
 	GOLEM("golem_fragment", "Golem Fragment", Material.IRON_NUGGET, "the Obfuscated meloG norI"),
 	SPIDER("spider_fragment", "Spider Fragment", Material.FERMENTED_SPIDER_EYE, "the Primordial Broodfather"),
-	NECROMANCER("necromancer_fragment", "Necromancer Fragment", Material.DISC_FRAGMENT_5, "Hard Mode Sadan"),
+	NECROMANCER("necromancer_fragment", "Necromancer Fragment", Material.ECHO_SHARD, "Hard Mode Sadan"),
 	ENDERMAN("enderman_fragment", "Enderman Fragment", Material.END_CRYSTAL, "the Voidcrazed Seraph"),
 	WITHER("wither_fragment", "Wither Fragment", Material.WITHER_ROSE, "the Hard Mode Wither Lords");
 

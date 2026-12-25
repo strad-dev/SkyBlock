@@ -19,7 +19,7 @@ entries:
     text:
       - "Every hit you land costs you <red>1 magic damage<gray>."
       - ""
-      - "Hits over 5 damage are cut down to 5 plus a tenth of the rest, so big burst damage does not work. It teleports up to 8 blocks away after being hit."
+      - "Hits over 5 damage are cut down to 5 plus a tenth of the rest, so big burst damage does not work. It teleports up to 8 blocks away after being hit, striking you for half its melee damage (<red>7.5<gray>) as it goes."
   - slot: 16
     item: minecraft:chest
     title: "Drops"

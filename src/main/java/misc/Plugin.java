@@ -168,6 +168,7 @@ public class Plugin extends JavaPlugin implements Listener {
 		getServer().addRecipe(AddRecipes.addEfficiency6Recipe(this));
 		getServer().addRecipe(AddRecipes.addFeatherFalling5Recipe(this));
 		for(Recipe recipe : AddRecipes.addFraggedRecipes(this)) getServer().addRecipe(recipe);
+		AddRecipes.installFraggedMatchers(this);
 
 		getLogger().info("Started SkyBlock in Vanilla!");
 
