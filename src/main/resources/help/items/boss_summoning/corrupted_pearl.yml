@@ -3,7 +3,9 @@ entries:
     item: minecraft:zombie_head
     title: "How to Get"
     text:
-      - "Dropped by regular Endermen at a 3% base chance, or 0.5% in the End. Looting raises it."
+      - "Always dropped by the Superior Dragon and at 2% by other dragons."
+      - ""
+      - "Regular Endermen also drop it at a 3% base chance, or 0.5% in the End. Looting raises the chances."
       - ""
       - "It has no crafting recipe."
   - slot: 13
@@ -17,5 +19,5 @@ entries:
     item: minecraft:ominous_bottle
     title: "Normal vs Hard Mode"
     text:
-      - "Normal: <green>Zealot</green>."
-      - "Hard: <red>Zealot Bruiser</red>. Have Bad Omen when you use the item. It is consumed either way."
+      - "Normal: <green>Voidgloom Seraph</green>."
+      - "Hard: <red>Voidcrazed Seraph</red>. Have Bad Omen when you use the item. It is consumed either way."

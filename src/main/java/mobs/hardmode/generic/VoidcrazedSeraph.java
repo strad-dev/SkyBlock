@@ -23,27 +23,43 @@ import java.time.Duration;
 import java.util.*;
 
 public class VoidcrazedSeraph implements CustomMob {
-	private static final List<Block> beacons = new ArrayList<>();
+	private static final Map<Block, Double> beacons = new HashMap<>();
+
+	public record Stats(String name, String tag, double health, double damage, double speed, double dissonance,
+			double yangStart, double defuseMultiplier, int[] radiation, int radiationTicks, double radiationDamage) {}
+
+	public static final Stats NORMAL = new Stats("Voidgloom Seraph", "VoidgloomSeraph", 666, 30, 0.35, 18, 444, 0.5, new int[]{333}, 160, 2);
+	public static final Stats HARD = new Stats("Voidcrazed Seraph", "VoidcrazedSeraph", 2666, 60, 0.4, 35, 2000, 1, new int[]{1777, 888}, 240, 4);
+
+	private final boolean hard;
+
+	public VoidcrazedSeraph(boolean hard) {
+		this.hard = hard;
+	}
+
+	private static Stats stats(Entity seraph) {
+		return seraph.getScoreboardTags().contains("HardMode") ? HARD : NORMAL;
+	}
 	private static final int BEAM_LEAD_TICKS = 2;
 
 	@Override
 	public String onSpawn(Player p, Mob e) {
 		e.setCanPickupItems(false);
-		Enderman enderman;
-		if(e instanceof Enderman) {
-			enderman = (Enderman) e;
-		} else {
+		Stats stats = hard ? HARD : NORMAL;
+		if(!(e instanceof Enderman enderman)) {
 			throw new IllegalStateException("Uh oh!  Wrong mob type!");
 		}
 
-		String newName = "<gold><bold>﴾ <red><bold>Voidcrazed Seraph<gold><bold> ﴿";
-		enderman.getAttribute(Attribute.MAX_HEALTH).setBaseValue(1666.0);
-		enderman.setHealth(1666.0);
-		enderman.getAttribute(Attribute.ATTACK_DAMAGE).setBaseValue(55.0);
-		enderman.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(0.5);
-		Utils.setupBoss(enderman, p, "VoidcrazedSeraph", "HardMode", "833Trigger");
-		p.sendMessage(Utils.msg("<red><bold>From the ashes of the Superior Dragon rises the terrifying Voidcrazed Seraph!"));
-		Bukkit.getLogger().info(p.getName() + " has summoned the Voidcrazed Seraph!");
+		String newName = "<gold><bold>﴾ <red><bold>" + stats.name() + "<gold><bold> ﴿";
+		enderman.getAttribute(Attribute.MAX_HEALTH).setBaseValue(stats.health());
+		enderman.setHealth(stats.health());
+		enderman.getAttribute(Attribute.ATTACK_DAMAGE).setBaseValue(stats.damage());
+		enderman.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(stats.speed());
+		Utils.setupBoss(enderman, p, stats.tag());
+		if(hard) enderman.addScoreboardTag("HardMode");
+		for(int radiation : stats.radiation()) enderman.addScoreboardTag(radiation + "Trigger");
+		p.sendMessage(Utils.msg("<red><bold>The Corrupted Pearl calls forth the terrifying " + stats.name() + "!"));
+		Bukkit.getLogger().info(p.getName() + " has summoned the " + stats.name() + "!");
 		p.playSound(p.getLocation(), Sound.ENTITY_WITHER_SPAWN, 1.0F, 1.0F);
 		enderman.setAware(true);
 		Utils.scheduleTask(() -> dissonance(enderman), 20);
@@ -58,7 +74,7 @@ public class VoidcrazedSeraph implements CustomMob {
 	private static void dissonance(Enderman voidgloom) {
 		if(!voidgloom.isDead()) {
 			if(!voidgloom.getScoreboardTags().contains("Invulnerable")) {
-				Utils.applyToAllNearbyPlayers(voidgloom, 16, p -> CustomDamage.customMobs(p, voidgloom, 30, DamageType.PLAYER_MAGIC));
+				Utils.applyToAllNearbyPlayers(voidgloom, 16, p -> CustomDamage.customMobs(p, voidgloom, stats(voidgloom).dissonance(), DamageType.PLAYER_MAGIC));
 			}
 			Utils.scheduleTask(() -> dissonance(voidgloom), 20);
 		}
@@ -66,17 +82,18 @@ public class VoidcrazedSeraph implements CustomMob {
 
 	private static void yangGlyph(Enderman voidgloom) {
 		if(!voidgloom.isDead()) {
-			if(voidgloom.getHealth() < 1111) {
+			Stats stats = stats(voidgloom);
+			if(voidgloom.getHealth() < stats.yangStart()) {
 				voidgloom.setCarriedBlock(Material.BEACON.createBlockData());
 			}
 
 			Utils.scheduleTask(() -> {
-				if(!voidgloom.isDead() && voidgloom.getHealth() < 1111) {
+				if(!voidgloom.isDead() && voidgloom.getHealth() < stats.yangStart()) {
 					voidgloom.setCarriedBlock(Material.AIR.createBlockData());
 					voidgloom.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(0.1);
 					Block block = Utils.randomLocation(voidgloom.getLocation(), 16).getBlock();
 					block.setType(Material.BEACON);
-					beacons.add(block);
+					beacons.put(block, stats.defuseMultiplier());
 					for(int i = 0; i < 200; i += 20) {
 						int finalI = i;
 						Utils.scheduleTask(() -> {
@@ -90,7 +107,7 @@ public class VoidcrazedSeraph implements CustomMob {
 						if(!voidgloom.isDead() && block.getType() == Material.BEACON) {
 							Utils.spawnTNT(voidgloom, block.getLocation(), 0, 64, 1000, new ArrayList<>());
 						}
-						voidgloom.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(0.5);
+						voidgloom.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(stats.speed());
 						block.setType(Material.AIR);
 						beacons.remove(block);
 					}, 200);
@@ -101,7 +118,11 @@ public class VoidcrazedSeraph implements CustomMob {
 	}
 
 	public static boolean isVoidgloomBeacon(Block b) {
-		return beacons.contains(b);
+		return beacons.containsKey(b);
+	}
+
+	public static double defuseMultiplier(Block b) {
+		return beacons.getOrDefault(b, 1.0);
 	}
 
 	/**
@@ -109,7 +130,7 @@ public class VoidcrazedSeraph implements CustomMob {
 	 * which check the block is still a beacon.
 	 */
 	public static void cleanup() {
-		for(Block b : beacons) {
+		for(Block b : beacons.keySet()) {
 			if(b.getType() == Material.BEACON) {
 				b.setType(Material.AIR);
 			}
@@ -120,17 +141,26 @@ public class VoidcrazedSeraph implements CustomMob {
 	@Override
 	public boolean whenDamaged(LivingEntity damagee, Entity damager, double originalDamage, DamageType type, DamageData data) {
 		double landed = CustomDamage.projectedDamage(damagee, damager, originalDamage, type, data);
+		Stats stats = stats(damagee);
+		int triggered = -1;
+		for(int threshold : stats.radiation()) {
+			if(damagee.getScoreboardTags().contains(threshold + "Trigger") && damagee.getHealth() - landed < threshold) {
+				triggered = threshold;
+				break;
+			}
+		}
+		int radiation = triggered;
 		if(damagee.getScoreboardTags().contains("Invulnerable")) {
 			if(damager instanceof Player p) {
-				p.showTitle(Title.title(Utils.msg(""), Utils.msg("<yellow>You cannot damage the Voidcrazed Seraph."), Title.Times.times(Duration.ZERO, Duration.ofMillis(20L * 50L), Duration.ZERO)));
+				p.showTitle(Title.title(Utils.msg(""), Utils.msg("<yellow>You cannot damage the " + stats.name() + "."), Title.Times.times(Duration.ZERO, Duration.ofMillis(20L * 50L), Duration.ZERO)));
 			}
 			damagee.getWorld().playSound(damagee, Sound.BLOCK_ANVIL_PLACE, 0.5F, 0.5F);
 			return false;
-		} else if(damagee.getHealth() - landed < 833 && damagee.getScoreboardTags().contains("833Trigger")) {
+		} else if(radiation > 0) {
 			if(damager instanceof Player p) BossHitters.record(damagee, p);
 			damagee.addScoreboardTag("Invulnerable");
-			damagee.removeScoreboardTag("833Trigger");
-			damagee.setHealth(833.0);
+			damagee.removeScoreboardTag(radiation + "Trigger");
+			damagee.setHealth(radiation);
 			Utils.changeName(damagee);
 			damagee.setAI(false);
 
@@ -166,9 +196,9 @@ public class VoidcrazedSeraph implements CustomMob {
 						if(!player.getWorld().equals(center.getWorld()) || !BossHitters.hit(damagee, player)) continue;
 						Location playerLoc = player.getLocation();
 
-						// Over 24 blocks out takes the beam's 4 damage per 0.5s, so the phase can't be range-cheesed.
+						// Over 24 blocks out takes the beam's damage every 0.5s, so the phase can't be range-cheesed.
 						if(playerLoc.distanceSquared(center) > 24.0 * 24.0) {
-							CustomDamage.customMobs(player, damagee, 4, DamageType.ABSOLUTE);
+							CustomDamage.customMobs(player, damagee, stats.radiationDamage(), DamageType.ABSOLUTE);
 							damagedPlayers.add(player);
 							continue;
 						}
@@ -186,7 +216,7 @@ public class VoidcrazedSeraph implements CustomMob {
 									Location particleLocation = new Location(center.getWorld(), x, y, z);
 									if(!damagedPlayers.contains(player) && playerLoc.distanceSquared(particleLocation) < 1.44) {
 										if(Math.abs(playerLoc.getY() - y) < 2.0 || Math.abs(playerLoc.getY() + 1 - y) < 1.0) {
-											CustomDamage.customMobs(player, damagee, 4, DamageType.ABSOLUTE);
+											CustomDamage.customMobs(player, damagee, stats.radiationDamage(), DamageType.ABSOLUTE);
 											damagedPlayers.add(player);
 										}
 									}
@@ -205,7 +235,7 @@ public class VoidcrazedSeraph implements CustomMob {
 				// Re-enable AI after the attack
 				damagee.setAI(true);
 				damagee.removeScoreboardTag("Invulnerable");
-			}, 240);
+			}, stats.radiationTicks());
 			return false;
 		}
 		Random random = Random.of(damagee.getWorld());

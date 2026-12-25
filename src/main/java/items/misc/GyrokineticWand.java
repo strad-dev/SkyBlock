@@ -1,5 +1,6 @@
 package items.misc;
 
+import items.Fragged;
 import items.AbilityItem;
 import misc.Plugin;
 import misc.Random;
@@ -27,29 +28,35 @@ import java.util.Objects;
 
 public class GyrokineticWand implements AbilityItem {
 	private static final int MANA_COST = 50;
+	private static final int FRAGGED_MANA_COST = 45;
+	public static final String ID = "skyblock/combat/gyro";
 	private static final String COOLDOWN_TAG = "GyroCooldown";
 	private static final int COOLDOWN = 600;
 
 	public static ItemStack getItem() {
+		return getItem(false);
+	}
+
+	public static ItemStack getItem(boolean fragged) {
 		ItemStack gyro = new ItemStack(Material.BLAZE_ROD);
 
 		ItemMeta data = gyro.getItemMeta();
 		data.setMaxStackSize(1);
 		data.setUnbreakable(true);
-		data.displayName(Utils.mm("<dark_purple>Gyrokinetic Wand"));
+		data.displayName(Utils.mm(Fragged.name("<dark_purple>Gyrokinetic Wand", fragged)));
 		AttributeModifier attackDamage = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "GyroModifier"), -1000, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.MAINHAND);
 		data.addAttributeModifier(Attribute.ATTACK_DAMAGE, attackDamage);
 		data.addItemFlags(ItemFlag.HIDE_UNBREAKABLE, ItemFlag.HIDE_ATTRIBUTES);
 
 		List<Component> lore = new ArrayList<>();
-		lore.add(Utils.mm("skyblock/combat/gyro"));
+		lore.add(Utils.mm(Fragged.id(ID, fragged)));
 		lore.add(Utils.mm(""));
 		lore.addAll(Utils.statLore(data));
 		lore.add(Utils.mm(""));
 		lore.add(Utils.mm("<gold>Ability: Gravity Storm <green><bold>LEFT CLICK"));
 		lore.add(Utils.mm("<gray>Creates a large <dark_purple>rift<gray> at the aimed"));
 		lore.add(Utils.mm("<gray>location, pulling all mobs together."));
-		lore.add(Utils.mm("<dark_gray>Intelligence Cost: <dark_aqua>" + MANA_COST));
+		lore.add(Utils.mm("<dark_gray>Intelligence Cost: <dark_aqua>" + (fragged ? FRAGGED_MANA_COST : MANA_COST)));
 		lore.add(Utils.mm("<dark_gray>Cooldown: <green>" + COOLDOWN / 20 + "s"));
 		lore.add(Utils.mm(""));
 		lore.add(Utils.mm("<dark_purple><bold><obfuscated>a</obfuscated> EPIC <obfuscated>a</obfuscated>"));
@@ -228,6 +235,11 @@ Material[] blockTypes = {Material.OBSIDIAN, Material.PURPLE_CONCRETE, Material.P
 	@Override
 	public int manaCost() {
 		return MANA_COST;
+	}
+
+	@Override
+	public int manaCost(ItemStack item) {
+		return Fragged.is(item) ? FRAGGED_MANA_COST : MANA_COST;
 	}
 
 	@Override

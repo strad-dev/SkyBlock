@@ -3,7 +3,7 @@ entries:
     item: minecraft:rotten_flesh
     title: "How to Get"
     text:
-      - "Dropped by the Revenant Horror, <gold>2%</gold> base chance. Looting raises it."
+      - "Dropped by the Revenant Horror and the Atoned Horror, <gold>5%</gold> base chance. Looting raises it."
       - ""
       - "There is no recipe and no chest source."
   - slot: 12

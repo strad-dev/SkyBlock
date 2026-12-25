@@ -1,5 +1,6 @@
 package items.armor;
 
+import items.Fragged;
 import misc.Plugin;
 import misc.SkyblockId;
 import misc.Utils;
@@ -18,15 +19,19 @@ import java.util.List;
 
 public class WardenHelmet implements Armor {
 	public static ItemStack getItem() {
+		return getItem(false);
+	}
+
+	public static ItemStack getItem(boolean fragged) {
 		ItemStack wardenHelmet = new ItemStack(Material.NETHERITE_HELMET);
 
 		ItemMeta data = wardenHelmet.getItemMeta();
 		data.setUnbreakable(true);
-		data.displayName(Utils.mm("<light_purple>Warden Helmet"));
-		AttributeModifier damage = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "wardenHelmetDamage"), 1, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.HEAD);
-		AttributeModifier armor = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "wardenHelmetArmor"), 7, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.HEAD);
-		AttributeModifier antiKB = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "wardenHelmetAntiKB"), 0.2, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.HEAD);
-		AttributeModifier speed = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "wardenHelmetSpeed"), -0.25, AttributeModifier.Operation.MULTIPLY_SCALAR_1, EquipmentSlotGroup.HEAD);
+		data.displayName(Utils.mm(Fragged.name("<light_purple>Warden Helmet", fragged)));
+		AttributeModifier damage = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "wardenHelmetDamage"), 1 + (fragged ? Armor.FRAGGED_DAMAGE : 0), AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.HEAD);
+		AttributeModifier armor = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "wardenHelmetArmor"), 7 + (fragged ? Armor.FRAGGED_ARMOR : 0), AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.HEAD);
+		AttributeModifier antiKB = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "wardenHelmetAntiKB"), 0.2 + (fragged ? Armor.FRAGGED_KNOCKBACK_RESISTANCE : 0), AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.HEAD);
+		AttributeModifier speed = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "wardenHelmetSpeed"), fragged ? -0.2 : -0.25, AttributeModifier.Operation.MULTIPLY_SCALAR_1, EquipmentSlotGroup.HEAD);
 		data.addAttributeModifier(Attribute.MOVEMENT_SPEED, speed);
 		data.addAttributeModifier(Attribute.ATTACK_DAMAGE, damage);
 		data.addAttributeModifier(Attribute.ARMOR, armor);
@@ -34,7 +39,7 @@ public class WardenHelmet implements Armor {
 		data.addItemFlags(ItemFlag.HIDE_UNBREAKABLE, ItemFlag.HIDE_ATTRIBUTES);
 
 		List<Component> lore = new ArrayList<>();
-		lore.add(Utils.mm("skyblock/combat/warden_helmet"));
+		lore.add(Utils.mm(Fragged.id("skyblock/combat/warden_helmet", fragged)));
 		lore.add(Utils.mm(""));
 		lore.addAll(Utils.statLore(data));
 		lore.add(Utils.mm(""));

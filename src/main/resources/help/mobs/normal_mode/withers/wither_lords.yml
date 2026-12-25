@@ -1,0 +1,68 @@
+entries:
+  - slot: 9
+    item: minecraft:wither_skeleton_skull
+    title: "Starting the Fight"
+    text:
+      - "Build a Wither. Any Wither that spawns is removed and Maxor takes its place after 6 seconds. Only one Wither Lords fight can run at a time."
+      - ""
+      - "With <gold>Bad Omen</gold> on a player, and someone within 64 blocks, you get the hard mode fight instead."
+      - ""
+      - "The fight is four bosses in a row: <yellow>Maxor, Storm, Goldor, Necron</yellow>. Each appears 8 seconds after the last dies."
+  - slot: 11
+    item: minecraft:end_crystal
+    title: "Maxor"
+    locked: true
+    text:
+      - "<red>300 HP</red>. Opens with a 50 damage blast (32 blocks)."
+      - ""
+      - "At <red>150 HP</red> he becomes immune and an Energy Crystal spawns within 16 blocks. Hit or right-click the crystal to pick it up, then hit or right-click Maxor with it. He takes the hit, a 10 damage blast goes off and he is vulnerable again."
+      - ""
+      - "Normal hits on him do nothing while the crystal is out."
+  - slot: 13
+    item: minecraft:lightning_rod
+    title: "Storm"
+    locked: true
+    text:
+      - "<red>300 HP</red>. Opens with a 50 damage blast."
+      - ""
+      - "He starts immune for 15 seconds: 3 wither skulls every 0.75 seconds, 24 block lightning (6 damage) every 3.75 seconds and a guard every 3 seconds. His hits deal +12. Ends in a <red>100</red> damage blast, 64 blocks."
+      - ""
+      - "After that: lightning every 10 seconds (16 blocks) and 2 guards every 15."
+      - ""
+      - "His hits always strike lightning on you (6)."
+  - slot: 15
+    item: minecraft:gold_block
+    title: "Goldor"
+    locked: true
+    text:
+      - "<red>300 HP</red>. Opens with a 50 damage blast. Never immune."
+      - ""
+      - "Every second he blasts everything within 6 blocks. The damage is <red>10</red> at full HP, plus 1 for every 50 HP lost, up to <red>15</red>."
+  - slot: 17
+    item: minecraft:netherite_sword
+    title: "Necron"
+    locked: true
+    text:
+      - "<red>300 HP</red>. Opens with a 75 damage blast. His hits deal +6 damage."
+      - ""
+      - "At <red>200 HP</red> he goes into a frenzy: blinds every player for 2 seconds, teleports, and is immune for 4 seconds while blasting once a second, 5 times. Radius 8 to 12 blocks, damage <red>20, 22.5, 25, 27.5, 30</red>."
+      - ""
+      - "Get out of range before the first blast."
+  - slot: 22
+    item: minecraft:wither_skeleton_skull
+    title: "Guards"
+    locked: true
+    text:
+      - "Storm's Wither Guards are wither skeletons with a netherite sword and a shield, <red>50 HP</red>."
+  - slot: 24
+    item: minecraft:chest
+    title: "Drops"
+    locked: true
+    text:
+      - "Every lord drops 1 Nether Star when it dies. Looting multiplies it (x1.15, x1.3, x1.5, x1.7, x2), and a fraction is the chance of one more."
+      - ""
+      - "10 seconds after Necron dies, each of these is rolled on its own:"
+      - "<yellow>20%:</yellow> Shadow Warp, Implosion, Wither Shield, Necron's Handle."
+      - "<yellow>10%:</yellow> Maxor's, Storm's, Goldor's and Necron's Secrets."
+      - ""
+      - "Looting raises the chances."

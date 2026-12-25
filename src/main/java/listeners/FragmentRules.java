@@ -1,0 +1,173 @@
+package listeners;
+
+import items.Fragged;
+import items.ingredients.Fragment;
+import misc.AddRecipes;
+import misc.Plugin;
+import misc.Utils;
+import org.bukkit.Keyed;
+import org.bukkit.Material;
+import org.bukkit.block.Block;
+import org.bukkit.block.Crafter;
+import org.bukkit.entity.Item;
+import org.bukkit.entity.Player;
+import org.bukkit.event.Event;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
+import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.block.CrafterCraftEvent;
+import org.bukkit.event.entity.EntityCombustEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.EntityPickupItemEvent;
+import org.bukkit.event.entity.ItemDespawnEvent;
+import org.bukkit.event.entity.ItemSpawnEvent;
+import org.bukkit.event.inventory.ClickType;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryDragEvent;
+import org.bukkit.event.inventory.InventoryMoveItemEvent;
+import org.bukkit.event.inventory.InventoryType;
+import org.bukkit.event.inventory.PrepareItemCraftEvent;
+import org.bukkit.event.player.PlayerInteractEntityEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerItemConsumeEvent;
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.Recipe;
+
+import javax.annotation.Nullable;
+import java.util.EnumSet;
+import java.util.Locale;
+import java.util.Set;
+
+public class FragmentRules implements Listener {
+	private static final Set<InventoryType> NO_FRAGMENTS = EnumSet.of(InventoryType.BREWING, InventoryType.MERCHANT,
+			InventoryType.SMITHING, InventoryType.FURNACE, InventoryType.BLAST_FURNACE, InventoryType.SMOKER,
+			InventoryType.BEACON, InventoryType.LOOM, InventoryType.CARTOGRAPHY, InventoryType.STONECUTTER,
+			InventoryType.GRINDSTONE, InventoryType.COMPOSTER, InventoryType.CRAFTER);
+	private static final Set<Material> NO_FRAGMENT_BLOCKS = EnumSet.of(Material.COMPOSTER, Material.FLOWER_POT,
+			Material.DECORATED_POT, Material.CAULDRON, Material.WATER_CAULDRON);
+
+	private static boolean fragment(@Nullable ItemStack item) {
+		return item != null && !item.isEmpty() && Fragment.of(item) != null;
+	}
+
+	@EventHandler(priority = EventPriority.NORMAL)
+	public void onPrepareCraft(PrepareItemCraftEvent e) {
+		ItemStack[] matrix = e.getInventory().getMatrix();
+		String centre = AddRecipes.fraggedCentre(e.getRecipe());
+		if(centre != null) {
+			ItemStack item = matrix.length > 4 ? matrix[4] : null;
+			if(item == null || Fragged.is(item) || !Fragged.matches(item, centre)) {
+				e.getInventory().setResult(null);
+				return;
+			}
+			e.getInventory().setResult(ItemReloader.toFragged(item, e.getView().getPlayer() instanceof Player p ? p : null));
+			return;
+		}
+		if(blocked(e.getRecipe(), matrix)) e.getInventory().setResult(null);
+	}
+
+	@EventHandler(ignoreCancelled = true)
+	public void onCrafterCraft(CrafterCraftEvent e) {
+		if(e.getBlock().getState(false) instanceof Crafter crafter
+				&& (AddRecipes.fraggedCentre(e.getRecipe()) != null || blocked(e.getRecipe(), crafter.getInventory().getContents()))) {
+			e.setCancelled(true);
+		}
+	}
+
+	private static boolean blocked(Recipe recipe, ItemStack[] grid) {
+		if(recipe instanceof Keyed keyed && keyed.getKey().getNamespace()
+				.equals(Plugin.getInstance().getName().toLowerCase(Locale.ROOT))) return false;
+		for(ItemStack item : grid) {
+			if(fragment(item)) return true;
+		}
+		return false;
+	}
+
+	@EventHandler(ignoreCancelled = true)
+	public void onPlace(BlockPlaceEvent e) {
+		if(fragment(e.getItemInHand())) e.setCancelled(true);
+	}
+
+	@EventHandler(ignoreCancelled = true)
+	public void onConsume(PlayerItemConsumeEvent e) {
+		if(fragment(e.getItem())) e.setCancelled(true);
+	}
+
+	@EventHandler(priority = EventPriority.LOW)
+	public void onInteract(PlayerInteractEvent e) {
+		if(!fragment(e.getItem()) || (e.getAction() != Action.RIGHT_CLICK_AIR && e.getAction() != Action.RIGHT_CLICK_BLOCK)) return;
+		e.setUseItemInHand(Event.Result.DENY);
+		Block b = e.getClickedBlock();
+		if(b != null && (NO_FRAGMENT_BLOCKS.contains(b.getType()) || b.getType().name().startsWith("POTTED_"))) {
+			e.setUseInteractedBlock(Event.Result.DENY);
+		}
+	}
+
+	@EventHandler(ignoreCancelled = true)
+	public void onInteractEntity(PlayerInteractEntityEvent e) {
+		if(fragment(e.getPlayer().getInventory().getItem(e.getHand()))) e.setCancelled(true);
+	}
+
+	@EventHandler(ignoreCancelled = true)
+	public void onClick(InventoryClickEvent e) {
+		Inventory top = e.getView().getTopInventory();
+		if(!NO_FRAGMENTS.contains(top.getType())) return;
+		boolean inTop = e.getClickedInventory() == top;
+		boolean bad = inTop && fragment(e.getCursor())
+				|| e.isShiftClick() && !inTop && fragment(e.getCurrentItem())
+				|| inTop && e.getClick() == ClickType.NUMBER_KEY && e.getHotbarButton() >= 0
+						&& fragment(e.getWhoClicked().getInventory().getItem(e.getHotbarButton()))
+				|| inTop && e.getClick() == ClickType.SWAP_OFFHAND && fragment(e.getWhoClicked().getInventory().getItemInOffHand());
+		if(bad) e.setCancelled(true);
+	}
+
+	@EventHandler(ignoreCancelled = true)
+	public void onDrag(InventoryDragEvent e) {
+		Inventory top = e.getView().getTopInventory();
+		if(!NO_FRAGMENTS.contains(top.getType()) || !fragment(e.getOldCursor())) return;
+		for(int slot : e.getRawSlots()) {
+			if(slot < top.getSize()) {
+				e.setCancelled(true);
+				return;
+			}
+		}
+	}
+
+	@EventHandler(ignoreCancelled = true)
+	public void onHopper(InventoryMoveItemEvent e) {
+		if(NO_FRAGMENTS.contains(e.getDestination().getType()) && fragment(e.getItem())) e.setCancelled(true);
+	}
+
+	@EventHandler(ignoreCancelled = true)
+	public void onItemSpawn(ItemSpawnEvent e) {
+		if(!fragment(e.getEntity().getItemStack())) return;
+		e.getEntity().setInvulnerable(true);
+		e.getEntity().setUnlimitedLifetime(true);
+	}
+
+	@EventHandler(ignoreCancelled = true)
+	public void onDespawn(ItemDespawnEvent e) {
+		if(fragment(e.getEntity().getItemStack())) e.setCancelled(true);
+	}
+
+	@EventHandler(ignoreCancelled = true)
+	public void onItemDamage(EntityDamageEvent e) {
+		if(e.getEntity() instanceof Item item && e.getCause() != EntityDamageEvent.DamageCause.VOID
+				&& fragment(item.getItemStack())) {
+			e.setCancelled(true);
+		}
+	}
+
+	@EventHandler(ignoreCancelled = true)
+	public void onItemCombust(EntityCombustEvent e) {
+		if(e.getEntity() instanceof Item item && fragment(item.getItemStack())) e.setCancelled(true);
+	}
+
+	@EventHandler(ignoreCancelled = true)
+	public void onMobPickup(EntityPickupItemEvent e) {
+		if(!(e.getEntity() instanceof Player) && fragment(e.getItem().getItemStack())) e.setCancelled(true);
+	}
+}

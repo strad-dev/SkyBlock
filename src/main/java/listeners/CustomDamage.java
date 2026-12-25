@@ -637,10 +637,10 @@ public class CustomDamage implements Listener {
 			}
 			if(!data.isBlocking) {
 				switch(damager) {
-					case Wither ignored -> damagee.addPotionEffect(new PotionEffect(PotionEffectType.WITHER, 200, 1));
+					case Wither ignored when skullImpact(data) -> damagee.addPotionEffect(new PotionEffect(PotionEffectType.WITHER, 200, 1));
 					case CaveSpider ignored ->
 							damagee.addPotionEffect(new PotionEffect(PotionEffectType.POISON, 300, 0));
-					case WitherSkeleton ignored ->
+					case WitherSkeleton ignored when type == DamageType.MELEE ->
 							damagee.addPotionEffect(new PotionEffect(PotionEffectType.WITHER, 200, 0));
 					case Husk ignored -> damagee.addPotionEffect(new PotionEffect(PotionEffectType.HUNGER, 200, 0));
 					case Shulker ignored ->
@@ -666,6 +666,12 @@ public class CustomDamage implements Listener {
 		if(type == DamageType.LETHAL_ABSOLUTE || doContinue || data.feedbackOnly) {
 			calculateFinalDamage(damagee, damager, originalDamage, type, data);
 		}
+	}
+
+	private static boolean skullImpact(DamageData data) {
+		return data.e instanceof org.bukkit.event.entity.EntityDamageByEntityEvent hit
+				&& hit.getDamager() instanceof org.bukkit.entity.WitherSkull
+				&& hit.getCause() == org.bukkit.event.entity.EntityDamageEvent.DamageCause.PROJECTILE;
 	}
 
 	public static void calculateFinalDamage(LivingEntity damagee, Entity damager, double finalDamage, DamageType type) {
@@ -708,32 +714,23 @@ public class CustomDamage implements Listener {
 			}
 
 			// bonus damage to withers from hyperion
-			if(damagee instanceof Wither && (type == DamageType.MELEE || type == DamageType.MELEE_SWEEP) && damager instanceof Player p && Utils.firstLorePlain(p.getInventory().getItemInMainHand()).equals("skyblock/combat/scylla")) {
+			if(damagee instanceof Wither && (type == DamageType.MELEE || type == DamageType.MELEE_SWEEP) && damager instanceof Player p && Scylla.isScylla(p.getInventory().getItemInMainHand())) {
 				finalDamage += witherBonus(type == DamageType.MELEE && data != null && data.isCrit);
 			}
 
 			// ice spray logic
-			if(damagee.getScoreboardTags().contains("IceSprayed")) {
-				finalDamage *= IceSpray.DAMAGE_TAKEN_BONUS;
-			}
+			finalDamage *= IceSpray.damageTaken(damagee);
 
 			// The share is the Hyperion's, not the tag's - a Manhunt Hyperion shields for as little as 5%.
 			if(damagee.getScoreboardTags().contains("WitherShield")) {
 				finalDamage *= 1 - Scylla.witherShieldReduction(damagee);
 			}
 
-			if(damagee.getScoreboardTags().contains("HolyIce")) {
-				finalDamage *= HolyIce.DAMAGE_TAKEN;
-			}
+			finalDamage *= HolyIce.damageTaken(damagee);
 
 			if(damager instanceof LivingEntity entity1) {
-				if(entity1.getScoreboardTags().contains("IceSprayed")) {
-					finalDamage *= IceSpray.DAMAGE_DEALT_PENALTY;
-				}
-
-				if(entity1.getScoreboardTags().contains("BadHealthBuffed")) {
-					finalDamage *= SwordOfBadHealth.DAMAGE_BONUS;
-				}
+				finalDamage *= IceSpray.damageDealt(entity1);
+				finalDamage *= SwordOfBadHealth.damageMultiplier(entity1);
 
 				finalDamage *= RagnarockAxe.damageMultiplier(entity1);
 			}

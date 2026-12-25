@@ -95,21 +95,27 @@ public final class DragonFlight implements Listener {
 		return speed;
 	}
 
+	private static float fast(EnderDragon dragon, float speed) {
+		double extra = mobs.enderDragons.CustomDragon.flySpeed((org.bukkit.entity.EnderDragon) dragon.getBukkitEntity()) - 1;
+		if(extra > 0) dragon.move(net.minecraft.world.entity.MoverType.SELF, dragon.getDeltaMovement().scale(extra));
+		return speed;
+	}
+
 	private interface Lifted {}
 
 	private static final class HoldingPattern extends DragonHoldingPatternPhase implements Lifted {
 		HoldingPattern(EnderDragon dragon) { super(dragon); }
-		@Override public float getFlySpeed() { return lift(dragon, getFlyTargetLocation(), super.getFlySpeed()); }
+		@Override public float getFlySpeed() { return fast(dragon, lift(dragon, getFlyTargetLocation(), super.getFlySpeed())); }
 	}
 
 	private static final class StrafePlayer extends DragonStrafePlayerPhase implements Lifted {
 		StrafePlayer(EnderDragon dragon) { super(dragon); }
-		@Override public float getFlySpeed() { return lift(dragon, getFlyTargetLocation(), super.getFlySpeed()); }
+		@Override public float getFlySpeed() { return fast(dragon, lift(dragon, getFlyTargetLocation(), super.getFlySpeed())); }
 	}
 
 	private static final class LandingApproach extends DragonLandingApproachPhase implements Lifted {
 		LandingApproach(EnderDragon dragon) { super(dragon); }
-		@Override public float getFlySpeed() { return lift(dragon, getFlyTargetLocation(), super.getFlySpeed()); }
+		@Override public float getFlySpeed() { return fast(dragon, lift(dragon, getFlyTargetLocation(), super.getFlySpeed())); }
 	}
 
 	private static final class Landing extends DragonLandingPhase implements Lifted {
@@ -119,12 +125,12 @@ public final class DragonFlight implements Listener {
 
 	private static final class Takeoff extends DragonTakeoffPhase implements Lifted {
 		Takeoff(EnderDragon dragon) { super(dragon); }
-		@Override public float getFlySpeed() { return lift(dragon, getFlyTargetLocation(), super.getFlySpeed()); }
+		@Override public float getFlySpeed() { return fast(dragon, lift(dragon, getFlyTargetLocation(), super.getFlySpeed())); }
 	}
 
 	private static final class ChargePlayer extends DragonChargePlayerPhase implements Lifted {
 		ChargePlayer(EnderDragon dragon) { super(dragon); }
-		@Override public float getFlySpeed() { return lift(dragon, getFlyTargetLocation(), super.getFlySpeed()); }
+		@Override public float getFlySpeed() { return fast(dragon, lift(dragon, getFlyTargetLocation(), super.getFlySpeed())); }
 	}
 
 	private static final class Death extends DragonDeathPhase implements Lifted {

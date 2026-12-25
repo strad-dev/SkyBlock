@@ -26,8 +26,8 @@ public class CorruptPearl implements SummonItem {
 		lore.add(Utils.mm("<gray>An interesting mutation"));
 		lore.add(Utils.mm("<gray>of Ender Pearls."));
 		lore.add(Utils.mm(""));
-		lore.add(Utils.mm("<gray>Use this on an Enderman to"));
-		lore.add(Utils.mm("<gray>summon a Mutant Enderman!"));
+		lore.add(Utils.mm("<gray>Use this on an Enderman to summon"));
+		lore.add(Utils.mm("<gray>the terrifying Voidgloom Seraph!"));
 		lore.add(Utils.mm(""));
 		lore.add(Utils.mm("<blue><bold><obfuscated>a</obfuscated> RARE <obfuscated>a</obfuscated>"));
 

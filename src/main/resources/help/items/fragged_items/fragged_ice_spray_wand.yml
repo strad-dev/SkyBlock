@@ -1,0 +1,35 @@
+entries:
+  - slot: 15
+    item: minecraft:crafting_table
+    title: "Crafting Recipe"
+  - slot: 23
+    link: golem_fragment
+  - slot: 24
+    link: golem_fragment
+  - slot: 25
+    link: golem_fragment
+  - slot: 32
+    link: golem_fragment
+  - slot: 33
+    link: ice_spray_wand
+  - slot: 34
+    link: golem_fragment
+  - slot: 41
+    link: golem_fragment
+  - slot: 42
+    link: golem_fragment
+  - slot: 43
+    link: golem_fragment
+  - slot: 20
+    item: minecraft:writable_book
+    title: "Item Stats"
+    stats: true
+  - slot: 19
+    item: minecraft:nether_star
+    title: "What Changes"
+    text:
+      - "Damage: 1 to 1.5."
+      - "Freeze: 5 to 5.5 seconds."
+      - "Frozen mobs take 15% more damage (was 10%) and deal 15% less (was 10%)."
+      - ""
+      - "Crafting keeps the item's enchantments."

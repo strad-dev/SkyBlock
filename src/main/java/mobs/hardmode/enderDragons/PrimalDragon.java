@@ -37,6 +37,30 @@ public class PrimalDragon implements CustomDragon {
 	private static final double ZEALOT_HEIGHT = 2.9;        // enderman hitbox - fed to Utils.getNearestValidBlockYAt
 	private static double perchedDamageAccumulated = 0;
 
+	public static final double HEALTH = 2000;
+	private static final int[] BREAKPOINTS = {1600, 1200, 800, 400};
+	private static final int[] FORCED_PERCHES = {1800, 1400, 1000, 600, 200};
+	private static final String[] PHASES = {"1600Trigger", "1200Trigger", "800Trigger", "400Trigger", "final"};
+	private static final double[] EXPLOSION_DAMAGE = {100, 150, 200, 300, 400};
+	private static final double[] RANGED_MULTIPLIER = {0.20, 0.16, 0.13, 0.10, 0.075};
+	private static final double[] MAGIC_MULTIPLIER = {0.50, 0.40, 0.35, 0.30, 0.25};
+	private static final double[] DEFAULT_MULTIPLIER = {0.80, 0.70, 0.60, 0.55, 0.50};
+	private static final int[] FIREBALL_DELAY = {50, 40, 30, 20, 15};
+	private static final int FINAL_PERCHED_FIREBALL_DELAY = 25;
+	private static final double FINAL_FIREBALL_SPEED = -0.5;
+	private static final int[] TNT_DELAY = {0, 40, 30, 20, 15};
+	private static final int[] TNT_FUSE = {0, 20, 16, 12, 8};
+	private static final double[] TNT_DAMAGE = {0, 30, 40, 50, 60};
+	private static final double FINAL_PERCHED_TNT_DAMAGE = 45;
+	private static final int EXTREME_TNT_DELAY = 30, EXTREME_TNT_PERCHED_DELAY = 40, EXTREME_TNT_FUSE = 10;
+	private static final double EXTREME_TNT_DAMAGE = 45, EXTREME_TNT_PERCHED_DAMAGE = 35;
+	private static final int[] ZEALOT_DELAY = {0, 0, 600, 400, 300};
+	private static final int[] ZEALOTS = {0, 0, 2, 2, 3};
+	private static final int[] BRUISERS = {0, 0, 0, 1, 1};
+	private static final int SMACK_DELAY = 200, FINAL_SMACK_DELAY = 160;
+	private static final double SMACK_VELOCITY = -1;
+	private static final int FINAL_TRICK_FIRST = 200, FINAL_TRICK_DELAY = 600;
+
 	@Override
 	public void whenShootingFireball(DragonFireball fireball) {
 
@@ -45,10 +69,7 @@ public class PrimalDragon implements CustomDragon {
 	@Override
 	public String onSpawn(Player p, Mob e) {
 		e.setCanPickupItems(false);
-		EnderDragon dragon;
-		if(e instanceof EnderDragon) {
-			dragon = (EnderDragon) e;
-		} else {
+		if(!(e instanceof EnderDragon dragon)) {
 			throw new IllegalStateException("Uh oh!  Wrong mob type!");
 		}
 
@@ -66,16 +87,14 @@ public class PrimalDragon implements CustomDragon {
 			PERCHED_TNT_RAIN_LOCATIONS[i] = l;
 		}
 		dragon.setPhase(EnderDragon.Phase.HOVER);
-		dragon.getAttribute(Attribute.MAX_HEALTH).setBaseValue(1000.0);
-		dragon.setHealth(1000.0);
+		dragon.getAttribute(Attribute.MAX_HEALTH).setBaseValue(HEALTH);
+		dragon.setHealth(HEALTH);
 		dragon.addScoreboardTag("PrimalDragon");
 		dragon.addScoreboardTag("HardMode");
 		dragon.addScoreboardTag("SkyblockBoss");
 		dragon.addScoreboardTag("Invulnerable");
-		dragon.addScoreboardTag("800Trigger");
-		dragon.addScoreboardTag("600Trigger");
-		dragon.addScoreboardTag("400Trigger");
-		dragon.addScoreboardTag("200Trigger");
+		for(int breakpoint : BREAKPOINTS) dragon.addScoreboardTag(breakpoint + "Trigger");
+		for(int perch : FORCED_PERCHES) dragon.addScoreboardTag(perch + "Perch");
 		dragon.setPersistent(true);
 		dragon.setPersistenceRequired(true);
 		dragon.setSilent(true);
@@ -91,9 +110,17 @@ public class PrimalDragon implements CustomDragon {
 			dragon.setSilent(false);
 			dragon.removeScoreboardTag("Invulnerable");
 			dragon.setPhase(EnderDragon.Phase.CIRCLING);
-			Utils.spawnTNT(dragon, FREEZE_LOCATION, 0, 128, 50, new ArrayList<>());
+			Utils.spawnTNT(dragon, FREEZE_LOCATION, 0, 128, EXPLOSION_DAMAGE[0], new ArrayList<>());
+			fireballSpam(dragon);
 		}, 240);
 		return name;
+	}
+
+	private static int phaseIndex(EnderDragon dragon) {
+		for(int i = 0; i < BREAKPOINTS.length; i++) {
+			if(dragon.getScoreboardTags().contains(BREAKPOINTS[i] + "Trigger")) return i;
+		}
+		return BREAKPOINTS.length;
 	}
 
 	@Override
@@ -118,68 +145,15 @@ public class PrimalDragon implements CustomDragon {
 				damager.getWorld().playSound(damager, Sound.BLOCK_ANVIL_PLACE, 0.5F, 0.5F);
 			}
 			return false;
-		} else if(dragon.getScoreboardTags().contains("800Trigger") && hp - actualDamage < 800) {
-			freezeDragon(dragon, 800);
-			dialogue("Still think it's easy?");
-			Utils.scheduleTask(() -> dialogue("Try running from my fireballs!"), 60);
-			Utils.scheduleTask(() -> {
-				dragon.removeScoreboardTag("Invulnerable");
-				dragon.setAI(true);
-				dragon.setPhase(EnderDragon.Phase.CIRCLING);
-				Utils.spawnTNT(dragon, FREEZE_LOCATION, 0, 128, 100, new ArrayList<>());
-				fireballSpam(dragon);
-				dragon.setSilent(false);
-			}, 120);
-			return false;
-		} else if(dragon.getScoreboardTags().contains("600Trigger") && hp - actualDamage < 600) {
-			freezeDragon(dragon, 600);
-			dialogue("I am amazed you survived that.");
-			Utils.scheduleTask(() -> dialogue("Good luck escaping my explosives!"), 60);
-			Utils.scheduleTask(() -> {
-				dragon.removeScoreboardTag("Invulnerable");
-				dragon.setAI(true);
-				dragon.setPhase(EnderDragon.Phase.CIRCLING);
-				Utils.spawnTNT(dragon, FREEZE_LOCATION, 0, 128, 150, new ArrayList<>());
-				fireballSpam(dragon);
-				tntRain(dragon);
-				dragon.setSilent(false);
-			}, 120);
-			return false;
-		} else if(dragon.getScoreboardTags().contains("400Trigger") && hp - actualDamage < 400) {
-			freezeDragon(dragon, 400);
-			dialogue("It seems that I cannot take you on alone.");
-			Utils.scheduleTask(() -> dialogue("Fortunately, I have made a few friends here!"), 60);
-			Utils.scheduleTask(() -> {
-				dragon.removeScoreboardTag("Invulnerable");
-				dragon.setAI(true);
-				dragon.setPhase(EnderDragon.Phase.CIRCLING);
-				Utils.spawnTNT(dragon, FREEZE_LOCATION, 0, 128, 200, new ArrayList<>());
-				fireballSpam(dragon);
-				tntRain(dragon);
-				Utils.scheduleTask(() -> summonZealots(dragon), 600);
-				dragon.setSilent(false);
-			}, 120);
-			return false;
-		} else if(dragon.getScoreboardTags().contains("200Trigger") && hp - actualDamage < 200) {
-			freezeDragon(dragon, 200);
-			dialogue("Enough!  I did not want to do this, but you leave me no choice!");
-			Utils.scheduleTask(() -> dialogue("I have held back, hoping that you would see the error in your ways."), 60);
-			Utils.scheduleTask(() -> dialogue("I was wrong.  Prepare to face my true power."), 120);
-			Utils.scheduleTask(() -> dialogue("I present to you... my Final Trick."), 180);
-			Utils.scheduleTask(() -> {
-				dragon.removeScoreboardTag("Invulnerable");
-				dragon.setAI(true);
-				dragon.setPhase(EnderDragon.Phase.CIRCLING);
-				Utils.spawnTNT(dragon, FREEZE_LOCATION, 0, 128, 300, new ArrayList<>());
-				fireballSpam(dragon);
-				tntRain(dragon);
-				extremeTNTRainPlayer(dragon);
-				Utils.scheduleTask(() -> summonZealots(dragon), 400);
-				Utils.scheduleTask(() -> theFinalTrick(dragon), 600);
-				dragon.setSilent(false);
-			}, 240);
-			return false;
-		} else if(hp - actualDamage <= 0) {
+		}
+		for(int i = 0; i < BREAKPOINTS.length; i++) {
+			int breakpoint = BREAKPOINTS[i];
+			if(dragon.getScoreboardTags().contains(breakpoint + "Trigger") && hp - actualDamage < breakpoint) {
+				breakpoint(dragon, i);
+				return false;
+			}
+		}
+		if(hp - actualDamage <= 0) {
 			Player p;
 			if(damager instanceof Player p1) {
 				p = p1;
@@ -196,8 +170,57 @@ public class PrimalDragon implements CustomDragon {
 			Utils.scheduleTask(() -> dialogue("I hope you will stop killing my kind, but when has asking nicely ever worked?"), 120);
 			return true;
 		}
+		for(int perch : FORCED_PERCHES) {
+			if(dragon.getScoreboardTags().contains(perch + "Perch") && hp - actualDamage < perch) {
+				dragon.removeScoreboardTag(perch + "Perch");
+				dragon.setPhase(EnderDragon.Phase.FLY_TO_PORTAL);
+				break;
+			}
+		}
 		CustomDamage.calculateFinalDamage(dragon, damager, actualDamage, type, data);
 		return false;
+	}
+
+	private static void breakpoint(EnderDragon dragon, int index) {
+		int phase = index + 1;
+		freezeDragon(dragon, BREAKPOINTS[index]);
+		long resume = 120;
+		switch(phase) {
+			case 1 -> {
+				dialogue("Still think it's easy?");
+				Utils.scheduleTask(() -> dialogue("Good luck escaping my explosives!"), 60);
+			}
+			case 2 -> {
+				dialogue("It seems that I cannot take you on alone.");
+				Utils.scheduleTask(() -> dialogue("Fortunately, I have made a few friends here!"), 60);
+			}
+			case 3 -> {
+				dialogue("I am amazed you survived that.");
+				Utils.scheduleTask(() -> dialogue("But I'm getting impatient.  It's time to begin playing dirty."), 60);
+			}
+			default -> {
+				dialogue("Enough!  I did not want to do this, but you leave me no choice!");
+				Utils.scheduleTask(() -> dialogue("I have held back, hoping that you would see the error in your ways."), 60);
+				Utils.scheduleTask(() -> dialogue("I was wrong.  Prepare to face my true power."), 120);
+				Utils.scheduleTask(() -> dialogue("I present to you... my Final Trick."), 180);
+				resume = 240;
+			}
+		}
+		Utils.scheduleTask(() -> {
+			dragon.removeScoreboardTag("Invulnerable");
+			dragon.setAI(true);
+			dragon.setPhase(EnderDragon.Phase.CIRCLING);
+			Utils.spawnTNT(dragon, FREEZE_LOCATION, 0, 128, EXPLOSION_DAMAGE[phase], new ArrayList<>());
+			fireballSpam(dragon);
+			tntRain(dragon);
+			if(phase >= 2) summonZealots(dragon);
+			if(phase >= 3) smack(dragon);
+			if(phase >= 4) {
+				extremeTNTRainPlayer(dragon);
+				Utils.scheduleTask(() -> theFinalTrick(dragon), FINAL_TRICK_FIRST);
+			}
+			dragon.setSilent(false);
+		}, resume);
 	}
 
 	private static void freezeDragon(EnderDragon dragon, double newHealth) {
@@ -251,70 +274,38 @@ public class PrimalDragon implements CustomDragon {
 	/**
 	 * Calculates the damage the Dragon should take after being affected by the Unfair! ability
 	 */
-	private static double unfair(LivingEntity damagee, double originalDamage, DamageType type, DamageData data) {
+	private static double unfair(EnderDragon damagee, double originalDamage, DamageType type, DamageData data) {
+		int phase = phaseIndex(damagee);
 		if(data.isTermArrow || type == DamageType.RANGED_SPECIAL) {
-			return originalDamage * getRangedMultiplier(damagee);
+			return originalDamage * RANGED_MULTIPLIER[phase];
 		} else if(type == DamageType.PLAYER_MAGIC) {
-			return originalDamage * getMagicMultiplier(damagee);
+			return originalDamage * MAGIC_MULTIPLIER[phase];
 		} else {
-			return originalDamage * getDefaultMultiplier(damagee);
+			return originalDamage * DEFAULT_MULTIPLIER[phase];
 		}
 	}
 
-	private static double getDefaultMultiplier(LivingEntity damagee) {
-		if(damagee.getScoreboardTags().contains("800Trigger")) return 0.9;
-		if(damagee.getScoreboardTags().contains("600Trigger")) return 0.8;
-		if(damagee.getScoreboardTags().contains("400Trigger")) return 0.7;
-		if(damagee.getScoreboardTags().contains("200Trigger")) return 0.6;
-		return 0.5;
-	}
-
-	private static double getRangedMultiplier(LivingEntity damagee) {
-		if(damagee.getScoreboardTags().contains("800Trigger")) return 0.25;
-		if(damagee.getScoreboardTags().contains("600Trigger")) return 0.2;
-		if(damagee.getScoreboardTags().contains("400Trigger")) return 0.16;
-		if(damagee.getScoreboardTags().contains("200Trigger")) return 0.12;
-		return 0.08;
-	}
-
-	private static double getMagicMultiplier(LivingEntity damagee) {
-		if(damagee.getScoreboardTags().contains("800Trigger")) return 0.9;
-		if(damagee.getScoreboardTags().contains("600Trigger")) return 0.75;
-		if(damagee.getScoreboardTags().contains("400Trigger")) return 0.5;
-		if(damagee.getScoreboardTags().contains("200Trigger")) return 0.333;
-		return 0.25;
+	private static boolean stopped(EnderDragon dragon) {
+		return dragon.getScoreboardTags().contains("Invulnerable") || dragon.isDead();
 	}
 
 	private static void fireballSpam(EnderDragon dragon) {
-		if(dragon.getScoreboardTags().contains("Invulnerable") || dragon.isDead()) return;
+		if(stopped(dragon)) return;
 
-		String phase = getCurrentPhase(dragon);
-		int delay = getFireballDelay(notPerching(dragon), phase);
+		int phase = phaseIndex(dragon);
+		boolean last = phase == PHASES.length - 1;
+		int delay = last && !notPerching(dragon) ? FINAL_PERCHED_FIREBALL_DELAY : FIREBALL_DELAY[phase];
 
 		Utils.scheduleTask(() -> {
-			if(dragon.getScoreboardTags().contains("Invulnerable") || dragon.isDead()) return;
-
-			// Check if phase changed (except for final phase which should continue)
-			String currentPhase = getCurrentPhase(dragon);
-			if(!phase.equals(currentPhase) && !phase.equals("final")) return;
+			if(stopped(dragon) || phaseIndex(dragon) != phase) return;
 
 			if(notPerching(dragon)) {
 				shootFireballAtNearestPlayer(dragon);
-			} else if(phase.equals("final")) {
+			} else if(last) {
 				dropFireballsOnAllPlayers(dragon);
 			}
 			fireballSpam(dragon);
 		}, delay);
-	}
-
-	private static int getFireballDelay(boolean notPerched, String phase) {
-		return switch(phase) {
-			case "600Trigger" -> 60;
-			case "400Trigger" -> 40;
-			case "200Trigger" -> 30;
-			case "final" -> notPerched ? 20 : 40;
-			default -> Integer.MAX_VALUE;
-		};
 	}
 
 	private static void shootFireballAtNearestPlayer(EnderDragon dragon) {
@@ -330,110 +321,68 @@ public class PrimalDragon implements CustomDragon {
 
 	private static void dropFireballsOnAllPlayers(EnderDragon dragon) {
 		for(Player p : dragon.getWorld().getPlayers()) {
-			if(p != null && p.getLocation().distanceSquared(dragon.getLocation()) < SEARCH_RADIUS_SQUARED) {
+			if(p.getLocation().distanceSquared(dragon.getLocation()) < SEARCH_RADIUS_SQUARED) {
 				DragonFireball fireball = (DragonFireball) dragon.getWorld().spawnEntity(p.getLocation().add(0, 20, 0), EntityType.DRAGON_FIREBALL);
-				fireball.setDirection(new Vector(0, -0.2, 0));
+				fireball.setDirection(new Vector(0, FINAL_FIREBALL_SPEED, 0));
 				p.playSound(dragon, Sound.ENTITY_ENDER_DRAGON_SHOOT, 1.0f, 1.0f);
 			}
-			DragonFireball fireball = (DragonFireball) dragon.getWorld().spawnEntity(new Location(dragon.getWorld(), 0.5, 61, 0.5), EntityType.DRAGON_FIREBALL);
-			fireball.setDirection(new Vector(0, -0.2, 0));
-			p.playSound(dragon, Sound.ENTITY_ENDER_DRAGON_SHOOT, 1.0f, 1.0f);
+		}
+		for(Location l : PERCHED_TNT_RAIN_LOCATIONS) {
+			DragonFireball fireball = (DragonFireball) dragon.getWorld().spawnEntity(l, EntityType.DRAGON_FIREBALL);
+			fireball.setDirection(new Vector(0, FINAL_FIREBALL_SPEED, 0));
 		}
 	}
 
 	private static void tntRain(EnderDragon dragon) {
-		if(dragon.getScoreboardTags().contains("Invulnerable") || dragon.isDead()) return;
+		if(stopped(dragon)) return;
 
-		// Determine parameters based on HP phase
-		int delay, fuse, damage;
-		String currentPhase = getCurrentPhase(dragon);
-
-		switch(currentPhase) {
-			case "400Trigger" -> {
-				delay = 40;
-				fuse = 20;
-				damage = 25;
-			}
-			case "200Trigger" -> {
-				delay = 30;
-				fuse = 15;
-				damage = 40;
-			}
-			default -> {
-				delay = 20;
-				fuse = 10;
-				damage = notPerching(dragon) ? 50 : 35;
-			}
-		}
+		int phase = phaseIndex(dragon);
+		boolean last = phase == PHASES.length - 1;
+		int fuse = TNT_FUSE[phase];
 
 		Utils.scheduleTask(() -> {
-			// Re-check conditions
-			if(dragon.getScoreboardTags().contains("Invulnerable") || dragon.isDead()) return;
-
-			String phase = getCurrentPhase(dragon);
-			if(!phase.equals(currentPhase) && !currentPhase.equals("final")) return; // Phase changed
+			if(stopped(dragon) || phaseIndex(dragon) != phase) return;
 
 			if(notPerching(dragon)) {
 				// Flying TNT rain - drop it on the ground under the dragon
 				Location l = dragon.getLocation();
 				l.setY(Utils.getNearestValidBlockYAt(l, 1.0));
-				Utils.spawnTNT(dragon, l, fuse, 8, damage, new ArrayList<>());
-			} else if(currentPhase.equals("final")) {
+				Utils.spawnTNT(dragon, l, fuse, 8, TNT_DAMAGE[phase], new ArrayList<>());
+			} else if(last) {
 				// Perched TNT only in final phase
 				for(Location l : PERCHED_TNT_RAIN_LOCATIONS) {
-					Utils.spawnTNT(dragon, l, fuse, 4, damage, new ArrayList<>());
+					Utils.spawnTNT(dragon, l, fuse, 4, FINAL_PERCHED_TNT_DAMAGE, new ArrayList<>());
 				}
 			}
 
-			tntRain(dragon); // Recursive call
-		}, delay);
-	}
-
-	private static String getCurrentPhase(EnderDragon dragon) {
-		if(dragon.getScoreboardTags().contains("800Trigger")) return "800Trigger";
-		if(dragon.getScoreboardTags().contains("600Trigger")) return "600Trigger";
-		if(dragon.getScoreboardTags().contains("400Trigger")) return "400Trigger";
-		if(dragon.getScoreboardTags().contains("200Trigger")) return "200Trigger";
-		return "final";
+			tntRain(dragon);
+		}, TNT_DELAY[phase]);
 	}
 
 	private static void extremeTNTRainPlayer(EnderDragon dragon) {
 		Utils.scheduleTask(() -> {
-			if(!dragon.getScoreboardTags().contains("Invulnerable") && !dragon.isDead()) {
+			if(!stopped(dragon)) {
 				Player p = Utils.getNearestPlayer(dragon, 128);
 				if(p != null && p.getLocation().distanceSquared(dragon.getLocation()) < SEARCH_RADIUS_SQUARED) {
-					if(notPerching(dragon)) {
-						Utils.spawnTNT(dragon, p.getLocation(), 20, 6, 40, new ArrayList<>());
-					} else {
-						Utils.spawnTNT(dragon, p.getLocation(), 20, 6, 25, new ArrayList<>());
-					}
+					Utils.spawnTNT(dragon, p.getLocation(), EXTREME_TNT_FUSE, 6,
+							notPerching(dragon) ? EXTREME_TNT_DAMAGE : EXTREME_TNT_PERCHED_DAMAGE, new ArrayList<>());
 				}
 				extremeTNTRainPlayer(dragon);
 			}
-		}, notPerching(dragon) ? 40 : 60);
+		}, notPerching(dragon) ? EXTREME_TNT_DELAY : EXTREME_TNT_PERCHED_DELAY);
 	}
 
 	private static void summonZealots(EnderDragon dragon) {
-		if(!dragon.getScoreboardTags().contains("Invulnerable") && !dragon.isDead()) {
-			if(dragon.getScoreboardTags().contains("200Trigger")) { // 400 to 201 hp
-				Utils.scheduleTask(() -> {
-					if(!dragon.getScoreboardTags().contains("Invulnerable") && !dragon.isDead() && dragon.getScoreboardTags().contains("200Trigger")) {
-						spawnZealots(dragon, false);
-						summonZealots(dragon);
-					}
-				}, 600);
-			} else { // Summon Zealot Brusiers (200 hp to dead)
-				Utils.scheduleTask(() -> {
-					if(!dragon.getScoreboardTags().contains("Invulnerable") && !dragon.isDead()) {
-						spawnZealots(dragon, true);
-						summonZealots(dragon);
-					}
-				}, 400);
-			}
-		}
+		if(stopped(dragon)) return;
+		int phase = phaseIndex(dragon);
+		Utils.scheduleTask(() -> {
+			if(stopped(dragon) || phaseIndex(dragon) != phase) return;
+			spawnZealots(dragon, ZEALOTS[phase], BRUISERS[phase]);
+			summonZealots(dragon);
+		}, ZEALOT_DELAY[phase]);
 	}
 
-	private static void spawnZealots(EnderDragon dragon, boolean spawnBruiser) {
+	private static void spawnZealots(EnderDragon dragon, int zealots, int bruisers) {
 		Player p = Utils.getNearestPlayer(dragon, 128);
 		Location spawnLoc;
 		if(p != null && p.getLocation().distanceSquared(dragon.getLocation()) < SEARCH_RADIUS_SQUARED) {
@@ -442,7 +391,7 @@ public class PrimalDragon implements CustomDragon {
 			spawnLoc = dragon.getLocation().clone();
 			spawnLoc.setY(Utils.getNearestValidBlockYAt(spawnLoc, ZEALOT_HEIGHT));
 		}
-		for(int i = 0; i < 2; i++) {
+		for(int i = 0; i < zealots; i++) {
 			Enderman enderman = (Enderman) dragon.getWorld().spawnEntity(spawnLoc, EntityType.ENDERMAN);
 			enderman.setCanPickupItems(false);
 			enderman.getAttribute(Attribute.MAX_HEALTH).setBaseValue(66.0);
@@ -452,7 +401,7 @@ public class PrimalDragon implements CustomDragon {
 			Utils.setupBoss(enderman, p);
 			Utils.changeName(enderman, "<gold><bold>﴾ <red><bold>Zealot<gold><bold> ﴿");
 		}
-		if(spawnBruiser) {
+		for(int i = 0; i < bruisers; i++) {
 			Enderman enderman = (Enderman) dragon.getWorld().spawnEntity(spawnLoc, EntityType.ENDERMAN);
 			enderman.setCanPickupItems(false);
 			enderman.getAttribute(Attribute.MAX_HEALTH).setBaseValue(133.0);
@@ -464,8 +413,25 @@ public class PrimalDragon implements CustomDragon {
 		}
 	}
 
+	private static void smack(EnderDragon dragon) {
+		if(stopped(dragon)) return;
+		int phase = phaseIndex(dragon);
+		Utils.scheduleTask(() -> {
+			if(stopped(dragon) || phaseIndex(dragon) != phase) return;
+			for(Player p : dragon.getWorld().getPlayers()) {
+				if(!p.isGliding() || p.getLocation().distanceSquared(dragon.getLocation()) >= SEARCH_RADIUS_SQUARED) continue;
+				Vector v = p.getVelocity();
+				p.setVelocity(new Vector(v.getX(), SMACK_VELOCITY, v.getZ()));
+				p.playSound(p, Sound.ENTITY_PLAYER_ATTACK_KNOCKBACK, 2.0F, 0.5F);
+				p.playSound(p, Sound.ENTITY_ENDER_DRAGON_FLAP, 2.0F, 0.8F);
+				p.showTitle(Title.title(Utils.msg(""), Utils.msg("<red><bold>SMACK!"), Title.Times.times(Duration.ZERO, Duration.ofMillis(20L * 50L), Duration.ZERO)));
+			}
+			smack(dragon);
+		}, phase == PHASES.length - 1 ? FINAL_SMACK_DELAY : SMACK_DELAY);
+	}
+
 	private static void theFinalTrick(EnderDragon dragon) {
-		if(!dragon.getScoreboardTags().contains("Invulnerable") && !dragon.isDead()) {
+		if(!stopped(dragon)) {
 			// Crystals hover 10-15 above the ground, so snap to the surface first and then lift off it.
 			Location spawnLoc = Utils.randomLocation(new Location(dragon.getWorld(), 0, 64, 0), 24);
 			spawnLoc.setY(spawnLoc.getY() + 10 + Random.of(dragon.getWorld()).nextInt(6));
@@ -478,7 +444,7 @@ public class PrimalDragon implements CustomDragon {
 				p2.playSound(p2, Sound.ENTITY_ARROW_HIT_PLAYER, 1.0f, 0.5f);
 			}
 			Utils.changeName(dragon);
-			Utils.scheduleTask(() -> theFinalTrick(dragon), 600);
+			Utils.scheduleTask(() -> theFinalTrick(dragon), FINAL_TRICK_DELAY);
 		}
 	}
 

@@ -20,7 +20,7 @@ public class EditSkull implements Listener {
 		if(e.getEntity() instanceof WitherSkull skull && skull.getShooter() != null) {
 			CustomWither wither = (CustomWither) CustomMob.getMob((Wither) skull.getShooter());
 			wither.whenShootingSkull(skull);
-		} else if(e.getEntity() instanceof DragonFireball fireball) {
+		} else if(e.getEntity() instanceof DragonFireball fireball && !fireball.getScoreboardTags().contains(CustomDragon.FOLLOW_UP)) {
 			try {
 				CustomDragon dragon = (CustomDragon) CustomMob.getMob((EnderDragon) fireball.getShooter());
 				dragon.whenShootingFireball(fireball);

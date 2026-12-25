@@ -1,5 +1,6 @@
 package items.armor;
 
+import items.Fragged;
 import misc.Plugin;
 import misc.SkyblockId;
 import misc.Utils;
@@ -18,21 +19,25 @@ import java.util.List;
 
 public class PrimalDragonChestplate {
 	public static ItemStack getItem() {
+		return getItem(false);
+	}
+
+	public static ItemStack getItem(boolean fragged) {
 		ItemStack primalChestplate = new ItemStack(Material.NETHERITE_CHESTPLATE);
 
 		ItemMeta data = primalChestplate.getItemMeta();
 		data.setUnbreakable(true);
-		data.displayName(Utils.mm("<light_purple>Primal Dragon Chestplate"));
-		AttributeModifier damage = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "primalChestplateDamage"), 2, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.CHEST);
-		AttributeModifier armor = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "primalChestplateArmor"), 9, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.CHEST);
-		AttributeModifier antiKB = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "primalChestplateAntiKB"), 0.2, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.CHEST);
+		data.displayName(Utils.mm(Fragged.name("<light_purple>Primal Dragon Chestplate", fragged)));
+		AttributeModifier damage = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "primalChestplateDamage"), 2 + (fragged ? Armor.FRAGGED_DAMAGE : 0), AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.CHEST);
+		AttributeModifier armor = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "primalChestplateArmor"), 9 + (fragged ? Armor.FRAGGED_ARMOR : 0), AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.CHEST);
+		AttributeModifier antiKB = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "primalChestplateAntiKB"), 0.2 + (fragged ? Armor.FRAGGED_KNOCKBACK_RESISTANCE : 0), AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.CHEST);
 		data.addAttributeModifier(Attribute.ATTACK_DAMAGE, damage);
 		data.addAttributeModifier(Attribute.ARMOR, armor);
 		data.addAttributeModifier(Attribute.KNOCKBACK_RESISTANCE, antiKB);
 		data.addItemFlags(ItemFlag.HIDE_UNBREAKABLE, ItemFlag.HIDE_ATTRIBUTES);
 
 		List<Component> lore = new ArrayList<>();
-		lore.add(Utils.mm("skyblock/combat/primal_chestplate"));
+		lore.add(Utils.mm(Fragged.id("skyblock/combat/primal_chestplate", fragged)));
 		lore.add(Utils.mm(""));
 		lore.addAll(Utils.statLore(data));
 		lore.add(Utils.mm(""));

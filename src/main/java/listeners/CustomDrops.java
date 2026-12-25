@@ -1,5 +1,6 @@
 package listeners;
 
+import items.ingredients.Fragment;
 import items.ingredients.misc.*;
 import items.ingredients.witherLords.*;
 import items.misc.IceSpray;
@@ -31,21 +32,41 @@ import static misc.Utils.sendRareDropMessage;
 
 @SuppressWarnings({"DataFlowIssue"})
 public class CustomDrops implements Listener {
+	public static double lootingBonus(int lootingLevel) {
+		return switch(lootingLevel) {
+			case 0 -> 1.0;
+			case 1 -> 1.15;
+			case 2 -> 1.30;
+			case 3 -> 1.50;
+			case 4 -> 1.70;
+			default -> 2.00;
+		};
+	}
+
+	public static void dropFragments(Location l, Player p, Fragment fragment, int lootingLevel, int multiplier) {
+		int count = (1 + Random.of(l.getWorld()).nextInt(lootingLevel + 1)) * multiplier;
+		ItemStack item = fragment.getItem();
+		item.setAmount(count);
+		l.getWorld().dropItemNaturally(l, item);
+		sendRareDropMessage(p, item, count + "x " + fragment.displayName());
+	}
+
+	private static void dropBook(World world, Location l, Player p, Enchantment enchantment, int level, String name) {
+		ItemStack item = new ItemStack(Material.ENCHANTED_BOOK);
+		EnchantmentStorageMeta meta = (EnchantmentStorageMeta) item.getItemMeta();
+		meta.addStoredEnchant(enchantment, level, true);
+		item.setItemMeta(meta);
+		world.dropItemNaturally(l, item);
+		sendRareDropMessage(p, item, name);
+	}
+
 	public static void loot(LivingEntity died, Entity killer) {
 		Player p = killer instanceof Player p1 ? p1 : CustomDamage.recentPlayerHit(died);
 		int lootingLevel = 0;
 		if(p != null) {
 			lootingLevel = Math.min(5, p.getInventory().getItemInMainHand().getEnchantmentLevel(Enchantment.LOOTING));
 		}
-		double rngLootingBonus;
-		switch(lootingLevel) {
-			case 0 -> rngLootingBonus = 1.0;
-			case 1 -> rngLootingBonus = 1.15;
-			case 2 -> rngLootingBonus = 1.30;
-			case 3 -> rngLootingBonus = 1.50;
-			case 4 -> rngLootingBonus = 1.70;
-			default -> rngLootingBonus = 2.00;
-		}
+		double rngLootingBonus = lootingBonus(lootingLevel);
 		World world = died.getWorld();
 		Random random = Random.of(world);
 		Location l = died.getLocation();
@@ -115,20 +136,13 @@ public class CustomDrops implements Listener {
 				}
 				item.setAmount(random.nextInt(1 + lootingLevel) + 1);
 				world.dropItemNaturally(l, item);
-				if(chicken.getScoreboardTags().contains("Chickzilla")) {
-					if(random.nextDouble() < 0.05 * rngLootingBonus) {
+				if(chicken.getScoreboardTags().contains("Chickzilla") || chicken.getScoreboardTags().contains("EnragedChickzilla")) {
+					if(random.nextDouble() < 0.15 * rngLootingBonus) {
 						item = BraidedFeather.getItem();
 						chicken.getWorld().dropItem(chicken.getLocation(), item);
 						sendRareDropMessage(p, item, "Braided Feather");
 					}
-					BossHitters.grant("skyblock:defeat_chickzilla", died, p);
-				} else if(chicken.getScoreboardTags().contains("EnragedChickzilla")) {
-					if(random.nextDouble() < 0.25 * rngLootingBonus) {
-						item = BraidedFeather.getItem();
-						chicken.getWorld().dropItem(chicken.getLocation(), item);
-						sendRareDropMessage(p, item, "Braided Feather");
-					}
-					BossHitters.grant("skyblock:defeat_hard_chickzilla", died, p);
+					BossHitters.grant(hardMode ? "skyblock:defeat_hard_chickzilla" : "skyblock:defeat_chickzilla", died, p);
 				} else if(random.nextDouble() < 0.02 * rngLootingBonus && p != null) {
 					item = OmegaEgg.getItem();
 					chicken.getWorld().dropItem(chicken.getLocation(), item);
@@ -286,66 +300,40 @@ public class CustomDrops implements Listener {
 			}
 			case EnderDragon dragon -> {
 				BossHitters.grant("minecraft:end/kill_dragon", dragon, p);
-				if(dragon.getScoreboardTags().contains("HardMode")) {
-					item = new ItemStack(Material.DRAGON_EGG);
+				if(dragon.getScoreboardTags().contains("SuperiorDragon") || random.nextDouble() < 0.02 * rngLootingBonus) {
+					item = CorruptPearl.getItem();
 					world.dropItemNaturally(l, item);
-					sendRareDropMessage(p, item, "Dragon Egg");
-					item = SuperiorRemnant.getItem();
-					world.dropItemNaturally(l, item);
-					sendRareDropMessage(p, item, "Remnant of the Superior Dragon");
-					if(random.nextDouble() < 0.25 * rngLootingBonus) {
-						item = AncientDragonEgg.getItem();
-						world.dropItemNaturally(l, item);
-						sendRareDropMessage(p, item, "Ancient Dragon Egg");
-					}
-				} else if(dragon.getScoreboardTags().contains("SuperiorDragon") || random.nextDouble() < 0.02 * rngLootingBonus) {
-					item = SuperiorRemnant.getItem();
-					world.dropItemNaturally(l, item);
-					sendRareDropMessage(p, item, "Remnant of the Superior Dragon");
+					sendRareDropMessage(p, item, "Corrupted Pearl");
 				}
+				if(!mobs.enderDragons.CustomDragon.firstTime(dragon) && random.nextDouble() < 0.10 * rngLootingBonus) {
+					item = AncientDragonEgg.getItem();
+					world.dropItemNaturally(l, item);
+					sendRareDropMessage(p, item, "Ancient Dragon Egg");
+				}
+				if(hardMode) dropFragments(l, p, Fragment.DRAGON, lootingLevel, 1);
 			}
 			case Enderman enderman -> {
 				item = new ItemStack(Material.ENDER_PEARL);
 				item.setAmount(random.nextInt(2 + lootingLevel));
 				world.dropItemNaturally(l, item);
-				if(enderman.getScoreboardTags().contains("VoidgloomSeraph")) {
-					if(random.nextDouble() < 0.05 * rngLootingBonus) {
+				if(enderman.getScoreboardTags().contains("VoidgloomSeraph") || enderman.getScoreboardTags().contains("VoidcrazedSeraph")) {
+					if(random.nextDouble() < 0.10 * rngLootingBonus) {
 						item = Core.getItem();
 						world.dropItemNaturally(l, item);
 						sendRareDropMessage(p, item, "Judgement Core");
 					}
-					if(random.nextDouble() < 0.1 * rngLootingBonus) {
-						item = NullOvoid.getItem();
-						world.dropItemNaturally(l, item);
-						sendRareDropMessage(p, item, "Null Ovoid");
-					}
-					BossHitters.grant("skyblock:defeat_voidgloom_seraph", died, p);
-				} else if(enderman.getScoreboardTags().contains("VoidcrazedSeraph")) {
 					if(random.nextDouble() < 0.25 * rngLootingBonus) {
-						item = Core.getItem();
-						world.dropItemNaturally(l, item);
-						sendRareDropMessage(p, item, "Judgement Core");
-					}
-					if(random.nextDouble() < 0.5 * rngLootingBonus) {
 						item = NullOvoid.getItem();
 						world.dropItemNaturally(l, item);
 						sendRareDropMessage(p, item, "Null Ovoid");
 					}
-					BossHitters.grant("skyblock:defeat_voidcrazed_seraph", died, p);
-				} else if(enderman.getScoreboardTags().contains("Zealot")) {
-					if(random.nextDouble() < 0.05 * rngLootingBonus) {
-						item = TessellatedPearl.getItem();
-						world.dropItemNaturally(l, item);
-						sendRareDropMessage(p, item, "Tessellated Ender Pearl");
-					}
-					BossHitters.grant("skyblock:defeat_zealot", died, p);
-				} else if(enderman.getScoreboardTags().contains("ZealotBrusier")) {
 					if(random.nextDouble() < 0.25 * rngLootingBonus) {
 						item = TessellatedPearl.getItem();
 						world.dropItemNaturally(l, item);
 						sendRareDropMessage(p, item, "Tessellated Ender Pearl");
 					}
-					BossHitters.grant("skyblock:defeat_zealot_brusier", died, p);
+					if(hardMode) dropFragments(l, p, Fragment.ENDERMAN, lootingLevel, 1);
+					BossHitters.grant(hardMode ? "skyblock:defeat_voidcrazed_seraph" : "skyblock:defeat_voidgloom_seraph", died, p);
 				} else {
 					if((died.getWorld().getEnvironment().equals(World.Environment.THE_END) && random.nextDouble() < 0.005 * rngLootingBonus ||
 							!died.getWorld().getEnvironment().equals(World.Environment.THE_END) && random.nextDouble() < 0.03 * rngLootingBonus) && p != null) {
@@ -451,20 +439,14 @@ public class CustomDrops implements Listener {
 				item.setAmount(random.nextInt(3 + lootingLevel));
 				world.dropItemNaturally(l, item);
 				if(!golem.getScoreboardTags().contains("WokeGolem")) {
-					if(golem.getScoreboardTags().contains("meloGnorI")) {
-						if(random.nextDouble() < 0.05 * rngLootingBonus) {
+					if(golem.getScoreboardTags().contains("meloGnorI") || golem.getScoreboardTags().contains("ObfuscatedmeloGnorI")) {
+						if(random.nextDouble() < 0.15 * rngLootingBonus) {
 							item = NullBlade.getItem();
 							world.dropItemNaturally(l, item);
 							sendRareDropMessage(p, item, "Null Blade");
 						}
-						BossHitters.grant("skyblock:defeat_melog_nori", died, p);
-					} else if(golem.getScoreboardTags().contains("ObfuscatedmeloGnorI")) {
-						if(random.nextDouble() < 0.25 * rngLootingBonus) {
-							item = NullBlade.getItem();
-							world.dropItemNaturally(l, item);
-							sendRareDropMessage(p, item, "Null Blade");
-						}
-						BossHitters.grant("skyblock:defeat_hard_melog_nori", died, p);
+						if(hardMode) dropFragments(l, p, Fragment.GOLEM, lootingLevel, 1);
+						BossHitters.grant(hardMode ? "skyblock:defeat_hard_melog_nori" : "skyblock:defeat_melog_nori", died, p);
 					} else if(random.nextDouble() < 0.02 * rngLootingBonus && p != null) {
 						item = Antimatter.getItem();
 						world.dropItemNaturally(l, item);
@@ -676,36 +658,17 @@ public class CustomDrops implements Listener {
 					item = new ItemStack(Material.SPIDER_EYE);
 					world.dropItemNaturally(l, item);
 				}
-				if(spider.getScoreboardTags().contains("TarantulaBroodfather")) {
+				if(spider.getScoreboardTags().contains("TarantulaBroodfather") || spider.getScoreboardTags().contains("ConjoinedBrood")) {
+					if(random.nextDouble() < 0.15 * rngLootingBonus) {
+						item = TarantulaSilk.getItem();
+						world.dropItemNaturally(l, item);
+						sendRareDropMessage(p, item, "Tarantula Silk");
+					}
 					if(random.nextDouble() < 0.05 * rngLootingBonus) {
-						item = TarantulaSilk.getItem();
-						world.dropItemNaturally(l, item);
-						sendRareDropMessage(p, item, "Tarantula Silk");
+						dropBook(world, l, p, Enchantment.BANE_OF_ARTHROPODS, 6, "Bane of Arthropods VI");
 					}
-					if(random.nextDouble() < 0.02 * rngLootingBonus) {
-						item = new ItemStack(Material.ENCHANTED_BOOK);
-						EnchantmentStorageMeta meta = (EnchantmentStorageMeta) item.getItemMeta();
-						meta.addStoredEnchant(Enchantment.BANE_OF_ARTHROPODS, 6, true);
-						item.setItemMeta(meta);
-						world.dropItemNaturally(l, item);
-						sendRareDropMessage(p, item, "Bane of Arthropods VI");
-					}
-					BossHitters.grant("skyblock:defeat_tarantula_broodfather", died, p);
-				} else if(spider.getScoreboardTags().contains("ConjoinedBrood")) {
-					if(random.nextDouble() < 0.25 * rngLootingBonus) {
-						item = TarantulaSilk.getItem();
-						world.dropItemNaturally(l, item);
-						sendRareDropMessage(p, item, "Tarantula Silk");
-					}
-					if(random.nextDouble() < 0.1 * rngLootingBonus) {
-						item = new ItemStack(Material.ENCHANTED_BOOK);
-						EnchantmentStorageMeta meta = (EnchantmentStorageMeta) item.getItemMeta();
-						meta.addStoredEnchant(Enchantment.BANE_OF_ARTHROPODS, 7, true);
-						item.setItemMeta(meta);
-						world.dropItemNaturally(l, item);
-						sendRareDropMessage(p, item, "Bane of Arthropods VII");
-					}
-					BossHitters.grant("skyblock:defeat_primordial_broodfather", died, p);
+					if(hardMode) dropFragments(l, p, Fragment.SPIDER, lootingLevel, 1);
+					BossHitters.grant(hardMode ? "skyblock:defeat_primordial_broodfather" : "skyblock:defeat_tarantula_broodfather", died, p);
 				} else if(random.nextDouble() < 0.03 * rngLootingBonus && p != null) {
 					item = SpiderRelic.getItem();
 					world.dropItemNaturally(l, item);
@@ -811,56 +774,9 @@ public class CustomDrops implements Listener {
 					world.dropItemNaturally(l, item);
 				}
 			}
-			case Wither wither -> {
+			case Wither ignored -> {
 				world.dropItemNaturally(l, new ItemStack(Material.NETHER_STAR));
 				Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "kill @e[type=wither_skull]");
-				double multiplier = 1;
-				if(hardMode) {
-					multiplier = 2;
-				}
-				if(wither.getScoreboardTags().contains("Maxor")) {
-					if(random.nextDouble() < 0.025 * rngLootingBonus * multiplier) {
-						item = MaxorSecrets.getItem();
-						world.dropItemNaturally(l, item);
-						sendRareDropMessage(p, item, "Maxor's Secrets");
-					} else if(random.nextDouble() < 0.075 * rngLootingBonus * multiplier) {
-						item = ShadowWarp.getItem();
-						world.dropItemNaturally(l, item);
-						sendRareDropMessage(p, item, "Shadow Warp");
-					}
-				} else if(wither.getScoreboardTags().contains("Storm")) {
-					Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "kill @e[type=lightning_bolt]");
-					wither.getWorld().setThundering(false);
-					if(random.nextDouble() < 0.025 * rngLootingBonus * multiplier) {
-						item = StormSecrets.getItem();
-						world.dropItemNaturally(l, item);
-						sendRareDropMessage(p, item, "Storm's Secrets");
-					} else if(random.nextDouble() < 0.075 * rngLootingBonus * multiplier) {
-						item = Implosion.getItem();
-						world.dropItemNaturally(l, item);
-						sendRareDropMessage(p, item, "Implosion");
-					}
-				} else if(wither.getScoreboardTags().contains("Goldor")) {
-					if(random.nextDouble() < 0.025 * rngLootingBonus * multiplier) {
-						item = GoldorSecrets.getItem();
-						world.dropItemNaturally(l, item);
-						sendRareDropMessage(p, item, "Goldor's Secrets");
-					} else if(random.nextDouble() < 0.075 * rngLootingBonus * multiplier) {
-						item = WitherShield.getItem();
-						world.dropItemNaturally(l, item);
-						sendRareDropMessage(p, item, "Wither Shield");
-					}
-				} else if(wither.getScoreboardTags().contains("Necron")) {
-					if(random.nextDouble() < 0.025 * rngLootingBonus * multiplier) {
-						item = NecronSecrets.getItem();
-						world.dropItemNaturally(l, item);
-						sendRareDropMessage(p, item, "Necron's Secrets");
-					} else if(random.nextDouble() < 0.075 * rngLootingBonus * multiplier) {
-						item = Handle.getItem();
-						world.dropItemNaturally(l, item);
-						sendRareDropMessage(p, item, "Necron's Handle");
-					}
-				}
 			}
 			case WitherSkeleton skeleton -> {
 				if(!skeleton.getScoreboardTags().contains("GuardSkeleton")) {
@@ -940,57 +856,31 @@ public class CustomDrops implements Listener {
 					sendRareDropMessage(p, item, "Lava Chicken");
 				}
 				if(!zombie.getScoreboardTags().contains("MutantGiant")) {
-					if(zombie.getScoreboardTags().contains("RevenantHorror")) {
-						if(random.nextDouble() < 0.05 * rngLootingBonus) {
+					if(zombie.getScoreboardTags().contains("RevenantHorror") || zombie.getScoreboardTags().contains("AtonedHorror")) {
+						if(random.nextDouble() < 0.20 * rngLootingBonus) {
 							item = Viscera.getItem();
 							world.dropItemNaturally(l, item);
 							sendRareDropMessage(p, item, "Revenant Viscera");
 						}
-						if(random.nextDouble() < 0.02 * rngLootingBonus) {
-							item = new ItemStack(Material.ENCHANTED_BOOK);
-							EnchantmentStorageMeta meta = (EnchantmentStorageMeta) item.getItemMeta();
-							meta.addStoredEnchant(Enchantment.SMITE, 6, true);
-							item.setItemMeta(meta);
-							world.dropItemNaturally(l, item);
-							sendRareDropMessage(p, item, "Smite VI");
-						}
-						BossHitters.grant("skyblock:defeat_revenant_horror", died, p);
-					} else if(zombie.getScoreboardTags().contains("AtonedHorror")) {
-						if(random.nextDouble() < 0.25 * rngLootingBonus) {
-							item = Viscera.getItem();
-							world.dropItemNaturally(l, item);
-							sendRareDropMessage(p, item, "Revenant Viscera");
-						}
-						if(random.nextDouble() < 0.1 * rngLootingBonus) {
-							item = new ItemStack(Material.ENCHANTED_BOOK);
-							EnchantmentStorageMeta meta = (EnchantmentStorageMeta) item.getItemMeta();
-							meta.addStoredEnchant(Enchantment.SMITE, 7, true);
-							item.setItemMeta(meta);
-							world.dropItemNaturally(l, item);
-							sendRareDropMessage(p, item, "Smite VII");
-						}
-						BossHitters.grant("skyblock:defeat_atoned_horror", died, p);
-					} else if(zombie.getScoreboardTags().contains("Sadan")) {
 						if(random.nextDouble() < 0.05 * rngLootingBonus) {
-							item = GiantSwordRemnant.getItem();
-							world.dropItemNaturally(l, item);
-							sendRareDropMessage(p, item, "Remnant of the Giant's Sword");
+							dropBook(world, l, p, Enchantment.SMITE, 6, "Smite VI");
 						}
-						BossBarManager.removeBossBar(died);
-						BossHitters.grant("skyblock:defeat_sadan", died, p);
+						if(hardMode) dropFragments(l, p, Fragment.ZOMBIE, lootingLevel, 1);
+						BossHitters.grant(hardMode ? "skyblock:defeat_atoned_horror" : "skyblock:defeat_revenant_horror", died, p);
 					} else if(zombie.getScoreboardTags().contains("TheGiantOne")) {
-						if(random.nextDouble() < 0.25 * rngLootingBonus) {
+						if(random.nextDouble() < 0.10 * rngLootingBonus) {
 							item = GiantSwordRemnant.getItem();
 							world.dropItemNaturally(l, item);
 							sendRareDropMessage(p, item, "Remnant of the Giant's Sword");
 						}
-						if(random.nextDouble() < 0.25 * rngLootingBonus) {
+						if(random.nextDouble() < 0.10 * rngLootingBonus) {
 							item = NecromancerBrooch.getItem();
 							world.dropItemNaturally(l, item);
 							sendRareDropMessage(p, item, "Necromancer's Brooch");
 						}
+						if(hardMode) dropFragments(l, p, Fragment.NECROMANCER, lootingLevel, 1);
 						BossBarManager.removeBossBar(died);
-						BossHitters.grant("skyblock:defeat_hard_sadan", died, p);
+						BossHitters.grant(hardMode ? "skyblock:defeat_hard_sadan" : "skyblock:defeat_sadan", died, p);
 						Bukkit.broadcast(Utils.msg("<gold><bold>﴾ <red>Sadan<gold> ﴿<reset><red><bold>: NOOOOOOOOOO!!! THIS IS IMPOSSIBLE!!"));
 						Utils.scheduleTask(() -> Bukkit.broadcast(Utils.msg("<gold><bold>﴾ <red>Sadan<gold> ﴿<reset><red><bold>: FATHER, FORGIVE ME!!!")), 60);
 					} else if(random.nextDouble() < 0.005 * rngLootingBonus && p != null) {

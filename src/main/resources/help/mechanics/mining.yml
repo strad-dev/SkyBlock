@@ -24,6 +24,6 @@ entries:
     item: minecraft:beacon
     title: "Defusing Beacons"
     text:
-      - "Voidgloom beacons are removed on a fixed timer: <green>3 seconds<gray> by hand, <green>2 seconds<gray> with Divan's Pickaxe. No tool tier speeds it up."
+      - "Seraph beacons are removed on a fixed timer. Voidcrazed: <green>3 seconds<gray> by hand, <green>2<gray> with Divan's Pickaxe. Voidgloom: <green>1.5<gray> and <green>1<gray>. No tool tier speeds it up."
       - ""
       - "Keep looking at it while you mine in adventure mode, or it stops."

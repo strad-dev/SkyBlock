@@ -3,7 +3,7 @@ entries:
     item: minecraft:spider_eye
     title: "How to Get"
     text:
-      - "Dropped by the Tarantula Broodfather, <gold>2%</gold> base chance. Looting raises it."
+      - "Dropped by the Tarantula Broodfather and the Primordial Broodfather, <gold>5%</gold> base chance. Looting raises it."
       - ""
       - "There is no recipe and no chest source."
   - slot: 12

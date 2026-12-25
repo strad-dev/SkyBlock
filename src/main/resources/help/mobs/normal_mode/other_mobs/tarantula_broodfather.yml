@@ -11,7 +11,7 @@ entries:
     title: "Stats"
     locked: true
     text:
-      - "<red>100 HP<gray>, <red>10 attack damage<gray>, fast (0.5 speed)."
+      - "<red>100 HP<gray>, <red>15 attack damage<gray>, fast (0.4 speed)."
   - slot: 14
     item: minecraft:cobweb
     title: "Evasion"
@@ -19,10 +19,10 @@ entries:
     text:
       - "Every hit you land costs you <red>1 magic damage<gray>."
       - ""
-      - "Hits over 5 damage are cut down to 5 plus a fifth of the rest, so big burst damage does not work. It usually teleports up to 12 blocks away after being hit."
+      - "Hits over 5 damage are cut down to 5 plus a tenth of the rest, so big burst damage does not work. It teleports up to 8 blocks away after being hit."
   - slot: 16
     item: minecraft:chest
     title: "Drops"
     locked: true
     text:
-      - "5% chance for Tarantula Silk, 2% for a Bane of Arthropods VI book. Looting raises both."
+      - "15% chance for Tarantula Silk, 5% for a Bane of Arthropods VI book. Looting raises both."

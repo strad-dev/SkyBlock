@@ -3,7 +3,7 @@ entries:
     item: minecraft:crafting_table
     title: "How to Get"
     text:
-      - "Dropped by Chickzilla at 5% and Enraged Chickzilla at 25% (base chances, Looting raises them)."
+      - "Dropped by Chickzilla and Enraged Chickzilla at a 15% base chance. Looting raises it."
   - slot: 14
     item: minecraft:iron_ingot
     title: "Uses"

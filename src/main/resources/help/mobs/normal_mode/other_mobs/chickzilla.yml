@@ -13,10 +13,10 @@ entries:
     text:
       - "<red>500 HP<gray> and twice the normal size. Always an adult."
       - ""
-      - "It reflects half of every melee hit back at you, so use ranged damage if you can."
+      - "It reflects every hit back at you in full, as melee damage."
   - slot: 15
     item: minecraft:chest
     title: "Drops"
     locked: true
     text:
-      - "5% chance for a Braided Feather. Looting raises it."
+      - "15% chance for a Braided Feather. Looting raises it."

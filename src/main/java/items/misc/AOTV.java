@@ -1,5 +1,6 @@
 package items.misc;
 
+import items.Fragged;
 import items.AbilityItem;
 import misc.Plugin;
 import misc.SkyblockId;
@@ -29,19 +30,25 @@ public class AOTV implements AbilityItem {
 	/** Instant Transmission hop and Ether Transmission reach, both quoted by the lore. */
 	public static final int INSTANT_DISTANCE = 12;
 	public static final int ETHER_DISTANCE = 61;
+	public static final int FRAGGED_ETHER_DISTANCE = 96;
+	public static final String ID = "skyblock/combat/aspect_of_the_void";
 
 	public static ItemStack getItem() {
+		return getItem(false);
+	}
+
+	public static ItemStack getItem(boolean fragged) {
 		ItemStack aotv = new ItemStack(Material.NETHERITE_SHOVEL);
 
 		ItemMeta data = aotv.getItemMeta();
 		data.setUnbreakable(true);
-		data.displayName(Utils.mm("<light_purple>Aspect of the Void"));
+		data.displayName(Utils.mm(Fragged.name("<light_purple>Aspect of the Void", fragged)));
 		AttributeModifier attackDamage = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "AOTVModifier"), -1000, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.MAINHAND);
 		data.addAttributeModifier(Attribute.ATTACK_DAMAGE, attackDamage);
 		data.addItemFlags(ItemFlag.HIDE_UNBREAKABLE, ItemFlag.HIDE_ATTRIBUTES);
 
 		List<Component> lore = new ArrayList<>();
-		lore.add(Utils.mm("skyblock/combat/aspect_of_the_void"));
+		lore.add(Utils.mm(Fragged.id(ID, fragged)));
 		lore.add(Utils.mm(""));
 		lore.addAll(Utils.statLore(data));
 		lore.add(Utils.mm(""));
@@ -51,7 +58,7 @@ public class AOTV implements AbilityItem {
 		lore.add(Utils.mm(""));
 		lore.add(Utils.mm("<gold>Ability: Ether Transmission <green><bold>SNEAK RIGHT CLICK"));
 		lore.add(Utils.mm("<gray>Teleport to your targetted block"));
-		lore.add(Utils.mm("<gray>up to <green>" + ETHER_DISTANCE + " blocks<gray> away."));
+		lore.add(Utils.mm("<gray>up to <green>" + (fragged ? FRAGGED_ETHER_DISTANCE : ETHER_DISTANCE) + " blocks<gray> away."));
 		lore.add(Utils.mm("<dark_gray>Intelligence Cost: <dark_aqua>" + MANA_COST));
 		lore.add(Utils.mm(""));
 		lore.add(Utils.mm("<light_purple><bold><obfuscated>a</obfuscated> MYTHIC SHOVEL <obfuscated>a</obfuscated>"));
@@ -81,7 +88,8 @@ public class AOTV implements AbilityItem {
 	public boolean onRightClick(Player p) {
 		if(p.isSneaking()) {
 			// Border blocks line of sight too, so nothing past it can be a warp target.
-			double reach = Utils.borderDistance(p.getEyeLocation(), p.getEyeLocation().getDirection(), ETHER_DISTANCE);
+			double reach = Utils.borderDistance(p.getEyeLocation(), p.getEyeLocation().getDirection(),
+					Fragged.is(p.getInventory().getItemInMainHand()) ? FRAGGED_ETHER_DISTANCE : ETHER_DISTANCE);
 			RayTraceResult result = p.rayTraceBlocks(reach);
 			if(result != null) {
 				Block b = result.getHitBlock();

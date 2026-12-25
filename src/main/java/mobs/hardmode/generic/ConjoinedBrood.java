@@ -20,10 +20,10 @@ public class ConjoinedBrood implements CustomMob {
 		}
 
 		String newName = "<gold><bold>﴾ <red><bold>Conjoined Brood<gold><bold> ﴿";
-		spider.getAttribute(Attribute.MAX_HEALTH).setBaseValue(500.0);
-		spider.setHealth(500.0);
-		spider.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(0.67);
-		spider.getAttribute(Attribute.ATTACK_DAMAGE).setBaseValue(35.0);
+		spider.getAttribute(Attribute.MAX_HEALTH).setBaseValue(800.0);
+		spider.setHealth(800.0);
+		spider.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(0.6);
+		spider.getAttribute(Attribute.ATTACK_DAMAGE).setBaseValue(45.0);
 		Utils.setupBoss(spider, p, "ConjoinedBrood", "HardMode");
 		p.playSound(p.getLocation(), Sound.ENTITY_WITHER_SPAWN, 1.0F, 1.0F);
 		Utils.changeName(spider, newName);

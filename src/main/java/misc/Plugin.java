@@ -51,6 +51,7 @@ public class Plugin extends JavaPlugin implements Listener {
 	private static Plugin instance;
 
 	private static final double ARMOR_CEILING = 1024.0;
+	private static final double HEALTH_CEILING = 100000.0;
 
 	@Override
 	public void onLoad() {
@@ -60,6 +61,10 @@ public class Plugin extends JavaPlugin implements Listener {
 			if(ranged.maxValue < ARMOR_CEILING) ranged.maxValue = ARMOR_CEILING;
 		} else {
 			getLogger().warning("minecraft:armor is not a RangedAttribute; armor will clamp at 30.");
+		}
+		if(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH.value()
+				instanceof net.minecraft.world.entity.ai.attributes.RangedAttribute ranged && ranged.maxValue < HEALTH_CEILING) {
+			ranged.maxValue = HEALTH_CEILING;
 		}
 		try {
 			java.lang.reflect.Field interval = net.minecraft.world.entity.EntityType.class.getDeclaredField("updateInterval");
@@ -110,6 +115,7 @@ public class Plugin extends JavaPlugin implements Listener {
 		getServer().getPluginManager().registerEvents(new BetterAnvil(), this);
 		getServer().getPluginManager().registerEvents(new KeepEnchantsOnCraft(), this);
 		getServer().getPluginManager().registerEvents(new AlloyRules(), this);
+		getServer().getPluginManager().registerEvents(new FragmentRules(), this);
 		getServer().getPluginManager().registerEvents(new NoArrows(), this);
 		getServer().getPluginManager().registerEvents(new ArrowSounds(), this);
 		getServer().getPluginManager().registerEvents(new ArrowMechanicsHandler(), this);
@@ -162,6 +168,7 @@ public class Plugin extends JavaPlugin implements Listener {
 		getServer().addRecipe(AddRecipes.addLooting5Recipe(this));
 		getServer().addRecipe(AddRecipes.addEfficiency6Recipe(this));
 		getServer().addRecipe(AddRecipes.addFeatherFalling5Recipe(this));
+		for(Recipe recipe : AddRecipes.addFraggedRecipes(this)) getServer().addRecipe(recipe);
 
 		getLogger().info("Started SkyBlock in Vanilla!");
 

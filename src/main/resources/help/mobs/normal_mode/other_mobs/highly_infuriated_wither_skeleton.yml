@@ -3,7 +3,7 @@ entries:
     item: minecraft:wither_skeleton_skull
     title: "Summoning"
     text:
-      - "Right-click any Wither Skeleton with a Highly Infuriated Wither Skeleton Spawn Egg. The item is used up and the skeleton becomes the boss, teleporting to you."
+      - "Right-click with a Highly Infuriated Wither Skeleton Spawn Egg. The boss appears on the block you are looking at (up to 32 blocks), otherwise on you."
       - ""
       - "The egg drops from Wither Skeletons, about 3%. It has no hard mode version."
   - slot: 12

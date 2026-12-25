@@ -1,5 +1,6 @@
 package items.weapons;
 
+import items.Fragged;
 import items.AbilityItem;
 import listeners.CustomDamage;
 import listeners.CustomItems;
@@ -30,9 +31,13 @@ public class Scylla implements AbilityItem {
 
 	/** Before enchants. Quoted on the lore. */
 	private static final double BASE_DAMAGE = 8;
+	private static final double FRAGGED_BASE_DAMAGE = 8.5;
 
 	/** Share of the wielder's melee damage the implosion deals. */
 	public static final double IMPLOSION_SHARE = 0.60;
+	public static final double FRAGGED_IMPLOSION_SHARE = 0.65;
+	public static final double SHIELD_ABSORPTION = 9;
+	public static final double FRAGGED_SHIELD_ABSORPTION = 10;
 	/** Flat bonus vs Withers. Read by {@link listeners.CustomDamage#calculateFinalDamage}, quoted by the lore. */
 	public static final double WITHER_BONUS = 4;
 
@@ -55,30 +60,38 @@ public class Scylla implements AbilityItem {
 		return getItem(enchants, null);
 	}
 
+	public static ItemStack getItem(Map<Enchantment, Integer> enchants, @Nullable Player p) {
+		return getItem(enchants, p, false);
+	}
+
 	public static final String ID = "skyblock/combat/scylla";
 
 	/** Full Hyperion only, not a Manhunt one or plain netherite sword. */
 	public static boolean isScylla(ItemStack item) {
-		return ID.equals(Utils.firstLorePlain(item));
+		return Fragged.matches(item, ID);
+	}
+
+	public static double implosionShare(boolean fragged) {
+		return fragged ? FRAGGED_IMPLOSION_SHARE : IMPLOSION_SHARE;
 	}
 
 	/** Lore figure; what {@link #onRightClick} pays before Smite/Bane. */
 	public static double implosionDamage(@Nullable Player p, ItemStack weapon) {
-		return Utils.meleeDamageWith(p, weapon) * IMPLOSION_SHARE;
+		return Utils.meleeDamageWith(p, weapon) * implosionShare(Fragged.is(weapon));
 	}
 
 	/**
 	 * Enchants go on here, not by the caller after; that was the lore desync. {@code p} may be null (recipe,
 	 * creative palette): lore then assumes no other damage modifiers. {@code ItemReloader} keeps it current.
 	 */
-	public static ItemStack getItem(Map<Enchantment, Integer> enchants, @Nullable Player p) {
+	public static ItemStack getItem(Map<Enchantment, Integer> enchants, @Nullable Player p, boolean fragged) {
 		ItemStack scylla = new ItemStack(Material.NETHERITE_SWORD);
 
 		ItemMeta data = scylla.getItemMeta();
 		data.setUnbreakable(true);
-		data.displayName(Utils.mm("<light_purple>Hyperion"));
+		data.displayName(Utils.mm(Fragged.name("<light_purple>Hyperion", fragged)));
 		AttributeModifier attackSpeed = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "scyllaModifier"), 100, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.MAINHAND);
-		AttributeModifier attackDamage = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "scyllaModifierDmg"), BASE_DAMAGE, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.MAINHAND);
+		AttributeModifier attackDamage = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "scyllaModifierDmg"), fragged ? FRAGGED_BASE_DAMAGE : BASE_DAMAGE, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.MAINHAND);
 		data.addAttributeModifier(Attribute.ATTACK_DAMAGE, attackDamage);
 		data.addAttributeModifier(Attribute.ATTACK_SPEED, attackSpeed);
 		data.addItemFlags(ItemFlag.HIDE_UNBREAKABLE, ItemFlag.HIDE_ATTRIBUTES);
@@ -89,7 +102,7 @@ public class Scylla implements AbilityItem {
 		double implosion = implosionDamage(p, scylla);
 
 		List<Component> lore = new ArrayList<>();
-		lore.add(Utils.mm(ID));
+		lore.add(Utils.mm(Fragged.id(ID, fragged)));
 		lore.add(Utils.mm(""));
 		lore.addAll(Utils.statLore(data, enchants));
 		lore.addAll(Utils.bonusDamageLore(enchants));
@@ -101,7 +114,8 @@ public class Scylla implements AbilityItem {
 		lore.addAll(MinecraftFont.wrapLore(
 				"<gray>Teleport <green>10 blocks<gray> ahead of you.  Then implode, dealing <red>"
 				+ Utils.tenthNumber(implosion) + " damage <gray>to enemies within <green>10 blocks<gray>.  Also"
-				+ " reduces damage taken by <red>" + Utils.percent(SHIELD_REDUCTION) + "<gray> and grants an Absorption Shield with <red>10 HP"
+				+ " reduces damage taken by <red>" + Utils.percent(SHIELD_REDUCTION) + "<gray> and grants an Absorption Shield with <red>"
+				+ Utils.damageNumber(fragged ? FRAGGED_SHIELD_ABSORPTION : SHIELD_ABSORPTION) + " HP"
 				+ " <gray>for <green>5<gray> seconds."));
 		lore.add(Utils.mm("<dark_gray>Intelligence Cost: <dark_aqua>" + MANA_COST));
 		lore.add(Utils.mm(""));
@@ -130,17 +144,19 @@ public class Scylla implements AbilityItem {
 		double targetDamage = Utils.meleeDamageWith(p, held);
 		double smite = CustomDamage.smiteBonus(held.getEnchantmentLevel(Enchantment.SMITE));
 		double bane = CustomDamage.smiteBonus(held.getEnchantmentLevel(Enchantment.BANE_OF_ARTHROPODS));
+		boolean fragged = Fragged.is(held);
+		double share = implosionShare(fragged);
 
-		return witherImpact(p, 10, 10, 10, SHIELD_REDUCTION, entity -> {
+		return witherImpact(p, 10, 10, fragged ? FRAGGED_SHIELD_ABSORPTION : SHIELD_ABSORPTION, SHIELD_REDUCTION, entity -> {
 			double tempDamage = targetDamage;
 			if(entity instanceof Wither) {
-				tempDamage += 4 + smite;
+				tempDamage += WITHER_BONUS + smite;
 			} else if(entity instanceof Zombie || entity instanceof AbstractSkeleton || entity instanceof SkeletonHorse || entity instanceof ZombieHorse || entity instanceof Phantom || entity instanceof Zoglin) {
 				tempDamage += smite;
 			} else if(entity instanceof Spider || entity instanceof Bee || entity instanceof Silverfish || entity instanceof Endermite) {
 				tempDamage += bane;
 			}
-			return tempDamage * IMPLOSION_SHARE;
+			return tempDamage * share;
 		});
 	}
 

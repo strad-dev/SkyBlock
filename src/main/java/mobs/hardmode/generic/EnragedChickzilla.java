@@ -11,12 +11,14 @@ import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.*;
 
 public class EnragedChickzilla implements CustomMob {
+	public static final double REFLECT = 2.5;
+
 	@Override
 	public String onSpawn(Player p, Mob e) {
 		e.setCanPickupItems(false);
 		String newName = "<gold><bold>﴾ <red><bold>Enraged Chickzilla<gold><bold> ﴿";
-		e.getAttribute(Attribute.MAX_HEALTH).setBaseValue(1000.0);
-		e.setHealth(1000.0);
+		e.getAttribute(Attribute.MAX_HEALTH).setBaseValue(2000.0);
+		e.setHealth(2000.0);
 		e.getAttribute(Attribute.SCALE).setBaseValue(4.0);
 		Utils.setupBoss(e, p, "EnragedChickzilla", "HardMode");
 		p.sendMessage(Utils.msg("<red><bold>The Omega Egg hatches into the Enraged Chickzilla!"));
@@ -29,8 +31,8 @@ public class EnragedChickzilla implements CustomMob {
 	@Override
 	public boolean whenDamaged(LivingEntity damagee, Entity damager, double originalDamage, DamageType type, DamageData data) {
 		if(damager instanceof LivingEntity damager1) {
-			damager.sendMessage(Utils.msg("<red><bold>Chickzilla has REFLECTED " + originalDamage + " Damage back to you!"));
-			CustomDamage.customMobs(damager1, damagee, originalDamage, DamageType.MELEE); // damager takes 100% of their original damage
+			damager.sendMessage(Utils.msg("<red><bold>Chickzilla has REFLECTED " + Utils.damageNumber(originalDamage * REFLECT) + " Damage back to you!"));
+			CustomDamage.customMobs(damager1, damagee, originalDamage * REFLECT, DamageType.MELEE);
 		}
 		return true;
 	}

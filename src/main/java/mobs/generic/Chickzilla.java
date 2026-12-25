@@ -11,6 +11,8 @@ import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.*;
 
 public class Chickzilla implements CustomMob {
+	public static final double REFLECT = 1.0;
+
 	@Override
 	public String onSpawn(Player p, Mob e) {
 		String newName = "<gold><bold>﴾ <red><bold>Chickzilla<gold><bold> ﴿";
@@ -28,8 +30,8 @@ public class Chickzilla implements CustomMob {
 	@Override
 	public boolean whenDamaged(LivingEntity damagee, Entity damager, double originalDamage, DamageType type, DamageData data) {
 		if(damager instanceof LivingEntity damager1) {
-			damager.sendMessage(Utils.msg("<red><bold>Chickzilla has REFLECTED " + originalDamage / 2 + " Damage back to you!"));
-			CustomDamage.customMobs(damager1, damagee, originalDamage / 2, DamageType.MELEE); // damager takes 50% of their original damage
+			damager.sendMessage(Utils.msg("<red><bold>Chickzilla has REFLECTED " + Utils.damageNumber(originalDamage * REFLECT) + " Damage back to you!"));
+			CustomDamage.customMobs(damager1, damagee, originalDamage * REFLECT, DamageType.MELEE);
 		}
 		return true;
 	}

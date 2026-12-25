@@ -1,0 +1,35 @@
+entries:
+  - slot: 15
+    item: minecraft:crafting_table
+    title: "Crafting Recipe"
+  - slot: 23
+    link: zombie_fragment
+  - slot: 24
+    link: zombie_fragment
+  - slot: 25
+    link: zombie_fragment
+  - slot: 32
+    link: zombie_fragment
+  - slot: 33
+    link: warden_helmet
+  - slot: 34
+    link: zombie_fragment
+  - slot: 41
+    link: zombie_fragment
+  - slot: 42
+    link: zombie_fragment
+  - slot: 43
+    link: zombie_fragment
+  - slot: 20
+    item: minecraft:writable_book
+    title: "Item Stats"
+    stats: true
+  - slot: 19
+    item: minecraft:nether_star
+    title: "What Changes"
+    text:
+      - "+0.25 damage, +0.5 armor and +2.5% knockback resistance."
+      - ""
+      - "Movement speed penalty: 25% to 20%."
+      - ""
+      - "Crafting keeps the item's enchantments."

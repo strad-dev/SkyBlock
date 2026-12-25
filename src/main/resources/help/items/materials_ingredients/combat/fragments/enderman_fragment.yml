@@ -1,0 +1,22 @@
+entries:
+  - slot: 12
+    item: minecraft:crafting_table
+    title: "How to Get"
+    text:
+      - "Dropped by the <red>Voidcrazed Seraph</red>."
+      - ""
+      - "Every kill drops 1, plus up to 1 more per Looting level, each count equally likely."
+  - slot: 14
+    item: minecraft:iron_ingot
+    title: "Uses"
+    text:
+      - "Makes the Fragged <gold>Terminator</gold>, <gold>Aspect of the Void</gold> and <gold>Gyrokinetic Wand</gold>."
+      - ""
+      - "Surround the item with 8 of them in a crafting table."
+  - slot: 16
+    item: minecraft:bedrock
+    title: "Safe Keeping"
+    text:
+      - "Fragments can't be placed, eaten or used in vanilla recipes, brewing, smithing, trades or composters."
+      - ""
+      - "Dropped ones do not burn or despawn."

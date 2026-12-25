@@ -11,7 +11,7 @@ entries:
     title: "Stats"
     locked: true
     text:
-      - "<red>250 HP</red>, 50 damage."
+      - "<red>250 HP</red>, 60 damage, fast."
       - ""
       - "Only melee hurts it. Other damage types are rejected."
   - slot: 14
@@ -19,7 +19,7 @@ entries:
     title: "Abilities"
     locked: true
     text:
-      - "<yellow>Launch:</yellow> every 5 seconds everyone within 32 blocks takes <red>50</red> magic damage and is thrown into the air."
+      - "<yellow>Launch:</yellow> every 5 seconds everyone within 32 blocks takes <red>60</red> magic damage and is thrown into the air."
       - ""
       - "<yellow>Too much damage:</yellow> a melee hit over 10 damage does nothing to it and heals it by the excess. Once it is full, the excess is reflected onto you instead. Keep each hit at 10 or less."
       - ""
@@ -29,6 +29,7 @@ entries:
     title: "Drops"
     locked: true
     text:
-      - "<yellow>25%:</yellow> Null Blade."
+      - "<green>Guaranteed:</green> 1 Golem Fragment, plus up to 1 more per Looting level."
+      - "<yellow>15%:</yellow> Null Blade."
       - ""
       - "Looting raises it. Also drops iron ingots and poppies."

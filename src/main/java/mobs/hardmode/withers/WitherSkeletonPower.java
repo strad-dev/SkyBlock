@@ -33,7 +33,7 @@ public class WitherSkeletonPower implements CustomMob {
 			List<EntityType> immune = new ArrayList<>();
 			immune.add(EntityType.WITHER_SKELETON);
 			immune.add(EntityType.WITHER);
-			Utils.spawnTNT(damagee, damagee.getLocation(), 0, 12, 25, immune);
+			Utils.spawnTNT(damagee, damagee.getLocation(), 0, 12, WitherKing.HENCHMAN_DEATH_DAMAGE, immune);
 			WitherKing.defeatHenchman("Power");
 			damagee.remove();
 			return false;
@@ -44,7 +44,7 @@ public class WitherSkeletonPower implements CustomMob {
 	@Override
 	public boolean whenDamaging(LivingEntity damagee, Entity damager, double originalDamage, DamageType type, DamageData data) {
 		if(type == DamageType.MELEE) {
-			Utils.spawnTNT(damager, damagee.getLocation(), 20, 6, 10, new ArrayList<>());
+			Utils.spawnTNT(damager, damagee.getLocation(), 20, 6, 20, new ArrayList<>());
 		}
 		return true;
 	}

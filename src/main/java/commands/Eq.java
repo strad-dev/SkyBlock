@@ -107,12 +107,12 @@ public class Eq implements CommandExecutor, Listener {
 		double multiplier = 1;
 		List<Component> modifiers = new ArrayList<>();
 		if(p.getScoreboardTags().contains("IceSprayed")) {
-			multiplier *= IceSpray.DAMAGE_DEALT_PENALTY;
-			modifiers.add(modifierLine("Ice Sprayed", IceSpray.DAMAGE_DEALT_PENALTY, true));
+			multiplier *= IceSpray.damageDealt(p);
+			modifiers.add(modifierLine("Ice Sprayed", IceSpray.damageDealt(p), true));
 		}
 		if(p.getScoreboardTags().contains("BadHealthBuffed")) {
-			multiplier *= SwordOfBadHealth.DAMAGE_BONUS;
-			modifiers.add(modifierLine("Sword of Bad Health", SwordOfBadHealth.DAMAGE_BONUS, true));
+			multiplier *= SwordOfBadHealth.damageMultiplier(p);
+			modifiers.add(modifierLine("Sword of Bad Health", SwordOfBadHealth.damageMultiplier(p), true));
 		}
 		double ragnarock = RagnarockAxe.damageMultiplier(p);
 		if(ragnarock != 1) {
@@ -139,7 +139,7 @@ public class Eq implements CommandExecutor, Listener {
 		}
 		addTypedDamage(lore, held, Enchantment.SMITE, "Undead", damage, critFactor, multiplier, breakdown);
 		addTypedDamage(lore, held, Enchantment.BANE_OF_ARTHROPODS, "Arthropods", damage, critFactor, multiplier, breakdown);
-		if(Scylla.ID.equals(Utils.firstLorePlain(held))) {
+		if(Scylla.isScylla(held)) {
 			int smite = held.getEnchantmentLevel(Enchantment.SMITE);
 			double smiteBonus = CustomDamage.smiteBonus(smite);
 			if(breakdown) lore.add(Component.empty());
@@ -267,11 +267,13 @@ public class Eq implements CommandExecutor, Listener {
 	private static Double abilityDamage(Player p, ItemStack held) {
 		manhunt.ManhuntTier tier = manhunt.ManhuntTier.of(held);
 		if(tier != null) return items.weapons.ManhuntHyperion.implosionDamage(p, held);
-		return switch(Utils.firstLorePlain(held)) {
+		boolean fragged = items.Fragged.is(held);
+		return switch(items.Fragged.base(Utils.firstLorePlain(held))) {
 			case Scylla.ID -> Scylla.implosionDamage(p, held);
-			case "skyblock/combat/terminator" ->
-					items.weapons.Terminator.salvationDamage(held.getEnchantmentLevel(Enchantment.POWER));
-			case "skyblock/combat/ice_spray_wand" -> IceSpray.DAMAGE;
+			case items.weapons.Terminator.ID ->
+					items.weapons.Terminator.salvationDamage(held.getEnchantmentLevel(Enchantment.POWER), fragged);
+			case IceSpray.ID -> IceSpray.damage(fragged);
+			case items.misc.TacticalInsertion.ID -> items.misc.TacticalInsertion.burnDamage(p, fragged);
 			default -> null;
 		};
 	}
@@ -337,12 +339,12 @@ public class Eq implements CommandExecutor, Listener {
 			lines.add(modifierLine("Wither Shield", m, false));
 		}
 		if(p.getScoreboardTags().contains("HolyIce")) {
-			taken *= HolyIce.DAMAGE_TAKEN;
-			lines.add(modifierLine("Holy Ice", HolyIce.DAMAGE_TAKEN, false));
+			taken *= HolyIce.damageTaken(p);
+			lines.add(modifierLine("Holy Ice", HolyIce.damageTaken(p), false));
 		}
 		if(p.getScoreboardTags().contains("IceSprayed")) {
-			taken *= IceSpray.DAMAGE_TAKEN_BONUS;
-			lines.add(modifierLine("Ice Sprayed", IceSpray.DAMAGE_TAKEN_BONUS, false));
+			taken *= IceSpray.damageTaken(p);
+			lines.add(modifierLine("Ice Sprayed", IceSpray.damageTaken(p), false));
 		}
 		return taken;
 	}

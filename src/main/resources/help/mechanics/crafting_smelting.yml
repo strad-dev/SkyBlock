@@ -27,4 +27,9 @@ entries:
     item: minecraft:enchanted_book
     title: "Enchanted Books"
     text:
-      - "Sharpness VII, Power VII, Looting V, Feather Falling V and Efficiency VI books are crafted. See Enchanting & Anvils."
+      - "Sharpness VII, Smite VII, Bane of Arthropods VII, Power VII, Looting V, Feather Falling V and Efficiency VI books are crafted. See Enchanting & Anvils."
+  - slot: 28
+    item: minecraft:quartz
+    title: "Fragged Items"
+    text:
+      - "Put an endgame item in the centre and 8 of its fragment around it. The result keeps its enchantments. See Fragged Items."

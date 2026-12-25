@@ -1,5 +1,6 @@
 package items.misc;
 
+import items.Fragged;
 import items.AbilityItem;
 import listeners.CustomItems;
 import listeners.DamageType;
@@ -37,32 +38,83 @@ public class IceSpray implements AbilityItem {
 	/** Damage a frozen enemy takes and deals. Read by {@link listeners.CustomDamage#calculateFinalDamage} and the lore. */
 	public static final double DAMAGE_TAKEN_BONUS = 1.1;
 	public static final double DAMAGE_DEALT_PENALTY = 0.90;
+	public static final double FRAGGED_DAMAGE = 1.5;
+	public static final long FRAGGED_SLOW_TICKS = 111L;
+	public static final double FRAGGED_DAMAGE_TAKEN_BONUS = 1.15;
+	public static final double FRAGGED_DAMAGE_DEALT_PENALTY = 0.85;
+	public static final double SLOW = 0.5;
+	public static final String ID = "skyblock/combat/ice_spray_wand";
+
+	private record Freeze(double taken, double dealt, int cast) {}
+
+	private static final java.util.Map<java.util.UUID, Freeze> FROZEN = new java.util.HashMap<>();
+
+	public static void freeze(LivingEntity e, long ticks, double slow, double taken, double dealt) {
+		Utils.iceSpraySlow(e, ticks, slow);
+		e.addScoreboardTag("IceSprayed");
+		int cast = Bukkit.getCurrentTick();
+		java.util.UUID id = e.getUniqueId();
+		FROZEN.put(id, new Freeze(taken, dealt, cast));
+		Utils.scheduleTask(() -> {
+			Freeze f = FROZEN.get(id);
+			if(f != null && f.cast() != cast) return;
+			FROZEN.remove(id);
+			e.removeScoreboardTag("IceSprayed");
+		}, ticks);
+	}
+
+	public static double damageTaken(Entity e) {
+		if(!e.getScoreboardTags().contains("IceSprayed")) return 1;
+		Freeze f = FROZEN.get(e.getUniqueId());
+		return f == null ? DAMAGE_TAKEN_BONUS : f.taken();
+	}
+
+	public static double damageDealt(Entity e) {
+		if(!e.getScoreboardTags().contains("IceSprayed")) return 1;
+		Freeze f = FROZEN.get(e.getUniqueId());
+		return f == null ? DAMAGE_DEALT_PENALTY : f.dealt();
+	}
+
+	public static double damage(boolean fragged) {
+		return fragged ? FRAGGED_DAMAGE : DAMAGE;
+	}
+
+	private static String seconds(long ticks) {
+		return Utils.damageNumber(ticks / 10 / 2.0);
+	}
 
 	public static ItemStack getItem() {
+		return getItem(false);
+	}
+
+	public static ItemStack getItem(boolean fragged) {
+		long ticks = fragged ? FRAGGED_SLOW_TICKS : SLOW_TICKS;
+		double taken = fragged ? FRAGGED_DAMAGE_TAKEN_BONUS : DAMAGE_TAKEN_BONUS;
+		double dealt = fragged ? FRAGGED_DAMAGE_DEALT_PENALTY : DAMAGE_DEALT_PENALTY;
 		ItemStack iceSpray = new ItemStack(Material.STICK);
 
 		ItemMeta data = iceSpray.getItemMeta();
 		data.setEnchantmentGlintOverride(true);
 		data.setMaxStackSize(1);
 		data.setUnbreakable(true);
-		data.displayName(Utils.mm("<gold>Ice Spray Wand"));
+		data.displayName(Utils.mm(Fragged.name("<gold>Ice Spray Wand", fragged)));
 		AttributeModifier attackDamage = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "IceSprayWandModifier"), -1000, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.MAINHAND);
 		data.addAttributeModifier(Attribute.ATTACK_DAMAGE, attackDamage);
 		data.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ENCHANTS, ItemFlag.HIDE_UNBREAKABLE);
 
 		List<Component> lore = new ArrayList<>();
-		lore.add(Utils.mm("skyblock/combat/ice_spray_wand"));
+		lore.add(Utils.mm(Fragged.id(ID, fragged)));
 		lore.add(Utils.mm(""));
 		lore.addAll(Utils.statLore(data));
 		lore.add(Utils.mm(""));
 		lore.add(Utils.mm("<gold>Ability: Ice Spray <green><bold>RIGHT CLICK"));
 		lore.add(Utils.mm("<gray>Produces a ring of ice around"));
 		lore.add(Utils.mm("<gray>the caster that deals"));
-		lore.add(Utils.mm("<red>" + Utils.damageNumber(DAMAGE) + "<gray> damage to enemies within"));
+		lore.add(Utils.mm("<red>" + Utils.damageNumber(damage(fragged)) + "<gray> damage to enemies within"));
 		lore.add(Utils.mm("<green>" + RADIUS + "<gray> blocks and halves their speed"));
-		lore.add(Utils.mm("<gray>for <green>" + SLOW_TICKS / 20 + "<gray> seconds!  Frozen enemies"));
-		lore.add(Utils.mm("<gray>take <red>+" + Utils.percent(DAMAGE_TAKEN_BONUS - 1) + "<gray> increased damage"));
-		lore.add(Utils.mm("<gray>and deal <red>-" + Utils.percent(1 - DAMAGE_DEALT_PENALTY) + "<gray> damage!"));
+		lore.add(Utils.mm("<gray>for <green>" + seconds(ticks) + "<gray> seconds!  Frozen enemies"));
+		lore.add(Utils.mm("<gray>take <red>+" + Utils.percent(taken - 1) + "<gray> increased damage"));
+		lore.add(Utils.mm("<gray>and deal <red>-" + Utils.percent(1 - dealt) + "<gray> damage!"));
 		lore.add(Utils.mm("<dark_gray>Intelligence Cost: <dark_aqua>" + MANA_COST));
 		lore.add(Utils.mm("<dark_gray>Cooldown: <green>" + COOLDOWN / 20 + "s"));
 		lore.add(Utils.mm(""));
@@ -81,6 +133,8 @@ public class IceSpray implements AbilityItem {
 
 	@Override
 	public boolean onRightClick(Player p) {
+		boolean fragged = Fragged.is(p.getInventory().getItemInMainHand());
+		long ticks = fragged ? FRAGGED_SLOW_TICKS : SLOW_TICKS;
 		Location l = p.getEyeLocation();
 		p.getWorld().spawnParticle(Particle.SNOWFLAKE, l, 256);
 		List<Entity> entities = (List<Entity>) p.getWorld().getNearbyEntities(l, RADIUS, RADIUS, RADIUS);
@@ -96,13 +150,12 @@ public class IceSpray implements AbilityItem {
 					alreadyDebuffed++;
 				} else {
 					damage += 1;
-					customMobs(entity1, p, DAMAGE, DamageType.PLAYER_MAGIC);
-					Utils.iceSpraySlow(entity1, SLOW_TICKS);
-					entity1.addScoreboardTag("IceSprayed");
-					Utils.scheduleTask(() -> entity1.removeScoreboardTag("IceSprayed"), SLOW_TICKS);
+					customMobs(entity1, p, damage(fragged), DamageType.PLAYER_MAGIC);
+					freeze(entity1, ticks, SLOW, fragged ? FRAGGED_DAMAGE_TAKEN_BONUS : DAMAGE_TAKEN_BONUS,
+							fragged ? FRAGGED_DAMAGE_DEALT_PENALTY : DAMAGE_DEALT_PENALTY);
 					if(entity1 instanceof Player enemy) {
-						enemy.showTitle(Title.title(Utils.msg("<aqua><bold>❄ ❅ ❆"), Utils.msg("<blue>Brrrr..."), Title.Times.times(Duration.ZERO, Duration.ofMillis(SLOW_TICKS * 50L), Duration.ZERO)));
-						enemy.sendMessage(Utils.msg("<aqua><bold>" + p.getName() + " has Ice Sprayed you for 5 seconds!"));
+						enemy.showTitle(Title.title(Utils.msg("<aqua><bold>❄ ❅ ❆"), Utils.msg("<blue>Brrrr..."), Title.Times.times(Duration.ZERO, Duration.ofMillis(ticks * 50L), Duration.ZERO)));
+						enemy.sendMessage(Utils.msg("<aqua><bold>" + p.getName() + " has Ice Sprayed you for " + seconds(ticks) + " seconds!"));
 					}
 				}
 			}

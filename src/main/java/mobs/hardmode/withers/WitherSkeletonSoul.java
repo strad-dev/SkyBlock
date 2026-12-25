@@ -45,7 +45,7 @@ public class WitherSkeletonSoul implements CustomMob {
 			List<EntityType> immune = new ArrayList<>();
 			immune.add(EntityType.WITHER_SKELETON);
 			immune.add(EntityType.WITHER);
-			Utils.spawnTNT(damagee, damagee.getLocation(), 0, 12, 25, immune);
+			Utils.spawnTNT(damagee, damagee.getLocation(), 0, 12, WitherKing.HENCHMAN_DEATH_DAMAGE, immune);
 			WitherKing.defeatHenchman("Soul");
 			damagee.remove();
 			return false;

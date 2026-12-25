@@ -19,6 +19,11 @@ import java.time.Duration;
 import java.util.ArrayList;
 
 public class AtonedHorror implements CustomMob {
+	public static final double HEALTH = 400;
+	public static final double NUKE_DAMAGE = 1000;
+	public static final double MELEE_TNT_DAMAGE = 49;
+	public static final double PASSIVE_TNT_DAMAGE = 35;
+
 	@Override
 	public String onSpawn(Player p, Mob e) {
 		e.setCanPickupItems(false);
@@ -45,10 +50,10 @@ public class AtonedHorror implements CustomMob {
 		equipment.setLeggingsDropChance(0);
 		equipment.setBootsDropChance(0);
 
-		zombie.getAttribute(Attribute.MAX_HEALTH).setBaseValue(200.0);
-		zombie.setHealth(200.0);
+		zombie.getAttribute(Attribute.MAX_HEALTH).setBaseValue(HEALTH);
+		zombie.setHealth(HEALTH);
 		zombie.getAttribute(Attribute.ATTACK_DAMAGE).setBaseValue(-6.0);
-		zombie.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(0.5);
+		zombie.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(0.4);
 		zombie.getAttribute(Attribute.ARMOR).setBaseValue(0.0);
 		Utils.setupBoss(zombie, p, "AtonedHorror", "HardMode");
 		p.sendMessage(Utils.msg("<red><bold>The Atoned Horror has risen from the depths!"));
@@ -66,7 +71,7 @@ public class AtonedHorror implements CustomMob {
 	private static void healing(Zombie zombie) {
 		if(!zombie.isDead()) {
 			if(!zombie.getScoreboardTags().contains("Invulnerable")) {
-				zombie.setHealth(Math.min(zombie.getHealth() + 1, 200));
+				zombie.setHealth(Math.min(zombie.getHealth() + 1, HEALTH));
 				Utils.changeName(zombie);
 			}
 			Utils.scheduleTask(() -> healing(zombie), 7);
@@ -77,7 +82,7 @@ public class AtonedHorror implements CustomMob {
 		if(!zombie.isDead()) {
 			Player p = Utils.getNearestPlayer(zombie, 64);
 			if(p != null) {
-				Utils.spawnTNT(zombie, p.getLocation(), 20, 5, 30, new ArrayList<>());
+				Utils.spawnTNT(zombie, p.getLocation(), 20, 5, PASSIVE_TNT_DAMAGE, new ArrayList<>());
 			}
 			Utils.scheduleTask(() -> summonTNT(zombie), 60);
 		}
@@ -86,7 +91,6 @@ public class AtonedHorror implements CustomMob {
 	private static void nuclearExplosion(Zombie zombie) {
 		if(!zombie.isDead()) {
 			zombie.setAI(false);
-			zombie.addScoreboardTag("Invulnerable");
 			Utils.changeName(zombie);
 			Utils.applyToAllNearbyPlayers(zombie, 64,p -> {
 				p.showTitle(Title.title(Utils.msg("<red><bold>7"), Utils.msg(""), Title.Times.times(Duration.ZERO, Duration.ofMillis(21L * 50L), Duration.ZERO)));
@@ -128,10 +132,9 @@ public class AtonedHorror implements CustomMob {
 			});
 			Utils.scheduleTask(() -> {
 				if(!zombie.isDead()) {
-					Utils.spawnTNT(zombie, zombie.getLocation(), 0, 16, 250, new ArrayList<>());
+					Utils.spawnTNT(zombie, zombie.getLocation(), 0, 16, NUKE_DAMAGE, new ArrayList<>());
 				}
 				zombie.setAI(true);
-				zombie.removeScoreboardTag("Invulnerable");
 			}, 140);
 			Utils.scheduleTask(() -> nuclearExplosion(zombie), 600);
 		}
@@ -158,7 +161,7 @@ public class AtonedHorror implements CustomMob {
 	@Override
 	public boolean whenDamaging(LivingEntity damagee, Entity damager, double originalDamage, DamageType type, DamageData data) {
 		if(type == DamageType.MELEE) {
-			Utils.spawnTNT(damager, damagee.getLocation(), 20, 5, 39, new ArrayList<>());
+			Utils.spawnTNT(damager, damagee.getLocation(), 20, 5, MELEE_TNT_DAMAGE, new ArrayList<>());
 		}
 		return true;
 	}

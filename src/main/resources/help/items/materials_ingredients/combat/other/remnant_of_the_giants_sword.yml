@@ -3,7 +3,7 @@ entries:
     item: minecraft:crafting_table
     title: "How to Get"
     text:
-      - "Dropped by Sadan at 5% and by Sadan on hard mode (The Giant One) at 25% (base chances, Looting raises them)."
+      - "Dropped by Sadan, normal or hard mode, at a 10% base chance. Looting raises it."
   - slot: 14
     item: minecraft:iron_ingot
     title: "Uses"

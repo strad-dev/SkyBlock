@@ -32,6 +32,13 @@ public class WitherKing implements CustomWither {
 	private static final String chatName = name;
 	private static Mob witherKing;
 	private static final List<WitherSkeleton> henchmen = new ArrayList<>();
+	public static final double HEALTH = 5000;
+	public static final double HEALTH_PER_HENCHMAN = 1000;
+	public static final double HENCHMAN_HEALTH = 1333;
+	public static final double HENCHMAN_SPEED = 0.4;
+	public static final int HENCHMAN_SHARPNESS = 15;
+	public static final double HENCHMAN_DEATH_DAMAGE = 60;
+	public static final double BOOM_DAMAGE = 300, BOOM_PER_HENCHMAN = 20;
 
 	@Override
 	public String onSpawn(Player p, Mob e) {
@@ -51,9 +58,10 @@ public class WitherKing implements CustomWither {
 		Utils.playGlobalSound(Sound.ENTITY_WITHER_SPAWN, 1.0F, 1.0F);
 
 		wither.getAttribute(Attribute.SCALE).setBaseValue(2.0);
-		wither.getAttribute(Attribute.MAX_HEALTH).setBaseValue(2000.0);
-		wither.setHealth(2000.0);
+		wither.getAttribute(Attribute.MAX_HEALTH).setBaseValue(HEALTH);
+		wither.setHealth(HEALTH);
 		wither.addScoreboardTag("WitherKing");
+		wither.addScoreboardTag(WitherLords.TAG);
 		wither.addScoreboardTag("HardMode");
 		wither.addScoreboardTag("SkyblockBoss");
 		wither.addScoreboardTag("PowerUndefeated");
@@ -126,22 +134,22 @@ public class WitherKing implements CustomWither {
 		witherSkeleton.getEquipment().clear();
 
 		ItemStack sword = new ItemStack(Material.NETHERITE_SWORD);
-		sword.addUnsafeEnchantment(Enchantment.SHARPNESS, 7);
+		sword.addUnsafeEnchantment(Enchantment.SHARPNESS, HENCHMAN_SHARPNESS);
 
 		witherSkeleton.getEquipment().setItemInMainHand(sword);
 		witherSkeleton.getEquipment().setItemInMainHandDropChance(0.0F);
 		witherSkeleton.getEquipment().setItemInOffHand(sword);
 		witherSkeleton.getEquipment().setItemInOffHandDropChance(0.0F);
 
-		witherSkeleton.getAttribute(Attribute.MAX_HEALTH).setBaseValue(666.0);
-		witherSkeleton.setHealth(666.0);
+		witherSkeleton.getAttribute(Attribute.MAX_HEALTH).setBaseValue(HENCHMAN_HEALTH);
+		witherSkeleton.setHealth(HENCHMAN_HEALTH);
 		witherSkeleton.getAttribute(Attribute.SCALE).setBaseValue(1.333);
 		//noinspection DuplicatedCode
-		witherSkeleton.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(0.5);
+		witherSkeleton.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(HENCHMAN_SPEED);
 		witherSkeleton.getAttribute(Attribute.FALL_DAMAGE_MULTIPLIER).setBaseValue(0.0);
 		Utils.setupBoss(witherSkeleton, Utils.getNearestPlayer(witherSkeleton), "GuardSkeleton", "HardMode");
 		witherSkeleton.teleport(wither);
-		CustomMob.getMob(which, false).onSpawn(Utils.getNearestPlayer(witherSkeleton), witherSkeleton);
+		CustomMob.getMob(which).onSpawn(Utils.getNearestPlayer(witherSkeleton), witherSkeleton);
 		witherSkeleton.addScoreboardTag(which);
 		henchmen.add(witherSkeleton);
 	}
@@ -212,7 +220,7 @@ public class WitherKing implements CustomWither {
 				witherSkeleton.setHealth(health);
 				Utils.changeName(witherSkeleton, "<gold><bold>﴾ <red><bold>Wither Guard<gold><bold> ﴿");
 				//noinspection DuplicatedCode
-				witherSkeleton.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(0.5);
+				witherSkeleton.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(WitherLords.GUARD_SPEED);
 				witherSkeleton.getAttribute(Attribute.FALL_DAMAGE_MULTIPLIER).setBaseValue(0.0);
 				Utils.setupBoss(witherSkeleton, Utils.getNearestPlayer(witherSkeleton), "GuardSkeleton", "HardMode");
 			}
@@ -239,7 +247,7 @@ public class WitherKing implements CustomWither {
 					Bukkit.getOnlinePlayers().forEach(p -> p.showTitle(Title.title(Utils.msg("<red><bold>BOOM!"), Utils.msg(""), Title.Times.times(Duration.ZERO, Duration.ofMillis(21L * 50L), Duration.ZERO))));
 					List<EntityType> immune = new ArrayList<>();
 					immune.add(EntityType.WITHER_SKELETON);
-					Utils.spawnTNT(e, e.getLocation(), 0, 48, 200 - countHenchmenLeft() * 20, immune);
+					Utils.spawnTNT(e, e.getLocation(), 0, 48, BOOM_DAMAGE - countHenchmenLeft() * BOOM_PER_HENCHMAN, immune);
 					boom(e);
 				}
 			}, 400 + countHenchmenLeft() * 40L);
@@ -257,7 +265,7 @@ public class WitherKing implements CustomWither {
 		CustomMobs.updateWitherLordFight(true);
 
 		double hp = damagee.getHealth();
-		double minHealth = countHenchmenLeft() * 400;
+		double minHealth = countHenchmenLeft() * HEALTH_PER_HENCHMAN;
 
 		if(damagee.getScoreboardTags().contains("Invulnerable")) {
 			Utils.changeName(damagee);
@@ -274,7 +282,7 @@ public class WitherKing implements CustomWither {
 			damagee.setHealth(minHealth);
 			Utils.changeName(damagee);
 			WitherBoss nmsWither = ((CraftWither) damagee).getHandle();
-			nmsWither.bossEvent.setProgress((float) (witherKing.getHealth() / 2000));
+			nmsWither.bossEvent.setProgress((float) (witherKing.getHealth() / HEALTH));
 			return false;
 		} else if(hp - landed < 1) {
 			data.feedbackOnly = true;
@@ -283,7 +291,7 @@ public class WitherKing implements CustomWither {
 			damagee.setHealth(1.0);
 			damagee.setSilent(true);
 			WitherBoss nmsWither = ((CraftWither) damagee).getHandle();
-			nmsWither.bossEvent.setProgress((float) (witherKing.getHealth() / 2000));
+			nmsWither.bossEvent.setProgress((float) (witherKing.getHealth() / HEALTH));
 			Utils.changeName(damagee);
 			Bukkit.broadcast(Utils.msg(chatName + "<red><bold>: You have defeated me...  Centuries of preparation down the drain..."));
 			Utils.playGlobalSound(Sound.ENTITY_WITHER_AMBIENT, 1.0F, 0.667F);
@@ -303,58 +311,17 @@ public class WitherKing implements CustomWither {
 				damagee.remove();
 				Utils.playGlobalSound(Sound.ENTITY_WITHER_DEATH, 1.0F, 1.0F);
 			}, 220);
-			Utils.scheduleTask(() -> dropLoot(damagee, damager), 320);
+			WitherLords.dropStar(damagee, damager);
+			Player killer = WitherLords.killer(damagee, damager);
+			int looting = WitherLords.lootingLevel(killer);
+			Location l = damagee.getLocation();
+			Utils.scheduleTask(() -> WitherLords.rollDrops(l, killer, looting, true), 320);
 			return false;
 		}
 
 		WitherBoss nmsWither = ((CraftWither) damagee).getHandle();
-		nmsWither.bossEvent.setProgress((float) (witherKing.getHealth() / 2000));
+		nmsWither.bossEvent.setProgress((float) (witherKing.getHealth() / HEALTH));
 		return true;
-	}
-
-	private void dropLoot(LivingEntity damagee, Entity damager) {
-		ItemStack item;
-		World world = damagee.getWorld();
-		Location l = damagee.getLocation();
-		Player p;
-		if(damager instanceof Player p1) {
-			p = p1;
-		} else {
-			p = Utils.getNearestPlayer(damagee);
-		}
-		item = MaxorSecrets.getItem();
-		world.dropItemNaturally(l, item);
-		sendRareDropMessage(p, item, "Maxor's Secrets");
-		item = ShadowWarp.getItem();
-		world.dropItemNaturally(l, item);
-		sendRareDropMessage(p, item, "Shadow Warp");
-		item = StormSecrets.getItem();
-		world.dropItemNaturally(l, item);
-		sendRareDropMessage(p, item, "Storm's Secrets");
-		item = Implosion.getItem();
-		world.dropItemNaturally(l, item);
-		sendRareDropMessage(p, item, "Implosion");
-		item = GoldorSecrets.getItem();
-		world.dropItemNaturally(l, item);
-		sendRareDropMessage(p, item, "Goldor's Secrets");
-		item = WitherShield.getItem();
-		world.dropItemNaturally(l, item);
-		sendRareDropMessage(p, item, "Wither Shield");
-		item = NecronSecrets.getItem();
-		world.dropItemNaturally(l, item);
-		sendRareDropMessage(p, item, "Necron's Secrets");
-		item = Handle.getItem();
-		world.dropItemNaturally(l, item);
-		sendRareDropMessage(p, item, "Necron's Handle");
-		item = WitherKingCrown.getItem();
-		world.dropItemNaturally(l, item);
-		sendRareDropMessage(p, item, "Crown of the Wither King");
-
-		CustomMobs.updateWitherLordFight(false);
-
-		p.sendMessage(Utils.msg("<gold>You have defeated the Wither Lords.  Congratulations!"));
-		Utils.playGlobalSound(Sound.UI_TOAST_CHALLENGE_COMPLETE);
-		BossHitters.grantWitherLords("skyblock:defeat_wither_lords", p);
 	}
 
 	@Override

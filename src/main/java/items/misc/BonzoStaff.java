@@ -1,5 +1,6 @@
 package items.misc;
 
+import items.Fragged;
 import items.AbilityItem;
 import misc.Plugin;
 import misc.SkyblockId;
@@ -23,20 +24,31 @@ import java.util.List;
 
 public class BonzoStaff implements AbilityItem {
 	private static final int MANA_COST = 1;
+	public static final double SPEED = 1.52552;
+	public static final double FRAGGED_SPEED = 1.6;
+	public static final String ID = "skyblock/combat/bonzo_staff";
+
+	public static double speed(org.bukkit.entity.Entity windCharge) {
+		return windCharge.getScoreboardTags().contains("FraggedBonzo") ? FRAGGED_SPEED : SPEED;
+	}
 
 	public static ItemStack getItem() {
+		return getItem(false);
+	}
+
+	public static ItemStack getItem(boolean fragged) {
 		ItemStack bonzoStaff = new ItemStack(Material.BREEZE_ROD);
 
 		ItemMeta data = bonzoStaff.getItemMeta();
 		data.setMaxStackSize(1);
 		data.setUnbreakable(true);
-		data.displayName(Utils.mm("<blue>Bonzo's Staff"));
+		data.displayName(Utils.mm(Fragged.name("<blue>Bonzo's Staff", fragged)));
 		AttributeModifier attackDamage = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "BonzoModifier"), -1000, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.MAINHAND);
 		data.addAttributeModifier(Attribute.ATTACK_DAMAGE, attackDamage);
 		data.addItemFlags(ItemFlag.HIDE_UNBREAKABLE, ItemFlag.HIDE_ATTRIBUTES);
 
 		List<Component> lore = new ArrayList<>();
-		lore.add(Utils.mm("skyblock/combat/bonzo_staff"));
+		lore.add(Utils.mm(Fragged.id(ID, fragged)));
 		lore.add(Utils.mm(""));
 		lore.addAll(Utils.statLore(data));
 		lore.add(Utils.mm(""));
@@ -63,6 +75,7 @@ public class BonzoStaff implements AbilityItem {
 		Location l = p.getEyeLocation();
 		WindCharge windCharge = (WindCharge) l.getWorld().spawnEntity(l, EntityType.WIND_CHARGE);
 		windCharge.addScoreboardTag("Bonzo");
+		if(Fragged.is(p.getInventory().getItemInMainHand())) windCharge.addScoreboardTag("FraggedBonzo");
 		windCharge.setShooter(p);
 		return true;
 	}

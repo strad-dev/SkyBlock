@@ -17,9 +17,11 @@ entries:
     item: minecraft:gold_nugget
     title: "Costs"
     text:
-      - "Hyperion <dark_aqua>16<gray>, Gyrokinetic Wand <dark_aqua>50<gray>, Ragnarock Axe <dark_aqua>30<gray>, Holy Ice <dark_aqua>20<gray>, Ice Spray Wand <dark_aqua>6<gray>, Tactical Insertion <dark_aqua>10<gray>, both wands <dark_aqua>10<gray>."
+      - "Hyperion <dark_aqua>16<gray>, Gyrokinetic Wand <dark_aqua>50<gray>, Ragnarock Axe <dark_aqua>30<gray>, Holy Ice <dark_aqua>20<gray>, Ice Spray Wand <dark_aqua>6<gray>, Tactical Insertion <dark_aqua>15<gray>, both wands <dark_aqua>10<gray>."
       - ""
-      - "Aspect of the Void and Bonzo's Staff cost <dark_aqua>1<gray>. Terminator and Sword of Bad Health are free."
+      - "Aspect of the Void and Bonzo's Staff cost <dark_aqua>1<gray>. Terminator and Sword of Bad Health cost no Intelligence."
+      - ""
+      - "Fragged: Gyrokinetic Wand <dark_aqua>45<gray>, Ragnarock Axe <dark_aqua>27<gray>, Holy Ice <dark_aqua>18<gray>, Wand of Atonement <dark_aqua>9<gray>."
   - slot: 16
     item: minecraft:recovery_compass
     title: "Cooldowns"

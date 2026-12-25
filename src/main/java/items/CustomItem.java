@@ -42,7 +42,7 @@ public interface CustomItem {
 		}
 
 		static CustomItem get(String id) {
-			return ITEMS.get(id);
+			return ITEMS.get(Fragged.base(id));
 		}
 	}
 

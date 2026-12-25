@@ -3,9 +3,9 @@ entries:
     item: minecraft:wither_skeleton_skull
     title: "How to Get"
     text:
-      - "It can't be crafted. The hard mode Wither King drops it on death, along with the secrets and other Wither Lord loot."
+      - "It can't be crafted. It drops at the end of the hard mode Wither Lords fight."
       - ""
-      - "The drop is guaranteed on every kill."
+      - "The drop is guaranteed on every hard mode kill. Normal mode never drops it."
   - slot: 14
     item: minecraft:golden_helmet
     title: "Stats"

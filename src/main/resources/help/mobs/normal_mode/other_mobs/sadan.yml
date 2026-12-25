@@ -1,30 +1,53 @@
 entries:
-  - slot: 10
+  - slot: 9
     item: minecraft:rotten_flesh
     title: "Summoning"
     text:
-      - "Right-click any Zombie with Giant Zombie Flesh. The item is used up and the Zombie becomes Sadan, which targets you and shows a boss bar."
+      - "Right-click any Zombie with Giant Zombie Flesh. The item is used up and the Zombie becomes Sadan, with a boss bar."
       - ""
       - "Giant Zombie Flesh drops from Zombies, about 0.5%. With Bad Omen the hard mode Sadan appears instead."
-  - slot: 12
-    item: minecraft:shield
-    title: "Stats"
+      - ""
+      - "He talks for 9 seconds, then the army appears."
+  - slot: 11
+    item: minecraft:husk_spawn_egg
+    title: "Terracotta Army"
     locked: true
     text:
-      - "<red>400 HP<gray>, <red>24 attack damage<gray>, six times normal size, fast (0.5 speed). Immune to knockback."
+      - "Sadan is invisible and immune. His bar shows the army's combined HP."
       - ""
-      - "He has negative armor and armor toughness, so defense does not protect him."
-  - slot: 14
-    item: minecraft:diamond_sword
-    title: "Retaliation"
+      - "Spawns around the players within 64 blocks: <yellow>2 Terracotta per player plus 8</yellow> (<red>100 HP</red>, 15 damage) and <yellow>4 Woke Golems</yellow> (<red>150 HP</red>, 25 damage)."
+      - ""
+      - "Kill them all to end the phase."
+  - slot: 13
+    item: minecraft:zombie_head
+    title: "Mutant Giants"
     locked: true
     text:
-      - "Each time you hit him, there is a 25% chance he strikes back with one of these, each for <red>25 damage<gray>:"
+      - "4 Mutant Giants: <red>250 HP</red>, huge, 30 damage, negative armor. Each has one ability, starting 4 seconds apart and repeating every 16 seconds."
       - ""
-      - "Stomp (pushes you into the ground), Laser Eyes, a Sword swing, or boulders falling on your head. Laser Eyes and boulders are the most common."
-  - slot: 16
+      - "<yellow>Jolly Pink Giant:</yellow> a 5 by 5 field of anvils falls on the nearest player."
+      - "<yellow>Diamond Giant:</yellow> a <red>40</red> melee hit on the nearest player."
+      - "<yellow>Bigfoot:</yellow> <red>30</red> magic damage to everyone nearby."
+      - "<yellow>L.A.S.R.:</yellow> a beam on the nearest player, 4 damage every half second for 4 seconds."
+      - ""
+      - "Anvils do not hurt the giants."
+  - slot: 15
+    item: minecraft:netherite_sword
+    title: "Sadan"
+    locked: true
+    text:
+      - "<red>400 HP</red>, huge, 39 damage, fast, negative armor. He rises out of the floor, then fights with all four abilities at once, every 10 seconds."
+      - ""
+      - "<yellow>Jolly Pink:</yellow> 7 by 7 anvils."
+      - "<yellow>Diamond:</yellow> <red>50</red>."
+      - "<yellow>Bigfoot:</yellow> <red>40</red>."
+      - "<yellow>L.A.S.R.:</yellow> 6 damage every 0.25 seconds for 2 seconds."
+  - slot: 17
     item: minecraft:chest
     title: "Drops"
     locked: true
     text:
-      - "5% chance for a Remnant of the Giant's Sword. Looting raises it."
+      - "<yellow>10%:</yellow> Remnant of the Giant's Sword."
+      - "<yellow>10%:</yellow> Necromancer's Brooch."
+      - ""
+      - "Looting raises both."

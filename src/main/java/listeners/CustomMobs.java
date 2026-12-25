@@ -163,43 +163,42 @@ public class CustomMobs implements Listener {
 						Player hardModePlayer = getHardModePlayer(p, e);
 						wither.getAttribute(Attribute.KNOCKBACK_RESISTANCE).setBaseValue(1.0);
 						if(!isWitherLordFightActive) {
-							if(hardModePlayer != null) {
-								hardModePlayer.removePotionEffect(PotionEffectType.BAD_OMEN);
-								Utils.scheduleTask(wither::remove, 1);
-								Utils.scheduleTask(() -> {
-									Wither wither2 = (Wither) wither.getWorld().spawnEntity(wither.getLocation(), EntityType.WITHER);
-									new Maxor().onSpawn(p, wither2);
-								}, 120);
-								isWitherLordFightActive = true;
-								Utils.scheduleTask(() -> {
-									Utils.playGlobalSound(Sound.ENTITY_WITHER_AMBIENT);
-									Bukkit.broadcast(Utils.msg("<gold><bold>﴾ <red><bold>Maxor<gold><bold> ﴿<red><bold>: WELL WELL WELL LOOK WHO'S BACK FOR A REMATCH!"));
-								}, 20);
-								Utils.scheduleTask(() -> {
-									Utils.playGlobalSound(Sound.ENTITY_WITHER_AMBIENT);
-									Bukkit.broadcast(Utils.msg("<gold><bold>﴾ <red><bold>Maxor<gold><bold> ﴿<red><bold>: MY TRICKS ARE MORE SOPHISTICATED THAN EVER; YOU WILL NEVER GET AROUND THEM!"));
-								}, 60);
-								Utils.scheduleTask(() -> {
-									Utils.playGlobalSound(Sound.ENTITY_WITHER_AMBIENT);
-									Bukkit.broadcast(Utils.msg("<gold><bold>﴾ <red><bold>Maxor<gold><bold> ﴿<red><bold>: NOW LET'S HAVE SOME FUN HERE!"));
-								}, 100);
-								Bukkit.getLogger().info("A player has initiated the Wither Lords fight!");
-							} else {
-								name = CustomWither.spawnRandom(wither.getWorld()).onSpawn(p, wither);
-								Utils.setupBoss(wither, p);
-							}
+							boolean hard = hardModePlayer != null;
+							if(hard) hardModePlayer.removePotionEffect(PotionEffectType.BAD_OMEN);
+							Utils.scheduleTask(wither::remove, 1);
+							Utils.scheduleTask(() -> {
+								Wither wither2 = (Wither) wither.getWorld().spawnEntity(wither.getLocation(), EntityType.WITHER);
+								if(hard) wither2.addScoreboardTag("HardMode");
+								new Maxor().onSpawn(p, wither2);
+							}, 120);
+							isWitherLordFightActive = true;
+							Utils.scheduleTask(() -> {
+								Utils.playGlobalSound(Sound.ENTITY_WITHER_AMBIENT);
+								Bukkit.broadcast(Utils.msg("<gold><bold>﴾ <red><bold>Maxor<gold><bold> ﴿<red><bold>: WELL WELL WELL LOOK WHO'S BACK FOR A REMATCH!"));
+							}, 20);
+							Utils.scheduleTask(() -> {
+								Utils.playGlobalSound(Sound.ENTITY_WITHER_AMBIENT);
+								Bukkit.broadcast(Utils.msg("<gold><bold>﴾ <red><bold>Maxor<gold><bold> ﴿<red><bold>: MY TRICKS ARE MORE SOPHISTICATED THAN EVER; YOU WILL NEVER GET AROUND THEM!"));
+							}, 60);
+							Utils.scheduleTask(() -> {
+								Utils.playGlobalSound(Sound.ENTITY_WITHER_AMBIENT);
+								Bukkit.broadcast(Utils.msg("<gold><bold>﴾ <red><bold>Maxor<gold><bold> ﴿<red><bold>: NOW LET'S HAVE SOME FUN HERE!"));
+							}, 100);
+							Bukkit.getLogger().info("A player has initiated the " + (hard ? "Hard Mode " : "") + "Wither Lords fight!");
 						} else {
 							return;
 						}
 					}
 					case EnderDragon dragon -> {
 						Player p = Utils.getNearestPlayer(e.getEntity(), 128);
-						Player hardModePlayer = getHardModePlayer(p, e);
+						boolean first = CustomDragon.isFirstDragon(dragon.getWorld());
+						Player hardModePlayer = first ? null : getHardModePlayer(p, e);
 						dragon.getAttribute(Attribute.KNOCKBACK_RESISTANCE).setBaseValue(1.0);
 						if(hardModePlayer != null) {
 							hardModePlayer.removePotionEffect(PotionEffectType.BAD_OMEN);
 							name = new PrimalDragon().onSpawn(hardModePlayer, dragon);
 						} else {
+							if(first) dragon.addScoreboardTag(CustomDragon.FIRST_TIME);
 							name = CustomDragon.spawnRandom(dragon.getWorld()).onSpawn(p, dragon);
 							Utils.setupBoss(dragon, p);
 						}

@@ -11,7 +11,7 @@ entries:
     title: "Stats"
     locked: true
     text:
-      - "<red>50 HP<gray> and <red>25 attack damage<gray>."
+      - "<red>50 HP<gray> and <red>30 attack damage<gray>."
   - slot: 14
     item: minecraft:anvil
     title: "Anti-damage"
@@ -26,9 +26,15 @@ entries:
     locked: true
     text:
       - "On a weak hit it has a 15% chance to hit you for <red>20 damage<gray>, or otherwise a 25% chance to teleport to you."
+  - slot: 20
+    item: minecraft:piston
+    title: "Launch"
+    locked: true
+    text:
+      - "Every 8 seconds everyone within 16 blocks takes <red>30 magic damage<gray> and is thrown into the air."
   - slot: 22
     item: minecraft:chest
     title: "Drops"
     locked: true
     text:
-      - "5% chance for a Null Blade. Looting raises it."
+      - "15% chance for a Null Blade. Looting raises it."

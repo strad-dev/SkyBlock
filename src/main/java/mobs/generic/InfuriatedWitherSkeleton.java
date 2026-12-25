@@ -39,11 +39,22 @@ public class InfuriatedWitherSkeleton implements CustomMob {
 		witherSkeleton.getAttribute(Attribute.MAX_HEALTH).setBaseValue(100.0);
 		witherSkeleton.setHealth(100.0);
 		Utils.setupBoss(witherSkeleton, p, "InfuriatedSkeleton");
-		witherSkeleton.teleport(p);
+		witherSkeleton.teleport(spawnPoint(p, witherSkeleton.getHeight()));
 		p.sendMessage(Utils.msg("<red><bold>From the ashes of the Wither Skeleton rises its reincarnation: a HIGHLY INFURIATED Wither Skeleton"));
 		Bukkit.getLogger().info(p.getName() + " has summoned the Highly Infuriated Wither Skeleton!.");
 		p.playSound(p.getLocation(), Sound.ENTITY_WITHER_SPAWN, 1.0F, 1.0F);
 		return newName;
+	}
+
+	private static final double SPAWN_REACH = 32;
+
+	private static org.bukkit.Location spawnPoint(Player p, double height) {
+		org.bukkit.util.RayTraceResult hit = p.rayTraceBlocks(SPAWN_REACH);
+		if(hit == null || hit.getHitBlock() == null) return p.getLocation();
+		org.bukkit.Location l = hit.getHitBlock().getLocation().add(0.5, 1, 0.5);
+		l.setY(Utils.getNearestValidBlockYAt(l, height));
+		l.setYaw(p.getLocation().getYaw() + 180);
+		return l;
 	}
 
 	@Override

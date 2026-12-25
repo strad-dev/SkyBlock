@@ -1,0 +1,33 @@
+entries:
+  - slot: 15
+    item: minecraft:crafting_table
+    title: "Crafting Recipe"
+  - slot: 23
+    link: enderman_fragment
+  - slot: 24
+    link: enderman_fragment
+  - slot: 25
+    link: enderman_fragment
+  - slot: 32
+    link: enderman_fragment
+  - slot: 33
+    link: aspect_of_the_void
+  - slot: 34
+    link: enderman_fragment
+  - slot: 41
+    link: enderman_fragment
+  - slot: 42
+    link: enderman_fragment
+  - slot: 43
+    link: enderman_fragment
+  - slot: 20
+    item: minecraft:writable_book
+    title: "Item Stats"
+    stats: true
+  - slot: 19
+    item: minecraft:nether_star
+    title: "What Changes"
+    text:
+      - "Ether Transmission range: 61 to 96 blocks."
+      - ""
+      - "Crafting keeps the item's enchantments."

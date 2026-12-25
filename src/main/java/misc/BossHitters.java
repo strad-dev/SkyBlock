@@ -28,7 +28,7 @@ public final class BossHitters {
 	}
 
 	public static void record(LivingEntity boss, Player player) {
-		if(boss instanceof Wither && boss.getScoreboardTags().contains("HardMode")) {
+		if(boss instanceof Wither && boss.getScoreboardTags().contains("WitherLord")) {
 			WITHER_LORDS.add(player.getUniqueId());
 			return;
 		}

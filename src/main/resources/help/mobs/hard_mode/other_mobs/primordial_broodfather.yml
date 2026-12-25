@@ -11,17 +11,17 @@ entries:
     title: "Stats and Abilities"
     locked: true
     text:
-      - "<red>200 HP</red>, very fast, 16 damage. Hitting it costs you 1 damage every time."
+      - "<red>200 HP</red>, very fast, 25 damage. Hitting it costs you 1 damage every time."
       - ""
-      - "Any hit above 5 damage counts as 5 plus a tenth of the excess, so big hits are wasted. Every hit also teleports it up to 12 blocks."
+      - "Any hit above 5 damage counts as 5 plus a twentieth of the excess, so big hits are wasted. Every hit also teleports it up to 10 blocks."
       - ""
-      - "At 100 HP it sits in webs, immune, for 10 seconds. Everyone within 32 blocks takes 1 damage every half second, 2 if within 3 blocks."
+      - "At 100 HP it sits in webs, immune, for 8 seconds. Everyone within 32 blocks takes 1 damage every half second, 2 if within 3 blocks."
   - slot: 14
     item: minecraft:spider_spawn_egg
     title: "Conjoined Brood"
     locked: true
     text:
-      - "When the Broodfather would die, it is replaced by a Conjoined Brood: <red>500 HP</red>, very fast, 35 damage, no special abilities."
+      - "When the Broodfather would die, it is replaced by a Conjoined Brood: <red>800 HP</red>, very fast, 45 damage, no special abilities."
       - ""
       - "Killing the Conjoined Brood ends the fight."
   - slot: 16
@@ -30,7 +30,8 @@ entries:
     locked: true
     text:
       - "Dropped by the Conjoined Brood:"
-      - "<yellow>25%:</yellow> Tarantula Silk."
-      - "<yellow>10%:</yellow> Bane of Arthropods VII book."
+      - "<green>Guaranteed:</green> 1 Spider Fragment, plus up to 1 more per Looting level."
+      - "<yellow>15%:</yellow> Tarantula Silk."
+      - "<yellow>5%:</yellow> Bane of Arthropods VI book."
       - ""
-      - "Looting raises both."
+      - "Looting raises the chances."

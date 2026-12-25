@@ -3,7 +3,7 @@ entries:
     item: minecraft:crafting_table
     title: "How to Get"
     text:
-      - "Dropped by the Tarantula Broodfather at 5% and the Primordial Broodfather at 25% (base chances, Looting raises them)."
+      - "Dropped by the Tarantula Broodfather and the Primordial Broodfather at a 15% base chance. Looting raises it."
   - slot: 14
     item: minecraft:iron_ingot
     title: "Uses"

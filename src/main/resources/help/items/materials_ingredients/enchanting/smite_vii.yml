@@ -1,19 +1,40 @@
 entries:
-  - slot: 10
+  - slot: 15
+    item: minecraft:crafting_table
+    title: "Crafting Recipe"
+  - slot: 23
+    link: zombie_fragment
+  - slot: 24
+    link: zombie_fragment
+  - slot: 25
+    link: zombie_fragment
+  - slot: 32
+    link: zombie_fragment
+  - slot: 33
+    link: smite_vi
+  - slot: 34
+    link: zombie_fragment
+  - slot: 41
+    link: zombie_fragment
+  - slot: 42
+    link: zombie_fragment
+  - slot: 43
+    link: zombie_fragment
+  - slot: 19
     item: minecraft:rotten_flesh
     title: "How to Get"
     text:
-      - "Dropped by the Atoned Horror, <gold>10%</gold> base chance. Looting raises it."
+      - "Crafted from the VI book surrounded by 8 Zombie Fragments, which the Atoned Horror drops."
       - ""
-      - "There is no recipe and no chest source."
-  - slot: 12
+      - "No boss or chest gives it directly."
+  - slot: 20
     item: minecraft:diamond_sword
     title: "Damage"
     text:
       - "Extra damage against undead, added on top of Sharpness: V = <gold>2.75</gold>, VI = <gold>3.3</gold>, VII = <gold>4</gold>."
       - ""
       - "With Sharpness of the same level the total against undead is 6.25, 7.5 and 9. Vanilla Smite is 2.5 per level."
-  - slot: 14
+  - slot: 21
     item: minecraft:anvil
     title: "Anvil Cost"
     text:

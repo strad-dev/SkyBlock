@@ -64,7 +64,7 @@ public final class DuelKit {
 	}
 
 	static boolean keptClean(ItemStack item) {
-		return misc.Utils.firstLorePlain(item).equals("skyblock/combat/sword_of_bad_health");
+		return items.Fragged.matches(item, items.weapons.SwordOfBadHealth.ID);
 	}
 
 	/** Kit enchants by material type. */
@@ -109,6 +109,8 @@ public final class DuelKit {
 		// Enchanting here leaves stale LORE (the kit Claymore read "Damage: +9" with Sharpness VII), so rebuild,
 		// which regenerates lore from the enchants on the stack.
 		ItemStack refreshed = ItemReloader.refreshItem(item);
-		return refreshed != null ? refreshed : item;
+		if (refreshed == null) refreshed = item;
+		ItemStack fragged = ItemReloader.toFragged(refreshed, null);
+		return fragged != null ? fragged : refreshed;
 	}
 }

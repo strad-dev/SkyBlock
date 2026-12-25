@@ -57,7 +57,8 @@ public final class PvpItemRefresh {
 			for (Enchantment e : saved.getEnchantments().keySet()) base.removeEnchantment(e);
 			base.addUnsafeEnchantments(tmpl.getEnchantments());
 		}
-		ItemStack fresh = ItemReloader.refreshItem(base); // custom item: rebuilt from its getItem()
+		ItemStack fresh = ItemReloader.toFragged(base, null);
+		if (fresh == null) fresh = ItemReloader.refreshItem(base); // custom item: rebuilt from its getItem()
 		if (fresh == null) {
 			if (tmpl == null) return null;                 // vanilla: palette's current version
 			fresh = tmpl.clone();
@@ -82,10 +83,10 @@ public final class PvpItemRefresh {
 		if (k != null) out.putIfAbsent(k, it);
 	}
 
-	/** Template key: custom-item ID (first lore line), else material. Null for an empty slot. */
+	/** Template key: custom-item ID (first lore line, fragged counted as its base), else material. Null for an empty slot. */
 	public static String key(ItemStack it) {
 		if (it == null || it.getType().isAir()) return null;
 		String id = Utils.firstLorePlain(it).trim();
-		return id.startsWith("skyblock/") ? id : "material:" + it.getType().name();
+		return id.startsWith("skyblock/") ? items.Fragged.base(id) : "material:" + it.getType().name();
 	}
 }

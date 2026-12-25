@@ -80,9 +80,16 @@ public final class SkyblockId {
 			// Mineral - none of which is our Gold, Iron, Lapis, Redstone, Emerald or Netherite.
 			Map.entry("skyblock/ingredient/refined_diamond", "REFINED_DIAMOND"),
 
+			Map.entry("skyblock/ingredient/dragon_fragment", "SUPERIOR_DRAGON_FRAGMENT"),
+			Map.entry("skyblock/ingredient/zombie_fragment", "ZOMBIE_CATALYST"),
+			Map.entry("skyblock/ingredient/golem_fragment", "DWARVEN_IRON_HAMMER"),
+			Map.entry("skyblock/ingredient/spider_fragment", "SPIDER_CATALYST"),
+			Map.entry("skyblock/ingredient/necromancer_fragment", "JOLLY_PINK_ROCK"),
+			Map.entry("skyblock/ingredient/enderman_fragment", "NULL_ATOM"),
+			Map.entry("skyblock/ingredient/wither_fragment", "WITHER_CATALYST"),
+
 			// Summons.  Each is the real drop the summon is made of, not the mob it calls up.
 			Map.entry("skyblock/summon/omega_egg", "OMEGA_EGG"),
-			Map.entry("skyblock/summon/superior_remnant", "SUPERIOR_FRAGMENT"),
 			Map.entry("skyblock/summon/spider_relic", "ARACHNE_CRYSTAL"),
 			Map.entry("skyblock/summon/corrupt_pearl", "NULL_SPHERE"),
 			Map.entry("skyblock/summon/atoned_flesh", "REVENANT_FLESH"),
@@ -119,7 +126,7 @@ public final class SkyblockId {
 	/** The real Hypixel id for a lore id, or null if that item has no counterpart. */
 	@Nullable
 	public static String of(String loreId) {
-		return IDS.get(loreId);
+		return IDS.get(items.Fragged.base(loreId));
 	}
 
 	/**

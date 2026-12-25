@@ -3,7 +3,7 @@ entries:
     item: minecraft:dragon_breath
     title: "Summoning"
     text:
-      - "Have the <gold>Bad Omen</gold> effect and right-click an enderman with a Remnant of the Superior Dragon. The effect is consumed."
+      - "Have the <gold>Bad Omen</gold> effect and right-click an enderman with a Corrupted Pearl. The effect is consumed."
       - ""
       - "Without Bad Omen you get the normal Voidgloom Seraph."
   - slot: 12
@@ -11,7 +11,7 @@ entries:
     title: "Stats"
     locked: true
     text:
-      - "<red>1666 HP</red>, fast, 55 damage. Always aggro on you."
+      - "<red>2666 HP</red>, fast, 60 damage. Always aggro on you."
       - ""
       - "When hit, 20% of the time it teleports next to you."
   - slot: 14
@@ -19,17 +19,19 @@ entries:
     title: "Abilities"
     locked: true
     text:
-      - "<yellow>Dissonance:</yellow> every second, everyone within 16 blocks takes <red>30</red> magic damage."
+      - "<yellow>Dissonance:</yellow> every second, everyone within 16 blocks takes <red>35</red> magic damage."
       - ""
-      - "<yellow>Yang Glyph:</yellow> below 1111 HP, every 30 seconds it places a beacon within 16 blocks and slows to a crawl. Mine the beacon within 10 seconds or it explodes for <red>1000</red> damage over 64 blocks."
+      - "<yellow>Yang Glyph:</yellow> below 2000 HP, every 30 seconds it places a beacon within 16 blocks and slows to a crawl. Mine the beacon within 10 seconds or it explodes for <red>1000</red> damage over 64 blocks. Mining takes 3 seconds, 2 with Divan's Pickaxe."
       - ""
-      - "<yellow>Spinning beams:</yellow> at 833 HP it is immune for 12 seconds while rotating beams sweep the area, 4 damage every half second on a hit. Staying more than 24 blocks away does not help, you take the same damage."
+      - "<yellow>Spinning beams:</yellow> at 1777 and 888 HP it is immune for 12 seconds while rotating beams sweep the area, 4 damage every half second on a hit. Once you have hit it, staying more than 24 blocks away does not help, you take the same damage."
   - slot: 16
     item: minecraft:chest
     title: "Drops"
     locked: true
     text:
-      - "<yellow>25%:</yellow> Judgement Core."
-      - "<yellow>50%:</yellow> Null Ovoid."
+      - "<green>Guaranteed:</green> 1 Enderman Fragment, plus up to 1 more per Looting level."
+      - "<yellow>25%:</yellow> Null Ovoid."
+      - "<yellow>25%:</yellow> Tessellated Ender Pearl."
+      - "<yellow>10%:</yellow> Judgement Core."
       - ""
-      - "Looting raises both."
+      - "Looting raises the chances."

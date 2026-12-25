@@ -27,6 +27,8 @@ entries:
       - "Sharpness VII: 2 Sharpness VI books + an Enchantment Upgrader. Power VII and Looting V work the same from Power VI and Looting IV books."
       - ""
       - "Feather Falling V: 2 Feather Falling IV books + a Braided Feather. Efficiency VI: 9 Concentrated Stone."
+      - ""
+      - "Smite VII and Bane of Arthropods VII: the VI book surrounded by 8 Zombie or 8 Spider Fragments."
   - slot: 22
     item: minecraft:enchanting_table
     title: "Enchanting Table"

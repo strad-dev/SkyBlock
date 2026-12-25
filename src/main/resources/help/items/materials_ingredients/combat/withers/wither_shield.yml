@@ -3,9 +3,7 @@ entries:
     item: minecraft:wither_skeleton_skull
     title: "How to Get"
     text:
-      - "Dropped by Goldor. If the 2.5% roll for Goldor's Secrets fails, there is a 7.5% roll for Wither Shield. Hard mode doubles both chances, and Looting raises them."
-      - ""
-      - "The Wither King always drops one."
+      - "Rolled when the Wither Lords fight ends, normal or hard mode, at a <gold>20%</gold> base chance. Looting raises it."
   - slot: 14
     item: minecraft:crafting_table
     title: "Uses"

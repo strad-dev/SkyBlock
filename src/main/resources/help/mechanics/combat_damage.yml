@@ -46,3 +46,8 @@ entries:
       - "<yellow>/stats<gray> (or /eq) opens a menu with your damage, defense and fall figures. Click an item for a breakdown of where each number comes from."
       - ""
       - "Right-click Offensive Stats to show crit damage."
+  - slot: 25
+    item: minecraft:wither_rose
+    title: "Wither Effect"
+    text:
+      - "A Wither Skeleton only applies Wither with a direct melee hit, and a Wither only with a direct skull hit. Explosions and other boss attacks do not."

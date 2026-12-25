@@ -81,7 +81,7 @@ public class ArrowMechanicsHandler implements Listener {
 					Vector direction = p.getLocation().toVector().subtract(windCharge.getLocation().toVector()).normalize();
 					direction.setY(0);
 					direction.normalize();
-					direction.multiply(1.52552);
+					direction.multiply(items.misc.BonzoStaff.speed(windCharge));
 					direction.setY(0.5);
 
 					if(!Double.isFinite(direction.getX())) {

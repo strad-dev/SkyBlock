@@ -1,0 +1,34 @@
+entries:
+  - slot: 15
+    item: minecraft:crafting_table
+    title: "Crafting Recipe"
+  - slot: 23
+    link: necromancer_fragment
+  - slot: 24
+    link: necromancer_fragment
+  - slot: 25
+    link: necromancer_fragment
+  - slot: 32
+    link: necromancer_fragment
+  - slot: 33
+    link: dark_claymore
+  - slot: 34
+    link: necromancer_fragment
+  - slot: 41
+    link: necromancer_fragment
+  - slot: 42
+    link: necromancer_fragment
+  - slot: 43
+    link: necromancer_fragment
+  - slot: 20
+    item: minecraft:writable_book
+    title: "Item Stats"
+    stats: true
+  - slot: 19
+    item: minecraft:nether_star
+    title: "What Changes"
+    text:
+      - "Damage 9 to 9.5."
+      - "Extra reach: 2 to 2.1 blocks."
+      - ""
+      - "Crafting keeps the item's enchantments."

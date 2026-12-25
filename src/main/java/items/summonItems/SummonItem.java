@@ -25,10 +25,9 @@ public interface SummonItem {
 			SUMMONS.put("skyblock/summon/atoned_flesh", new SummonMapping("RevenantHorror", "AtonedHorror", Zombie.class));
 			SUMMONS.put("skyblock/summon/spider_relic", new SummonMapping("TarantulaBroodfather", "PrimordialBroodfather", Spider.class));
 			SUMMONS.put("skyblock/summon/omega_egg", new SummonMapping("Chickzilla", "EnragedChickzilla", Chicken.class));
-			SUMMONS.put("skyblock/summon/corrupt_pearl", new SummonMapping("Zealot", "ZealotBrusier", Enderman.class));
+			SUMMONS.put("skyblock/summon/corrupt_pearl", new SummonMapping("VoidgloomSeraph", "VoidcrazedSeraph", Enderman.class));
 			SUMMONS.put("skyblock/summon/antimatter", new SummonMapping("meloGnorI", "ObfuscatedmeloGnorI", IronGolem.class));
 			SUMMONS.put("skyblock/summon/giant_flesh", new SummonMapping("Sadan", "TheGiantOne", Zombie.class));
-			SUMMONS.put("skyblock/summon/superior_remnant", new SummonMapping("VoidgloomSeraph", "VoidcrazedSeraph", Enderman.class));
 
 			// Wither Skeleton doesn't change between modes
 			SUMMONS.put("skyblock/summon/wither_skeleton_spawn_egg", new SummonMapping("InfuriatedSkeleton", WitherSkeleton.class));
@@ -46,7 +45,7 @@ public interface SummonItem {
 			// Use the MobRegistry to get the singleton instance
 			// Since we're using specific keys, we always pass false for hardMode parameter
 			// (the hard mode distinction is already in the key itself)
-			return CustomMob.MobRegistry.get(mobKey, false);
+			return CustomMob.MobRegistry.get(mobKey);
 		}
 	}
 

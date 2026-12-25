@@ -1,5 +1,6 @@
 package items.armor;
 
+import items.Fragged;
 import misc.Plugin;
 import misc.SkyblockId;
 import misc.Utils;
@@ -27,21 +28,25 @@ public class NecronElytra implements Armor {
 	}
 
 	public static ItemStack getItem(boolean chestplate) {
+		return getItem(chestplate, false);
+	}
+
+	public static ItemStack getItem(boolean chestplate, boolean fragged) {
 		ItemStack necronElytra = new ItemStack(chestplate ? CHESTPLATE_FORM : ELYTRA_FORM);
 
 		ItemMeta data = necronElytra.getItemMeta();
 		data.setUnbreakable(true);
-		data.displayName(Utils.mm(chestplate ? "<light_purple>Necron's Chestplate" : "<light_purple>Necron's Elytra"));
-		AttributeModifier damage = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "necronElytraDamage"), 1, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.CHEST);
-		AttributeModifier armor = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "necronElytraArmor"), 8, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.CHEST);
-		AttributeModifier antiKB = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "necronElytraAntiKB"), 0.1, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.CHEST);
+		data.displayName(Utils.mm(Fragged.name(chestplate ? "<light_purple>Necron's Chestplate" : "<light_purple>Necron's Elytra", fragged)));
+		AttributeModifier damage = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "necronElytraDamage"), 1 + (fragged ? Armor.FRAGGED_DAMAGE : 0), AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.CHEST);
+		AttributeModifier armor = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "necronElytraArmor"), 8 + (fragged ? Armor.FRAGGED_ARMOR : 0), AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.CHEST);
+		AttributeModifier antiKB = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "necronElytraAntiKB"), 0.1 + (fragged ? Armor.FRAGGED_KNOCKBACK_RESISTANCE : 0), AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.CHEST);
 		data.addAttributeModifier(Attribute.ATTACK_DAMAGE, damage);
 		data.addAttributeModifier(Attribute.ARMOR, armor);
 		data.addAttributeModifier(Attribute.KNOCKBACK_RESISTANCE, antiKB);
 		data.addItemFlags(ItemFlag.HIDE_UNBREAKABLE, ItemFlag.HIDE_ATTRIBUTES);
 
 		List<Component> lore = new ArrayList<>();
-		lore.add(Utils.mm(ID));
+		lore.add(Utils.mm(Fragged.id(ID, fragged)));
 		lore.add(Utils.mm(""));
 		lore.addAll(Utils.statLore(data));
 		lore.add(Utils.mm(""));

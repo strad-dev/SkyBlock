@@ -62,7 +62,7 @@ public class CustomMining implements Listener {
 		Defuse current = defusing.get(id);
 		if(current != null && b.equals(current.block())) return; // already breaking this beacon
 		cancelBeacon(id);
-		int total = isDivanPickaxe(p.getInventory().getItemInMainHand()) ? 40 : 60; // 2s Divan's (33% faster), 3s otherwise
+		int total = (int) Math.round((isDivanPickaxe(p.getInventory().getItemInMainHand()) ? 40 : 60) * VoidcrazedSeraph.defuseMultiplier(b)); // 2s Divan's (33% faster), 3s otherwise; halved on normal
 		int crackId = -1 - p.getEntityId();
 		BukkitTask task = new BukkitRunnable() {
 			int ticks = 0;
@@ -106,7 +106,7 @@ public class CustomMining implements Listener {
 	}
 
 	private static boolean isDivanPickaxe(ItemStack item) {
-		return Utils.firstLorePlain(item).equals("skyblock/combat/divan_pickaxe");
+		return items.Fragged.matches(item, items.misc.DivanPickaxe.ID);
 	}
 
 	@EventHandler

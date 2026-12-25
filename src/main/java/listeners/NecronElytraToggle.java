@@ -18,7 +18,7 @@ public class NecronElytraToggle implements Listener {
 		if(!(e.getClickedInventory() instanceof PlayerInventory)) return;
 		if(!e.getCursor().getType().isAir()) return;
 		ItemStack item = e.getCurrentItem();
-		if(item == null || !Utils.firstLorePlain(item).equals(NecronElytra.ID)) return;
+		if(item == null || !items.Fragged.matches(item, NecronElytra.ID)) return;
 		e.setCancelled(true);
 		ItemStack swapped = item.withType(NecronElytra.isChestplate(item) ? NecronElytra.ELYTRA_FORM : NecronElytra.CHESTPLATE_FORM);
 		ItemStack rebuilt = ItemReloader.refreshItem(swapped, p);

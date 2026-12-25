@@ -19,18 +19,23 @@ entries:
     text:
       - "Rare drops announce themselves to you in chat, coloured by rarity. Chances on this page are the base chance before Looting."
       - ""
-      - "Wither Lords drop their Secrets at 2.5% and their ingredient at 7.5%. Hard mode doubles both."
+      - "Each Wither Lord drops a Nether Star, more with Looting. When the fight ends, the Hyperion ingredients roll at 20% each and the Secrets at 10% each."
   - slot: 16
     item: minecraft:zombie_spawn_egg
     title: "Summon Item Drops"
     text:
       - "Zombie: Atoned Flesh <gold>1%<gray>, Giant Zombie Flesh <gold>0.5%<gray>. Spider: Spider Relic <gold>3%<gray>. Chicken: Omega Egg <gold>2%<gray>. Iron Golem: Antimatter <gold>2%<gray>. Wither Skeleton: Highly Infuriated egg <gold>3%<gray>."
       - ""
-      - "Enderman: Corrupted Pearl <gold>3%<gray>, or <gold>0.5%<gray> in the End. Any dragon: Remnant of the Superior Dragon <gold>2%<gray>, always from the Superior Dragon."
+      - "Enderman: Corrupted Pearl <gold>3%<gray>, or <gold>0.5%<gray> in the End. Any dragon: Corrupted Pearl <gold>2%<gray>, always from the Superior Dragon."
   - slot: 22
     item: minecraft:ender_pearl
     title: "Boss Ingredients"
     text:
-      - "Dragons and mobs like Endermen, Spiders, Warden and Iron Golems also drop crafting ingredients such as Judgement Cores, Null Ovoids, Tarantula Silk and Warden Hearts. Check each item or mob page for its chance."
+      - "Bosses and the Warden drop crafting ingredients such as Judgement Cores, Null Ovoids, Tarantula Silk and Warden Hearts. Check each item or mob page for its chance."
       - ""
       - "Killing a boss for the first time grants its advancement to everyone who hit it."
+  - slot: 24
+    item: minecraft:quartz
+    title: "Fragments"
+    text:
+      - "Hard mode bosses drop 1 fragment, plus up to 1 more per Looting level. The hard Wither Lords drop twice that."

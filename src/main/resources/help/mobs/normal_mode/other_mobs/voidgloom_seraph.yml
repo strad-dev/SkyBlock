@@ -1,28 +1,36 @@
 entries:
   - slot: 10
-    item: minecraft:dragon_egg
+    item: minecraft:ender_eye
     title: "Summoning"
     text:
-      - "Right-click any Enderman with a Remnant of the Superior Dragon. The item is used up and the Enderman becomes the Voidgloom Seraph, which targets you."
+      - "Right-click any Enderman with a Corrupted Pearl. The item is used up and the Enderman becomes the Voidgloom Seraph, which targets you."
       - ""
-      - "The Remnant always drops from the Superior Dragon, and has a 2% chance from other dragons. With Bad Omen the Voidcrazed Seraph appears instead."
+      - "With Bad Omen the Voidcrazed Seraph appears instead."
   - slot: 12
     item: minecraft:shield
     title: "Stats"
     locked: true
     text:
-      - "<red>250 HP<gray>, <red>25 attack damage<gray>, fast (0.4 speed)."
+      - "<red>666 HP<gray>, <red>30 attack damage<gray>, fast (0.35 speed)."
+      - ""
+      - "When hit, 20% of the time it teleports next to you."
   - slot: 14
-    item: minecraft:ender_eye
-    title: "Dissonance"
+    item: minecraft:beacon
+    title: "Abilities"
     locked: true
     text:
-      - "Every second it hurts each player within 16 blocks for <red>15 magic damage<gray>, so staying away only helps at range."
+      - "<yellow>Dissonance:</yellow> every second, everyone within 16 blocks takes <red>18</red> magic damage."
       - ""
-      - "When hit it has a 10% chance to teleport next to its attacker."
+      - "<yellow>Yang Glyph:</yellow> below 444 HP, every 30 seconds it places a beacon within 16 blocks and slows to a crawl. Mine the beacon within 10 seconds or it explodes for <red>1000</red> damage over 64 blocks. Mining takes 1.5 seconds, 1 with Divan's Pickaxe."
+      - ""
+      - "<yellow>Spinning beams:</yellow> at 333 HP it is immune for 8 seconds while rotating beams sweep the area, 2 damage every half second on a hit. Once you have hit it, staying more than 24 blocks away does not help, you take the same damage."
   - slot: 16
     item: minecraft:chest
     title: "Drops"
     locked: true
     text:
-      - "5% chance for a Judgement Core, 10% for a Null Ovoid. Looting raises both."
+      - "<yellow>25%:</yellow> Null Ovoid."
+      - "<yellow>25%:</yellow> Tessellated Ender Pearl."
+      - "<yellow>10%:</yellow> Judgement Core."
+      - ""
+      - "Looting raises them."

@@ -429,9 +429,11 @@ public class ItemReloader implements Listener {
 
 		// Weapons take the WHOLE enchantment map. This used to pick one of Smite/Bane/Sharpness, so a sword with
 		// two showed one and the other vanished from the lore.
-		ItemStack newItem = switch(key) {
-			case "skyblock/combat/aspect_of_the_void" -> AOTV.getItem();
-			case "skyblock/combat/scylla" -> Scylla.getItem(item.getEnchantments(), p);
+		boolean fragged = items.Fragged.is(key);
+		items.ingredients.Fragment fragment = items.ingredients.Fragment.of(key);
+		ItemStack newItem = fragment != null ? fragment.getItem() : switch(items.Fragged.base(key)) {
+			case "skyblock/combat/aspect_of_the_void" -> AOTV.getItem(fragged);
+			case "skyblock/combat/scylla" -> Scylla.getItem(item.getEnchantments(), p, fragged);
 			// Both Manhunt items carry state getItem() would lose: the Hyperion its rung (material), the compass its
 			// target and the needle's last position.
 			case "skyblock/manhunt/hyperion" -> {
@@ -441,26 +443,26 @@ public class ItemReloader implements Listener {
 			}
 			case "skyblock/manhunt/compass" -> ManhuntCompass.refresh(item);
 			case SavingGrace.ID -> SavingGrace.getItem();
-			case "skyblock/combat/terminator" -> Terminator.getItem(item.getEnchantments());
-			case "skyblock/combat/ice_spray_wand" -> IceSpray.getItem();
+			case "skyblock/combat/terminator" -> Terminator.getItem(item.getEnchantments(), fragged);
+			case "skyblock/combat/ice_spray_wand" -> IceSpray.getItem(fragged);
 			case "skyblock/combat/wand_of_restoration" -> WandOfRestoration.getItem();
-			case "skyblock/combat/wand_of_atonement" -> WandOfAtonement.getItem();
-			case "skyblock/combat/divan_pickaxe" -> DivanPickaxe.getItem();
-			case "skyblock/combat/holy_ice" -> HolyIce.getItem();
-			case "skyblock/combat/bonzo_staff" -> BonzoStaff.getItem();
-			case "skyblock/combat/tactical_insertion" -> TacticalInsertion.getItem();
-			case "skyblock/combat/gyro" -> GyrokineticWand.getItem();
-			case "skyblock/combat/dark_claymore" -> Claymore.getItem(item.getEnchantments());
+			case "skyblock/combat/wand_of_atonement" -> WandOfAtonement.getItem(fragged);
+			case "skyblock/combat/divan_pickaxe" -> DivanPickaxe.getItem(fragged);
+			case "skyblock/combat/holy_ice" -> HolyIce.getItem(fragged);
+			case "skyblock/combat/bonzo_staff" -> BonzoStaff.getItem(fragged);
+			case "skyblock/combat/tactical_insertion" -> TacticalInsertion.getItem(fragged, p);
+			case "skyblock/combat/gyro" -> GyrokineticWand.getItem(fragged);
+			case "skyblock/combat/dark_claymore" -> Claymore.getItem(item.getEnchantments(), fragged);
 			// Was missing here, so a saved Sword of Bad Health's lore never matched its enchantments.
-			case "skyblock/combat/sword_of_bad_health" -> SwordOfBadHealth.getItem(item.getEnchantments());
-			case "skyblock/combat/ragnarock_axe" -> RagnarockAxe.getItem(item.getEnchantments());
-			case "skyblock/combat/warden_helmet" -> WardenHelmet.getItem();
-			case "skyblock/combat/wither_king_crown" -> WitherKingCrown.getItem();
-			case NecronElytra.ID -> NecronElytra.getItem(NecronElytra.isChestplate(item));
-			case "skyblock/combat/primal_chestplate" -> PrimalDragonChestplate.getItem();
-			case "skyblock/combat/goldor_pants" -> GoldorLeggings.getItem();
-			case "skyblock/combat/necromancer_pants" -> NecromancerLordLeggings.getItem();
-			case "skyblock/combat/maxor_boots" -> MaxorBoots.getItem();
+			case "skyblock/combat/sword_of_bad_health" -> SwordOfBadHealth.getItem(item.getEnchantments(), fragged);
+			case "skyblock/combat/ragnarock_axe" -> RagnarockAxe.getItem(item.getEnchantments(), fragged);
+			case "skyblock/combat/warden_helmet" -> WardenHelmet.getItem(fragged);
+			case "skyblock/combat/wither_king_crown" -> WitherKingCrown.getItem(fragged);
+			case NecronElytra.ID -> NecronElytra.getItem(NecronElytra.isChestplate(item), fragged);
+			case "skyblock/combat/primal_chestplate" -> PrimalDragonChestplate.getItem(fragged);
+			case "skyblock/combat/goldor_pants" -> GoldorLeggings.getItem(fragged);
+			case "skyblock/combat/necromancer_pants" -> NecromancerLordLeggings.getItem(fragged);
+			case "skyblock/combat/maxor_boots" -> MaxorBoots.getItem(fragged);
 			case "skyblock/ingredient/shadow_warp" -> ShadowWarp.getItem();
 			case "skyblock/ingredient/implosion" -> Implosion.getItem();
 			case "skyblock/ingredient/wither_shield" -> WitherShield.getItem();
@@ -490,8 +492,7 @@ public class ItemReloader implements Listener {
 			case "skyblock/ingredient/refined_netherite" -> RefinedNetherite.getItem();
 			case "skyblock/ingredient/refined_redstone" -> RefinedRedstone.getItem();
 			case "skyblock/ingredient/enchantment_upgrader" -> EnchantmentUpgrader.getItem();
-			case "skyblock/summon/superior_remnant" -> SuperiorRemnant.getItem();
-			case "skyblock/summon/corrupt_pearl" -> CorruptPearl.getItem();
+			case "skyblock/summon/superior_remnant", "skyblock/summon/corrupt_pearl" -> CorruptPearl.getItem();
 			case "skyblock/summon/antimatter" -> Antimatter.getItem();
 			case "skyblock/summon/omega_egg" -> OmegaEgg.getItem();
 			case "skyblock/summon/spider_relic" -> SpiderRelic.getItem();
@@ -512,6 +513,18 @@ public class ItemReloader implements Listener {
 		keepTrim(item, newItem);
 		Utils.enchantsBelowStats(newItem);
 		return newItem;
+	}
+
+	public static ItemStack toFragged(ItemStack item, Player p) {
+		if(item == null || item.isEmpty()) return null;
+		String id = Utils.firstLorePlain(item);
+		if(items.Fragged.is(id) || !items.Fragged.fraggable(id)) return null;
+		ItemStack copy = item.clone();
+		io.papermc.paper.datacomponent.item.ItemLore lore = copy.getData(io.papermc.paper.datacomponent.DataComponentTypes.LORE);
+		java.util.List<net.kyori.adventure.text.Component> lines = new java.util.ArrayList<>(lore.lines());
+		lines.set(0, Utils.mm(items.Fragged.id(id, true)));
+		copy.setData(io.papermc.paper.datacomponent.DataComponentTypes.LORE, io.papermc.paper.datacomponent.item.ItemLore.lore(lines));
+		return refreshItem(copy, p);
 	}
 
 	private static void keepTrim(ItemStack old, ItemStack fresh) {

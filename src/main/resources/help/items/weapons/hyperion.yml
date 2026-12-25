@@ -37,6 +37,6 @@ entries:
     item: minecraft:shield
     title: "Wither Shield"
     text:
-      - "Each cast also gives 10 HP of absorption for 5 seconds and 10% less damage taken."
+      - "Each cast also gives 9 HP of absorption for 5 seconds and 10% less damage taken."
       - ""
       - "When it ends, half of the absorption you still have is turned into health. Casting again while the shield is up does not refresh it."

@@ -15,6 +15,24 @@ import org.bukkit.entity.*;
 import java.time.Duration;
 
 public class meloGnorI implements CustomMob {
+	public static final int THROW_RADIUS = 16;
+	public static final double THROW_DAMAGE = 30;
+	public static final double THROW_UP = 0.5;
+	public static final long THROW_TICKS = 160;
+
+	public static void launch(IronGolem ironGolem, int radius, double damage, double up, double out, long interval) {
+		if(ironGolem.isDead() || !ironGolem.isValid()) return;
+		Utils.applyToAllNearbyPlayers(ironGolem, radius, p -> {
+			CustomDamage.customMobs(p, ironGolem, damage, DamageType.PLAYER_MAGIC);
+			org.bukkit.util.Vector away = p.getLocation().toVector().subtract(ironGolem.getLocation().toVector()).setY(0);
+			if(away.lengthSquared() > 1.0E-7) away.normalize().multiply(out);
+			else away.zero();
+			p.setVelocity(away.setY(up));
+		});
+		ironGolem.getWorld().playSound(ironGolem.getLocation(), Sound.BLOCK_ANVIL_PLACE, 2.0F, 0.5F);
+		Utils.scheduleTask(() -> launch(ironGolem, radius, damage, up, out, interval), interval);
+	}
+
 	@Override
 	public String onSpawn(Player p, Mob e) {
 		e.setCanPickupItems(false);
@@ -29,7 +47,8 @@ public class meloGnorI implements CustomMob {
 		ironGolem.getAttribute(Attribute.MAX_HEALTH).setBaseValue(50.0);
 		Utils.setupBoss(ironGolem, p, "meloGnorI");
 		ironGolem.setHealth(50.0);
-		ironGolem.getAttribute(Attribute.ATTACK_DAMAGE).setBaseValue(25.0);
+		ironGolem.getAttribute(Attribute.ATTACK_DAMAGE).setBaseValue(30.0);
+		Utils.scheduleTask(() -> launch(ironGolem, THROW_RADIUS, THROW_DAMAGE, THROW_UP, 0, THROW_TICKS), THROW_TICKS);
 		p.sendMessage(Utils.msg("<red><bold>The Antimatter has done strange things to this Iron Golem..."));
 		Bukkit.getLogger().info(p.getName() + " has summoned the meloG norI.");
 		p.playSound(p.getLocation(), Sound.ENTITY_WITHER_SPAWN, 1.0F, 1.0F);

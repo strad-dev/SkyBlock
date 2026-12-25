@@ -1,18 +1,15 @@
 package mobs.hardmode.withers;
 
+import listeners.CustomDamage;
 import listeners.CustomMobs;
 import listeners.DamageType;
 import misc.DamageData;
 import misc.Utils;
-import mobs.CustomMob;
 import mobs.withers.CustomWither;
 import net.kyori.adventure.title.Title;
-import net.minecraft.world.entity.boss.wither.WitherBoss;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Sound;
-import org.bukkit.attribute.Attribute;
-import org.bukkit.craftbukkit.entity.CraftWither;
 import org.bukkit.entity.*;
 import org.bukkit.util.Vector;
 
@@ -20,22 +17,36 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
-import listeners.CustomDamage;
 import static misc.Utils.teleport;
 
 public class Storm implements CustomWither {
 	private static final String name = "<gold><bold>﴾ <red><bold>Storm<gold><bold> ﴿";
+	public static final double HEALTH = 300;
+	public static final double HARD_HEALTH = 1800;
+	public static final double SURVIVAL_2_HEALTH = 900;
 	public static final double LIGHTNING_DAMAGE = 6;
+	public static final double HARD_LIGHTNING_DAMAGE = 10;
+	public static final double SKULL_DAMAGE = 12;
+	public static final double HARD_SURVIVAL_1_SKULL_DAMAGE = 15;
+	public static final double HARD_SURVIVAL_2_SKULL_DAMAGE = 20;
+	public static final double EXPLOSION_DAMAGE = 100;
+	public static final double HARD_EXPLOSION_DAMAGE = 350;
+	public static final double HARD_SURVIVAL_2_EXPLOSION_DAMAGE = 500;
+	private static final int SURVIVAL_TICKS = 300;
+	private static final int HARD_SURVIVAL_TICKS = 400;
+
+	private static double lightningDamage(Entity wither) {
+		return WitherLords.hard(wither) ? HARD_LIGHTNING_DAMAGE : LIGHTNING_DAMAGE;
+	}
 
 	@Override
 	public String onSpawn(Player p, Mob e) {
 		e.setCanPickupItems(false);
-		Wither wither;
-		if(e instanceof Wither) {
-			wither = (Wither) e;
-		} else {
+		if(!(e instanceof Wither wither)) {
 			throw new IllegalStateException("Uh oh!  Wrong mob type!");
 		}
+		boolean hard = WitherLords.hard(wither);
+		int survival = hard ? HARD_SURVIVAL_TICKS : SURVIVAL_TICKS;
 
 		//noinspection DuplicatedCode
 		List<EntityType> immune = new ArrayList<>();
@@ -43,23 +54,21 @@ public class Storm implements CustomWither {
 		Utils.spawnTNT(wither, wither.getLocation(), 0, 32, 50, immune);
 		Utils.playGlobalSound(Sound.ENTITY_WITHER_SPAWN);
 
-		wither.getAttribute(Attribute.MAX_HEALTH).setBaseValue(1000.0);
-		wither.setHealth(1000.0);
+		WitherLords.setup(wither, "Storm", hard ? HARD_HEALTH : HEALTH, name);
 		wither.setAI(false);
-		wither.addScoreboardTag("Storm");
-		wither.addScoreboardTag("HardMode");
-		wither.addScoreboardTag("SkyblockBoss");
 		wither.addScoreboardTag("Invulnerable");
 		wither.addScoreboardTag("Survival1");
-		wither.addScoreboardTag("Survival2Trigger");
-		wither.setPersistent(true);
-		wither.setPersistenceRequired(true);
-		Utils.changeName(wither, name);
+		if(hard) wither.addScoreboardTag("Survival2Trigger");
 
-		spawnGuards(wither);
-		spawnLightning(wither);
-		for(int i = 0; i < 400; i += 10) {
-			spamSkulls(wither, Utils.getNearestPlayer(wither), i);
+		if(hard) {
+			spawnGuards(wither);
+			spawnLightning(wither);
+		} else {
+			survivalGuards(wither, survival);
+			survivalLightning(wither, survival);
+		}
+		for(int i = 0; i < survival; i += hard ? 10 : 15) {
+			spamSkulls(wither, i);
 		}
 		Utils.scheduleTask(() -> {
 			Utils.playGlobalSound(Sound.ENTITY_WITHER_AMBIENT);
@@ -68,21 +77,36 @@ public class Storm implements CustomWither {
 		Utils.scheduleTask(() -> {
 			Utils.playGlobalSound(Sound.ENTITY_WITHER_AMBIENT);
 			Bukkit.broadcast(Utils.msg(name + "<red><bold>: When I'm not making lightning, I love creating explosions!"));
-		}, 280);
-		Utils.scheduleTask(() -> Bukkit.getOnlinePlayers().forEach(p2 -> p2.showTitle(Title.title(Utils.msg("<red><bold>5"), Utils.msg("<yellow><bold>BOOM!"), Title.Times.times(Duration.ZERO, Duration.ofMillis(21L * 50L), Duration.ZERO)))), 300);
-		Utils.scheduleTask(() -> Bukkit.getOnlinePlayers().forEach(p2 -> p2.showTitle(Title.title(Utils.msg("<red><bold>4"), Utils.msg("<yellow><bold>BOOM!"), Title.Times.times(Duration.ZERO, Duration.ofMillis(21L * 50L), Duration.ZERO)))), 320);
-		Utils.scheduleTask(() -> Bukkit.getOnlinePlayers().forEach(p2 -> p2.showTitle(Title.title(Utils.msg("<red><bold>3"), Utils.msg("<yellow><bold>BOOM!"), Title.Times.times(Duration.ZERO, Duration.ofMillis(21L * 50L), Duration.ZERO)))), 340);
-		Utils.scheduleTask(() -> Bukkit.getOnlinePlayers().forEach(p2 -> p2.showTitle(Title.title(Utils.msg("<red><bold>2"), Utils.msg("<yellow><bold>BOOM!"), Title.Times.times(Duration.ZERO, Duration.ofMillis(21L * 50L), Duration.ZERO)))), 360);
-		Utils.scheduleTask(() -> Bukkit.getOnlinePlayers().forEach(p2 -> p2.showTitle(Title.title(Utils.msg("<red><bold>1"), Utils.msg("<yellow><bold>BOOM!"), Title.Times.times(Duration.ZERO, Duration.ofMillis(21L * 50L), Duration.ZERO)))), 380);
+		}, survival - 120);
+		for(int count = 5; count >= 1; count--) {
+			int finalCount = count;
+			Utils.scheduleTask(() -> Bukkit.getOnlinePlayers().forEach(p2 -> p2.showTitle(Title.title(Utils.msg("<red><bold>" + finalCount), Utils.msg("<yellow><bold>BOOM!"), Title.Times.times(Duration.ZERO, Duration.ofMillis(21L * 50L), Duration.ZERO)))), survival - count * 20L);
+		}
 		Utils.scheduleTask(() -> {
 			Bukkit.getOnlinePlayers().forEach(p2 -> p2.showTitle(Title.title(Utils.msg("<red><bold>BOOM!"), Utils.msg(""), Title.Times.times(Duration.ZERO, Duration.ofMillis(21L * 50L), Duration.ZERO))));
-			Utils.spawnTNT(wither, wither.getLocation(), 0, 64, 200, immune);
+			Utils.spawnTNT(wither, wither.getLocation(), 0, 64, hard ? HARD_EXPLOSION_DAMAGE : EXPLOSION_DAMAGE, immune);
 			wither.removeScoreboardTag("Survival1");
 			wither.removeScoreboardTag("Invulnerable");
 			wither.setAI(true);
-		}, 400);
+			if(!hard) {
+				spawnGuards(wither);
+				spawnLightning(wither);
+			}
+		}, survival);
 
 		return name;
+	}
+
+	private void survivalGuards(Wither wither, int ticksLeft) {
+		if(ticksLeft <= 0 || wither.isDead() || wither.getScoreboardTags().contains("Dead")) return;
+		Utils.spawnGuards(wither, 1);
+		Utils.scheduleTask(() -> survivalGuards(wither, ticksLeft - 60), 60);
+	}
+
+	private void survivalLightning(Wither wither, int ticksLeft) {
+		if(ticksLeft <= 0 || wither.isDead() || wither.getScoreboardTags().contains("Dead")) return;
+		CustomMobs.spawnLightning(wither, 24, LIGHTNING_DAMAGE);
+		Utils.scheduleTask(() -> survivalLightning(wither, ticksLeft - 75), 75);
 	}
 
 	private void spawnGuards(Wither wither) {
@@ -112,10 +136,10 @@ public class Storm implements CustomWither {
 	private void spawnLightning(Wither wither) {
 		if(!wither.isDead() && !wither.getScoreboardTags().contains("Survival2") && !wither.getScoreboardTags().contains("Dead")) {
 			if(wither.getScoreboardTags().contains("Survival1")) {
-				CustomMobs.spawnLightning(wither, 24, LIGHTNING_DAMAGE);
+				CustomMobs.spawnLightning(wither, 24, lightningDamage(wither));
 				Utils.scheduleTask(() -> spawnLightning(wither), 65);
 			} else {
-				CustomMobs.spawnLightning(wither, 16, LIGHTNING_DAMAGE);
+				CustomMobs.spawnLightning(wither, 16, lightningDamage(wither));
 				Utils.scheduleTask(() -> spawnLightning(wither), 200);
 			}
 		}
@@ -124,10 +148,10 @@ public class Storm implements CustomWither {
 	private void spawnMoreLightning(Wither wither) {
 		if(!wither.isDead() && !wither.getScoreboardTags().contains("Dead")) {
 			if(wither.getScoreboardTags().contains("Survival2")) {
-				CustomMobs.spawnLightning(wither, 32, LIGHTNING_DAMAGE);
+				CustomMobs.spawnLightning(wither, 32, lightningDamage(wither));
 				Utils.scheduleTask(() -> spawnMoreLightning(wither), 40);
 			} else {
-				CustomMobs.spawnLightning(wither, 16, LIGHTNING_DAMAGE);
+				CustomMobs.spawnLightning(wither, 16, lightningDamage(wither));
 				Utils.scheduleTask(() -> spawnMoreLightning(wither), 200);
 			}
 		}
@@ -147,9 +171,10 @@ public class Storm implements CustomWither {
 		skull.setVelocity(d.clone().multiply(SKULL_SPEED));
 	}
 
-	private void spamSkulls(Wither wither, Player p, int i) {
+	private void spamSkulls(Wither wither, int i) {
 		Utils.scheduleTask(() -> {
 			if(!wither.isDead()) {
+				Player p = Utils.getNearestPlayer(wither);
 				Vector directionMain;
 				Vector directionLeft;
 				Vector directionRight;
@@ -190,9 +215,9 @@ public class Storm implements CustomWither {
 				damagee.getWorld().playSound(damagee, Sound.BLOCK_ANVIL_PLACE, 0.5F, 0.5F);
 			}
 			return false;
-		} else if(damagee.getScoreboardTags().contains("Survival2Trigger") && hp - landed < 500) {
+		} else if(damagee.getScoreboardTags().contains("Survival2Trigger") && hp - landed < SURVIVAL_2_HEALTH) {
 			data.feedbackOnly = true;
-			damagee.setHealth(500.0);
+			damagee.setHealth(SURVIVAL_2_HEALTH);
 			Utils.changeName(damagee);
 			damagee.setAI(false);
 			damagee.removeScoreboardTag("Survival2Trigger");
@@ -206,7 +231,7 @@ public class Storm implements CustomWither {
 			spawnMoreGuards((Wither) damagee);
 			spawnMoreLightning((Wither) damagee);
 			for(int i = 0; i < 400; i += 7) {
-				spamSkulls((Wither) damagee, Utils.getNearestPlayer(damagee), i);
+				spamSkulls((Wither) damagee, i);
 			}
 			Utils.scheduleTask(() -> {
 				Utils.playGlobalSound(Sound.ENTITY_WITHER_AMBIENT);
@@ -223,26 +248,26 @@ public class Storm implements CustomWither {
 				Bukkit.getOnlinePlayers().forEach(p2 -> p2.showTitle(Title.title(Utils.msg("<red><bold>BIGGER BOOM!"), Utils.msg(""), Title.Times.times(Duration.ZERO, Duration.ofMillis(21L * 50L), Duration.ZERO))));
 				List<EntityType> immune = new ArrayList<>();
 				immune.add(EntityType.WITHER_SKELETON);
-				Utils.spawnTNT(damagee, damagee.getLocation(), 0, 64, 300, immune);
+				Utils.spawnTNT(damagee, damagee.getLocation(), 0, 64, HARD_SURVIVAL_2_EXPLOSION_DAMAGE, immune);
 				damagee.removeScoreboardTag("Survival2");
 				damagee.removeScoreboardTag("Invulnerable");
 				damagee.setAI(true);
 			}, 400);
-			WitherBoss nmsWither = ((CraftWither) damagee).getHandle();
-			nmsWither.bossEvent.setProgress(nmsWither.getHealth() / 1000);
+			WitherLords.progress(damagee);
 			return false;
 		} else if(hp - landed < 1) {
 			data.feedbackOnly = true;
+			boolean hard = WitherLords.hard(damagee);
 			damagee.addScoreboardTag("Invulnerable");
 			damagee.addScoreboardTag("Dead");
 			damagee.setHealth(1.0);
 			damagee.setSilent(true);
 			damagee.setAI(false);
 			Utils.changeName(damagee);
-			WitherBoss nmsWither = ((CraftWither) damagee).getHandle();
-			nmsWither.bossEvent.setProgress(nmsWither.getHealth() / 1000);
+			WitherLords.progress(damagee);
 			Bukkit.broadcast(Utils.msg(name + "<red><bold>: I knew I should have prepared better."));
 			Utils.playGlobalSound(Sound.ENTITY_WITHER_AMBIENT);
+			WitherLords.dropStar(damagee, damager);
 			damagee.remove();
 			Utils.playGlobalSound(Sound.ENTITY_WITHER_DEATH);
 			Utils.spawnTNT(damagee, damagee.getLocation(), 0, 32, 50, new ArrayList<>());
@@ -258,10 +283,7 @@ public class Storm implements CustomWither {
 				Utils.playGlobalSound(Sound.ENTITY_WITHER_AMBIENT);
 				Bukkit.broadcast(Utils.msg("<gold><bold>﴾ <red><bold>Goldor<gold><bold> ﴿<red><bold>: I hope you came prepared for a long fight!"));
 			}, 140);
-			Utils.scheduleTask(() -> {
-				Wither wither = (Wither) damagee.getWorld().spawnEntity(damagee.getLocation(), EntityType.WITHER);
-				CustomMob.getMob("Goldor", true).onSpawn((damager instanceof Player p ? p : Utils.getNearestPlayer(damagee)), wither);
-			}, 160);
+			Utils.scheduleTask(() -> WitherLords.spawnNext(damagee, damager, "Goldor", hard), 160);
 			return false;
 		}
 		return true;
@@ -272,13 +294,15 @@ public class Storm implements CustomWither {
 		if(damagee instanceof Wither || damagee instanceof WitherSkeleton) {
 			return false;
 		}
+		boolean hard = WitherLords.hard(damager);
+		double lightning = lightningDamage(damager);
 		data.onLanded = () -> {
 			if(damager.getScoreboardTags().contains("Survival1")) {
-				CustomDamage.dealBonus(damagee, damager, 12);
+				CustomDamage.dealBonus(damagee, damager, hard ? HARD_SURVIVAL_1_SKULL_DAMAGE : SKULL_DAMAGE);
 			} else if(damager.getScoreboardTags().contains("Survival2")) {
-				CustomDamage.dealBonus(damagee, damager, 18);
+				CustomDamage.dealBonus(damagee, damager, HARD_SURVIVAL_2_SKULL_DAMAGE);
 			}
-			CustomMobs.strikeBonus(damagee.getLocation(), LIGHTNING_DAMAGE);
+			CustomMobs.strikeBonus(damagee.getLocation(), lightning);
 		};
 		return true;
 	}

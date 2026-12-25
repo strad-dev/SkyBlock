@@ -34,8 +34,8 @@ public class PrimordialBroodfather implements CustomMob {
 		spider.eject();
 		spider.getAttribute(Attribute.MAX_HEALTH).setBaseValue(200.0);
 		spider.setHealth(200.0);
-		spider.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(0.67);
-		spider.getAttribute(Attribute.ATTACK_DAMAGE).setBaseValue(16.0);
+		spider.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(0.5);
+		spider.getAttribute(Attribute.ATTACK_DAMAGE).setBaseValue(25.0);
 		Utils.setupBoss(spider, p, "PrimordialBroodfather", "HardMode", "50Trigger");
 		p.sendMessage(Utils.msg("<red><bold>The Spider Relic draws the attention of the Primordial Broodfather!"));
 		Bukkit.getLogger().info(p.getName() + " has summoned the Primordial Broodfather!");
@@ -51,7 +51,7 @@ public class PrimordialBroodfather implements CustomMob {
 		}
 		double finalDamage = originalDamage;
 		if(originalDamage > 5) {
-			finalDamage = 5 + (originalDamage - 5) / 10;
+			finalDamage = 5 + (originalDamage - 5) / 20;
 		}
 
 		double health = damagee.getHealth();
@@ -66,7 +66,7 @@ public class PrimordialBroodfather implements CustomMob {
 			damagee.remove();
 			Spider spider = (Spider) damagee.getWorld().spawnEntity(damagee.getLocation(), EntityType.SPIDER);
 			spider.eject();
-			CustomMob.getMob("ConjoinedBrood", false).onSpawn((damager instanceof Player p ? p : Utils.getNearestPlayer(spider)), spider);
+			CustomMob.getMob("ConjoinedBrood").onSpawn((damager instanceof Player p ? p : Utils.getNearestPlayer(spider)), spider);
 		} else if(health - finalDamage < 100 && damagee.getScoreboardTags().contains("50Trigger")) {
 			damagee.setHealth(100.0);
 			Utils.changeName(damagee);
@@ -91,7 +91,7 @@ public class PrimordialBroodfather implements CustomMob {
 				}
 			}
 
-			for(int i = 10; i < 201; i += 10) {
+			for(int i = 10; i < 161; i += 10) {
 				Utils.scheduleTask(() -> Utils.applyToAllNearbyPlayers(damagee, 32, p -> CustomDamage.customMobs(p, damagee, p.getLocation().distanceSquared(damagee.getLocation()) < 9 ? 2 : 1, DamageType.ABSOLUTE)), i);
 			}
 			Utils.scheduleTask(() -> {
@@ -100,9 +100,9 @@ public class PrimordialBroodfather implements CustomMob {
 				for(Block block : changedBlocks) {
 					block.setType(Material.AIR);
 				}
-			}, 200);
+			}, 160);
 		} else {
-			teleport(damagee, 12, false);
+			teleport(damagee, 10, true);
 			CustomDamage.calculateFinalDamage(damagee, damager, finalDamage, type);
 		}
 		return false;

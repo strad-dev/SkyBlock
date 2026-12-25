@@ -15,7 +15,7 @@ entries:
     text:
       - "Sadan is invisible and immune. His bar shows the army's combined HP."
       - ""
-      - "Spawns around the players within 64 blocks: <yellow>4 Terracotta per player plus 16</yellow> (<red>300 HP</red>, 40 damage) and <yellow>1 Woke Golem per player plus 5</yellow> (<red>500 HP</red>, 60 damage)."
+      - "Spawns around the players within 64 blocks: <yellow>4 Terracotta per player plus 16</yellow> (<red>500 HP</red>, 40 damage) and <yellow>1 Woke Golem per player plus 5</yellow> (<red>800 HP</red>, 60 damage)."
       - ""
       - "Kill them all to end the phase."
   - slot: 13
@@ -23,7 +23,7 @@ entries:
     title: "Mutant Giants"
     locked: true
     text:
-      - "4 Mutant Giants: <red>800 HP</red>, huge, 60 damage, fast, negative armor. Each has one ability, starting 4 seconds apart and repeating every 16 seconds."
+      - "4 Mutant Giants: <red>1200 HP</red>, huge, 60 damage, fast, negative armor. Each has one ability, starting 4 seconds apart and repeating every 16 seconds."
       - ""
       - "<yellow>Jolly Pink Giant:</yellow> a 5 by 5 field of anvils falls on the nearest player."
       - "<yellow>Diamond Giant:</yellow> a <red>90</red> melee hit on the nearest player."
@@ -36,7 +36,7 @@ entries:
     title: "Sadan"
     locked: true
     text:
-      - "<red>2000 HP</red>, huge, 94 damage, very fast, negative armor. He rises out of the floor, then fights with all four abilities at once, every 10 seconds."
+      - "<red>3000 HP</red>, huge, 94 damage, very fast, negative armor. He rises out of the floor, then fights with all four abilities at once, every 10 seconds."
       - ""
       - "<yellow>Jolly Pink:</yellow> 7 by 7 anvils, in two layers."
       - "<yellow>Diamond:</yellow> <red>120</red>."
@@ -47,7 +47,8 @@ entries:
     title: "Drops"
     locked: true
     text:
-      - "<yellow>25%:</yellow> Remnant of the Giant's Sword."
-      - "<yellow>25%:</yellow> Necromancer's Brooch."
+      - "<green>Guaranteed:</green> 1 Necromancer Fragment, plus up to 1 more per Looting level."
+      - "<yellow>10%:</yellow> Remnant of the Giant's Sword."
+      - "<yellow>10%:</yellow> Necromancer's Brooch."
       - ""
-      - "Looting raises both."
+      - "Looting raises the chances."

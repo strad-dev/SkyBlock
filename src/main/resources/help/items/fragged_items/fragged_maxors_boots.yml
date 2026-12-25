@@ -1,0 +1,35 @@
+entries:
+  - slot: 15
+    item: minecraft:crafting_table
+    title: "Crafting Recipe"
+  - slot: 23
+    link: wither_fragment
+  - slot: 24
+    link: wither_fragment
+  - slot: 25
+    link: wither_fragment
+  - slot: 32
+    link: wither_fragment
+  - slot: 33
+    link: maxors_boots
+  - slot: 34
+    link: wither_fragment
+  - slot: 41
+    link: wither_fragment
+  - slot: 42
+    link: wither_fragment
+  - slot: 43
+    link: wither_fragment
+  - slot: 20
+    item: minecraft:writable_book
+    title: "Item Stats"
+    stats: true
+  - slot: 19
+    item: minecraft:nether_star
+    title: "What Changes"
+    text:
+      - "+0.25 damage, +0.5 armor and +2.5% knockback resistance."
+      - ""
+      - "Less fall damage: 10% to 15%."
+      - ""
+      - "Crafting keeps the item's enchantments."

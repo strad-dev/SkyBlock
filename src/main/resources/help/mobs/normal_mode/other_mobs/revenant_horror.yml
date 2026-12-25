@@ -11,16 +11,16 @@ entries:
     title: "Stats"
     locked: true
     text:
-      - "<red>100 HP<gray>, <red>15 attack damage<gray>, fast (0.4 speed). Wears chainmail and an iron sword with Knockback II."
+      - "<red>100 HP<gray>, <red>20 attack damage<gray>, fast (0.35 speed). Wears chainmail and an iron sword with Knockback II."
   - slot: 14
     item: minecraft:ghast_tear
     title: "Pestilence"
     locked: true
     text:
-      - "Every second it hurts each player within 8 blocks for <red>10 magic damage<gray>, or <red>20<gray> once it is below half health. Kill it fast or fight from range."
+      - "Every second it hurts each player within 8 blocks for <red>15 magic damage<gray>, or <red>30<gray> once it is below half health. Kill it fast or fight from range."
   - slot: 16
     item: minecraft:chest
     title: "Drops"
     locked: true
     text:
-      - "5% chance for Revenant Viscera, 2% for a Smite VI book. Looting raises both."
+      - "20% chance for Revenant Viscera, 5% for a Smite VI book. Looting raises both."

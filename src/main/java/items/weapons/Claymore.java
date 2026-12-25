@@ -1,5 +1,6 @@
 package items.weapons;
 
+import items.Fragged;
 import items.CustomItem;
 import misc.Plugin;
 import misc.SkyblockId;
@@ -20,8 +21,12 @@ import java.util.List;
 import java.util.Map;
 
 public class Claymore implements CustomItem {
+	public static final String ID = "skyblock/combat/dark_claymore";
 	/** Before enchants. Quoted on the lore. */
 	private static final double BASE_DAMAGE = 9;
+	private static final double FRAGGED_BASE_DAMAGE = 9.5;
+	private static final double RANGE = 2;
+	private static final double FRAGGED_RANGE = 2.1;
 
 	public static ItemStack getItem() {
 		return getItem(Map.of());
@@ -29,21 +34,25 @@ public class Claymore implements CustomItem {
 
 	/** Enchants go on here, not by the caller after; that was the lore desync. */
 	public static ItemStack getItem(Map<Enchantment, Integer> enchants) {
+		return getItem(enchants, false);
+	}
+
+	public static ItemStack getItem(Map<Enchantment, Integer> enchants, boolean fragged) {
 		ItemStack claymore = new ItemStack(Material.STONE_SWORD);
 
 		ItemMeta data = claymore.getItemMeta();
 		data.setUnbreakable(true);
-		data.displayName(Utils.mm("<light_purple>Dark Claymore"));
+		data.displayName(Utils.mm(Fragged.name("<light_purple>Dark Claymore", fragged)));
 		AttributeModifier attackSpeed = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "claymoreModifier"), 100, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.MAINHAND);
-		AttributeModifier attackDamage = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "claymoreModifierDmg"), BASE_DAMAGE, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.MAINHAND);
-		AttributeModifier attackRange = new AttributeModifier(new NamespacedKey(Plugin.getInstance(),  "claymoreModifierRange"), 2, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.MAINHAND);
+		AttributeModifier attackDamage = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "claymoreModifierDmg"), fragged ? FRAGGED_BASE_DAMAGE : BASE_DAMAGE, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.MAINHAND);
+		AttributeModifier attackRange = new AttributeModifier(new NamespacedKey(Plugin.getInstance(),  "claymoreModifierRange"), fragged ? FRAGGED_RANGE : RANGE, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.MAINHAND);
 		data.addAttributeModifier(Attribute.ATTACK_DAMAGE, attackDamage);
 		data.addAttributeModifier(Attribute.ATTACK_SPEED, attackSpeed);
 		data.addAttributeModifier(Attribute.ENTITY_INTERACTION_RANGE, attackRange);
 		data.addItemFlags(ItemFlag.HIDE_UNBREAKABLE, ItemFlag.HIDE_ATTRIBUTES);
 
 		List<Component> lore = new ArrayList<>();
-		lore.add(Utils.mm("skyblock/combat/dark_claymore"));
+		lore.add(Utils.mm(Fragged.id(ID, fragged)));
 		lore.add(Utils.mm(""));
 		lore.addAll(Utils.statLore(data, enchants));
 		lore.addAll(Utils.bonusDamageLore(enchants));

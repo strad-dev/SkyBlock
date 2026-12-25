@@ -3,17 +3,17 @@ entries:
     item: minecraft:end_crystal
     title: "Spawning"
     text:
-      - "Appears in the End whenever an Ender Dragon spawns, for example when you respawn it with four End Crystals on the exit portal. Each new dragon has a <gold>4%<gray> chance to be Superior, otherwise it is one of the other seven types."
+      - "Appears in the End whenever an Ender Dragon spawns, for example when you respawn it with four End Crystals on the exit portal. Each new dragon has a <gold>5%<gray> chance to be Superior, otherwise it is one of the other seven types equally (about 13.6% each)."
       - ""
-      - "A player with Bad Omen nearby gets the Primal Dragon instead."
+      - "The world's first dragon is weaker and is never Primal. On later dragons, a player with Bad Omen nearby gets the Primal Dragon instead."
   - slot: 12
     item: minecraft:shield
     title: "Stats"
     locked: true
     text:
-      - "<red>250 HP<gray> and <red>5 armor<gray>, with Regeneration I for the whole fight. Immune to knockback."
+      - "<red>250 HP<gray> and <red>5 armor<gray>, healing 1 HP every 2 seconds. The world's first dragon: 220 HP, 2.5 armor, 1 HP every 3 seconds. Immune to knockback."
       - ""
-      - "When it perches, 50 damage during that perch makes it take off again."
+      - "When it perches, more than 50 damage during that perch makes it take off again."
   - slot: 14
     item: minecraft:lightning_rod
     title: "Abilities"
@@ -21,12 +21,20 @@ entries:
     text:
       - "Every hit it lands on you deals <red>3 extra damage<gray>."
       - ""
+      - "It flies 1.5 times as fast and its fireballs travel 2.3 times as fast."
+      - ""
       - "A quarter of its fireballs call down lightning on every creature within 64 blocks of the fireball."
+      - ""
+      - "Two thirds of its fireballs are followed 2 seconds later by a second one at the nearest player."
+      - ""
+      - "World's first dragon: +2 damage, 1.3 times flight, 1.7 times fireballs, a fifth call lightning, a third are followed up."
   - slot: 16
     item: minecraft:chest
     title: "Drops"
     locked: true
     text:
-      - "Always drops a Remnant of the Superior Dragon, which summons the Voidgloom Seraph."
+      - "Always drops a Corrupted Pearl, which summons the Voidgloom Seraph."
       - ""
-      - "Its death releases a burst of 64000 XP."
+      - "10% chance for an Ancient Dragon Egg, except from the world's first dragon."
+      - ""
+      - "Looting raises the chances. Its death releases 64000 XP."

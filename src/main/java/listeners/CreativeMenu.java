@@ -98,12 +98,18 @@ public class CreativeMenu implements Listener {
 				RefinedIron.getItem(),
 				RefinedLapis.getItem(),
 				RefinedNetherite.getItem(),
-				RefinedRedstone.getItem()
+				RefinedRedstone.getItem(),
+				items.ingredients.Fragment.DRAGON.getItem(),
+				items.ingredients.Fragment.ZOMBIE.getItem(),
+				items.ingredients.Fragment.GOLEM.getItem(),
+				items.ingredients.Fragment.SPIDER.getItem(),
+				items.ingredients.Fragment.NECROMANCER.getItem(),
+				items.ingredients.Fragment.ENDERMAN.getItem(),
+				items.ingredients.Fragment.WITHER.getItem()
 		));
 
 		// Initialize summon items
 		ITEMS.put("summon", Arrays.asList(
-				SuperiorRemnant.getItem(),
 				CorruptPearl.getItem(),
 				Antimatter.getItem(),
 				OmegaEgg.getItem(),
@@ -139,6 +145,14 @@ public class CreativeMenu implements Listener {
 	 * when off.
 	 */
 	private static List<ItemStack> catalog(String tab) {
+		if (tab.equals("items")) {
+			List<ItemStack> out = new ArrayList<>(ITEMS.get("items"));
+			for (ItemStack it : ITEMS.get("items")) {
+				ItemStack fragged = ItemReloader.toFragged(it, null);
+				if (fragged != null) out.add(fragged);
+			}
+			return out;
+		}
 		if (!tab.equals("manhunt")) return ITEMS.get(tab);
 		if (!manhunt.Manhunt.enabled()) return List.of();
 
@@ -151,13 +165,17 @@ public class CreativeMenu implements Listener {
 		return out;
 	}
 
-	/** "Items" catalog (weapons/armor/tools), cloned; also the PvP loadout editor palette. */
+	/** "Items" catalog (weapons/armor/tools), fragged where possible: the PvP loadout editor palette. */
 	public static List<ItemStack> loadoutPalette() {
 		List<ItemStack> out = new ArrayList<>();
 		List<ItemStack> items = ITEMS.get("items");
 		// Rebuilt like the menu, but with no viewer, so live figures read for someone with no other modifiers.
 		// ItemReloader corrects that once a real owner touches the item.
-		if (items != null) for (ItemStack it : items) if (it != null) out.add(fresh(it, null).clone());
+		if (items != null) for (ItemStack it : items) {
+			if (it == null) continue;
+			ItemStack fragged = ItemReloader.toFragged(it, null);
+			out.add(fragged != null ? fragged : fresh(it, null).clone());
+		}
 		return out;
 	}
 

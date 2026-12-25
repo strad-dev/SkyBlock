@@ -3,7 +3,7 @@ entries:
     item: minecraft:crafting_table
     title: "How to Get"
     text:
-      - "Dropped by a hard mode Ender Dragon at a 25% base chance. Looting raises it. Hard mode dragons also always drop a Dragon Egg and a Remnant of the Superior Dragon."
+      - "Dropped by any Ender Dragon except the world's first, at a 10% base chance. Looting raises it."
   - slot: 14
     item: minecraft:iron_ingot
     title: "Uses"

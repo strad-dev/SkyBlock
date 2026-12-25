@@ -1,5 +1,6 @@
 package items.armor;
 
+import items.Fragged;
 import misc.Plugin;
 import misc.SkyblockId;
 import misc.Utils;
@@ -18,16 +19,20 @@ import java.util.List;
 
 public class MaxorBoots implements Armor {
 	public static ItemStack getItem() {
+		return getItem(false);
+	}
+
+	public static ItemStack getItem(boolean fragged) {
 		ItemStack maxorBoots = new ItemStack(Material.NETHERITE_BOOTS);
 
 		ItemMeta data = maxorBoots.getItemMeta();
 		data.setUnbreakable(true);
-		data.displayName(Utils.mm("<light_purple>Maxor's Boots"));
-		AttributeModifier damage = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "maxorBootsDamage"), 1, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.FEET);
-		AttributeModifier armor = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "maxorBootsArmor"), 5, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.FEET);
-		AttributeModifier antiKB = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "maxorBootsAntiKB"), 0.1, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.FEET);
+		data.displayName(Utils.mm(Fragged.name("<light_purple>Maxor's Boots", fragged)));
+		AttributeModifier damage = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "maxorBootsDamage"), 1 + (fragged ? Armor.FRAGGED_DAMAGE : 0), AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.FEET);
+		AttributeModifier armor = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "maxorBootsArmor"), 5 + (fragged ? Armor.FRAGGED_ARMOR : 0), AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.FEET);
+		AttributeModifier antiKB = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "maxorBootsAntiKB"), 0.1 + (fragged ? Armor.FRAGGED_KNOCKBACK_RESISTANCE : 0), AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.FEET);
 		AttributeModifier speed = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "maxorBootsSpeed"), 1.0, AttributeModifier.Operation.MULTIPLY_SCALAR_1, EquipmentSlotGroup.FEET);
-		AttributeModifier antiFall = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "maxorBootsAntiFall"), -0.1, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.FEET);
+		AttributeModifier antiFall = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "maxorBootsAntiFall"), fragged ? -0.15 : -0.1, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.FEET);
 		data.addAttributeModifier(Attribute.MOVEMENT_SPEED, speed);
 		data.addAttributeModifier(Attribute.ATTACK_DAMAGE, damage);
 		data.addAttributeModifier(Attribute.ARMOR, armor);
@@ -36,7 +41,7 @@ public class MaxorBoots implements Armor {
 		data.addItemFlags(ItemFlag.HIDE_UNBREAKABLE, ItemFlag.HIDE_ATTRIBUTES);
 
 		List<Component> lore = new ArrayList<>();
-		lore.add(Utils.mm("skyblock/combat/maxor_boots"));
+		lore.add(Utils.mm(Fragged.id("skyblock/combat/maxor_boots", fragged)));
 		lore.add(Utils.mm(""));
 		lore.addAll(Utils.statLore(data));
 		lore.add(Utils.mm(""));

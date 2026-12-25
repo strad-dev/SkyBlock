@@ -4,10 +4,10 @@ import listeners.DamageType;
 import misc.DamageData;
 import mobs.enderDragons.*;
 import mobs.generic.*;
-import mobs.generic.Sadan;
 import mobs.hardmode.enderDragons.PrimalDragon;
 import mobs.hardmode.generic.*;
 import mobs.hardmode.withers.*;
+import mobs.hardmode.generic.Sadan;
 import mobs.withers.Default;
 import org.bukkit.entity.*;
 
@@ -18,10 +18,8 @@ import java.util.Set;
 public interface CustomMob {
 	class MobRegistry {
 		private static final Map<String, CustomMob> MOBS = new HashMap<>();
-		private static final Map<String, CustomMob> HARDMODE_WITHERS = new HashMap<>();
 
 		static {
-			// Initialize all mob singletons
 			// Generic mobs
 			MOBS.put("RevenantHorror", new RevenantHorror());
 			MOBS.put("AtonedHorror", new AtonedHorror());
@@ -30,30 +28,22 @@ public interface CustomMob {
 			MOBS.put("ConjoinedBrood", new ConjoinedBrood());
 			MOBS.put("Chickzilla", new Chickzilla());
 			MOBS.put("EnragedChickzilla", new EnragedChickzilla());
-			MOBS.put("Zealot", new Zealot());
-			MOBS.put("ZealotBrusier", new ZealotBrusier());
 			MOBS.put("meloGnorI", new meloGnorI());
 			MOBS.put("ObfuscatedmeloGnorI", new ObfuscatedmeloGnorI());
-			MOBS.put("Sadan", new Sadan());
+			MOBS.put("Sadan", new Sadan(false));
+			MOBS.put("DummySadan", new Sadan(false));
+			MOBS.put("TheGiantOne", new Sadan(true));
 			MOBS.put("MutantGiant", new MutantGiant());
-			MOBS.put("DummySadan", new mobs.hardmode.generic.Sadan());
-			MOBS.put("TheGiantOne", new mobs.hardmode.generic.Sadan());
-			MOBS.put("VoidgloomSeraph", new VoidgloomSeraph());
-			MOBS.put("VoidcrazedSeraph", new VoidcrazedSeraph());
+			MOBS.put("VoidgloomSeraph", new VoidcrazedSeraph(false));
+			MOBS.put("VoidcrazedSeraph", new VoidcrazedSeraph(true));
 			MOBS.put("InfuriatedSkeleton", new InfuriatedWitherSkeleton());
 
-			// Normal mode withers
-			MOBS.put("Maxor", new mobs.withers.Maxor());
-			MOBS.put("Storm", new mobs.withers.Storm());
-			MOBS.put("Goldor", new mobs.withers.Goldor());
-			MOBS.put("Necron", new mobs.withers.Necron());
-
-			// Hard mode withers (separate registry to avoid key conflicts)
-			HARDMODE_WITHERS.put("Maxor", new mobs.hardmode.withers.Maxor());
-			HARDMODE_WITHERS.put("Storm", new mobs.hardmode.withers.Storm());
-			HARDMODE_WITHERS.put("Goldor", new mobs.hardmode.withers.Goldor());
-			HARDMODE_WITHERS.put("Necron", new mobs.hardmode.withers.Necron());
-			HARDMODE_WITHERS.put("WitherKing", new mobs.hardmode.withers.WitherKing());
+			// Wither Lords, both difficulties ("HardMode" tag)
+			MOBS.put("Maxor", new Maxor());
+			MOBS.put("Storm", new Storm());
+			MOBS.put("Goldor", new Goldor());
+			MOBS.put("Necron", new Necron());
+			MOBS.put("WitherKing", new WitherKing());
 
 			// Dragons
 			MOBS.put("HolyDragon", new Holy());
@@ -78,22 +68,15 @@ public interface CustomMob {
 			MOBS.put("DefaultWither", new Default());
 		}
 
-		public static CustomMob get(String tag, boolean hardModeWither) {
-			if(hardModeWither && HARDMODE_WITHERS.containsKey(tag)) {
-				return HARDMODE_WITHERS.get(tag);
-			}
+		public static CustomMob get(String tag) {
 			return MOBS.get(tag);
 		}
 	}
 
 	static CustomMob getMob(Entity e) {
 		if(e != null) {
-			Set<String> tags = e.getScoreboardTags();
-			boolean isHardMode = tags.contains("HardMode");
-
-			// Check each tag against the registry keys
-			for(String tag : tags) {
-				CustomMob mob = MobRegistry.get(tag, isHardMode);
+			for(String tag : e.getScoreboardTags()) {
+				CustomMob mob = MobRegistry.get(tag);
 				if(mob != null) {
 					return mob;
 				}
@@ -101,14 +84,14 @@ public interface CustomMob {
 
 			// Special case for default withers
 			if(e instanceof Wither) {
-				return MobRegistry.get("DefaultWither", false);
+				return MobRegistry.get("DefaultWither");
 			}
 		}
 		return null;
 	}
 
-	static CustomMob getMob(String id, boolean hardModewither) {
-		return MobRegistry.get(id, hardModewither);
+	static CustomMob getMob(String id) {
+		return MobRegistry.get(id);
 	}
 
 	String onSpawn(Player p, Mob e);

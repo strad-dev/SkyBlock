@@ -26,8 +26,8 @@ public class TarantulaBroodfather implements CustomMob {
 		String newName = "<gold><bold>﴾ <red><bold>Tarantula Broodfather<gold><bold> ﴿";
 		spider.getAttribute(Attribute.MAX_HEALTH).setBaseValue(100.0);
 		spider.setHealth(100.0);
-		spider.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(0.5);
-		spider.getAttribute(Attribute.ATTACK_DAMAGE).setBaseValue(10.0);
+		spider.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(0.4);
+		spider.getAttribute(Attribute.ATTACK_DAMAGE).setBaseValue(15.0);
 		Utils.setupBoss(spider, p, "TarantulaBroodfather");
 		p.sendMessage(Utils.msg("<red><bold>The Spider Relic draws the attention of the Tarantula Broodfather!"));
 		Bukkit.getLogger().info(p.getName() + " has summoned the Tarantula Broodfather.");
@@ -41,9 +41,9 @@ public class TarantulaBroodfather implements CustomMob {
 			CustomDamage.customMobs(livingEntity, damagee, 1, DamageType.MAGIC);
 		}
 		if(originalDamage > 5) {
-			double finalDamage = 5 + (originalDamage - 5) / 5;
+			double finalDamage = 5 + (originalDamage - 5) / 10;
 			if(finalDamage < damagee.getHealth()) {
-				teleport(damagee, 12, false);
+				teleport(damagee, 8, true);
 			}
 			// Pass data, not the 4-arg overload: same blow, reduced. Rebuilding DamageData dropped isCrit, so
 			// the hit dealt crit damage with no crit particles.
@@ -51,7 +51,7 @@ public class TarantulaBroodfather implements CustomMob {
 			return false;
 		}
 		if(originalDamage < damagee.getHealth()) {
-			teleport(damagee, 12, false);
+			teleport(damagee, 8, true);
 		}
 		return true;
 	}

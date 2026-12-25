@@ -5,35 +5,43 @@ import listeners.CustomMobs;
 import listeners.DamageType;
 import misc.DamageData;
 import misc.Utils;
-import mobs.CustomMob;
 import mobs.withers.CustomWither;
 import net.kyori.adventure.title.Title;
-import net.minecraft.world.entity.boss.wither.WitherBoss;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Sound;
-import org.bukkit.attribute.Attribute;
-import org.bukkit.craftbukkit.entity.CraftWither;
 import org.bukkit.entity.*;
 
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 
 public class Maxor implements CustomWither {
 	private static final String name = "<gold><bold>﴾ <red><bold>Maxor<gold><bold> ﴿";
 	/** Crystal hitbox is 2 tall and hovers 1 off the floor, so 3 clear. */
 	private static final double CRYSTAL_CLEARANCE = 3.0;
+	public static final double HEALTH = 300;
+	public static final double HARD_HEALTH = 1500;
+	private static final int[] CRYSTALS = {150};
+	private static final int[] HARD_CRYSTALS = {1200, 600};
+	private static final long GUARD_TICKS = 300;
+
+	private static final Map<UUID, Integer> crystalsSpawned = new HashMap<>();
+
+	private static int[] crystals(Entity wither) {
+		return WitherLords.hard(wither) ? HARD_CRYSTALS : CRYSTALS;
+	}
 
 	@Override
 	public String onSpawn(Player p, Mob e) {
 		e.setCanPickupItems(false);
-		Wither wither;
-		if(e instanceof Wither) {
-			wither = (Wither) e;
-		} else {
+		if(!(e instanceof Wither wither)) {
 			throw new IllegalStateException("Uh oh!  Wrong mob type!");
 		}
+		boolean hard = WitherLords.hard(wither);
 
 		//noinspection DuplicatedCode
 		List<EntityType> immune = new ArrayList<>();
@@ -41,18 +49,11 @@ public class Maxor implements CustomWither {
 		Utils.spawnTNT(wither, wither.getLocation(), 0, 32, 50, immune);
 		Utils.playGlobalSound(Sound.ENTITY_WITHER_SPAWN);
 
-		wither.getAttribute(Attribute.MAX_HEALTH).setBaseValue(800.0);
-		wither.setHealth(800.0);
-		wither.addScoreboardTag("Maxor");
-		wither.addScoreboardTag("HardMode");
-		wither.addScoreboardTag("SkyblockBoss");
-		wither.addScoreboardTag("600Crystal");
-		wither.addScoreboardTag("300Crystal");
-		wither.setPersistent(true);
-		wither.setPersistenceRequired(true);
-		Utils.changeName(wither, name);
+		WitherLords.setup(wither, "Maxor", hard ? HARD_HEALTH : HEALTH, name);
+		for(int crystal : crystals(wither)) wither.addScoreboardTag(crystal + "Crystal");
+		crystalsSpawned.put(wither.getUniqueId(), 0);
 
-		Utils.scheduleTask(() -> spawnGuards(wither), 300);
+		if(hard) Utils.scheduleTask(() -> spawnGuards(wither), GUARD_TICKS);
 
 		return name;
 	}
@@ -60,11 +61,13 @@ public class Maxor implements CustomWither {
 	private void spawnGuards(Wither wither) {
 		if(!wither.isDead() && !wither.getScoreboardTags().contains("Dead")) {
 			Utils.spawnGuards(wither, 2);
-			Utils.scheduleTask(() -> spawnGuards(wither), 300);
+			Utils.scheduleTask(() -> spawnGuards(wither), GUARD_TICKS);
 		}
 	}
 
-	private void spawnCrystal(Wither wither, int which) {
+	private void spawnCrystal(Wither wither, int threshold) {
+		wither.removeScoreboardTag(threshold + "Crystal");
+		int index = crystalsSpawned.merge(wither.getUniqueId(), 1, Integer::sum);
 		// NEAREST valid floor. The old top-down scan from y=319 put the crystal on the roof of an enclosed arena,
 		// unreachable, so the fight never left its invulnerable phase.
 		Location l = Utils.randomLocation(wither.getLocation(), 16, CRYSTAL_CLEARANCE);
@@ -73,33 +76,26 @@ public class Maxor implements CustomWither {
 			EnderCrystal crystal = (EnderCrystal) wither.getWorld().spawnEntity(l, EntityType.END_CRYSTAL);
 			crystal.customName(Utils.msg("<red><bold>Energy Crystal"));
 			crystal.addScoreboardTag("SkyblockBoss");
-			if(which == 600) {
-				wither.removeScoreboardTag("600Crystal");
-				Utils.playGlobalSound(Sound.ENTITY_WITHER_AMBIENT);
+			Utils.playGlobalSound(Sound.ENTITY_WITHER_AMBIENT);
+			if(index == 1) {
 				Bukkit.broadcast(Utils.msg(name + "<red><bold>: HAHAHA!  GOOD LUCK GETTING AROUND MY TRICKS!"));
 				Utils.scheduleTask(() -> {
-					if(wither.getScoreboardTags().contains("Invulnerable") && wither.getScoreboardTags().contains("300Crystal")) {
+					if(wither.getScoreboardTags().contains("Invulnerable") && crystalsSpawned.getOrDefault(wither.getUniqueId(), 0) == index) {
 						Bukkit.broadcast(Utils.msg(name + "<red><bold>: ARE YOU REALLY THIS BAD?!  CAN YOU NOT SEE EXPLOSIVES AROUND YOU?!"));
 					}
 				}, 600L);
-				wither.setHealth(600.0);
 			} else {
-				wither.removeScoreboardTag("300Crystal");
-				Utils.playGlobalSound(Sound.ENTITY_WITHER_AMBIENT);
 				Bukkit.broadcast(Utils.msg(name + "<red><bold>: IF YOU FAIL ONCE, YOU SHOULD SIMPLY TRY AGAIN!"));
-				wither.setHealth(300.0);
 			}
+			wither.setHealth(threshold);
 			wither.addScoreboardTag("Invulnerable");
 			Utils.scheduleTask(() -> wither.addScoreboardTag("InvulnerableReminder"), 60L);
 			Bukkit.broadcast(Utils.msg("<yellow>An Energy Crystal has spawned!  Maybe it is useful?"));
 			return;
 		}
 		// No floor (open void): randomLocation falls back to a bare Y, so skip the crystal and give the phase free.
-		WitherBoss nmsWither = ((CraftWither) wither).getHandle();
-		nmsWither.bossEvent.setProgress(nmsWither.getHealth() / 800);
+		WitherLords.progress(wither);
 		Bukkit.broadcast(Utils.msg("<red>Oops!  Unable to summon a crystal!  Take it for free."));
-		wither.removeScoreboardTag("600Crystal");
-		wither.removeScoreboardTag("300Crystal");
 	}
 
 	@Override
@@ -137,28 +133,29 @@ public class Maxor implements CustomWither {
 				damagee.removeScoreboardTag("InvulnerableReminder");
 			}
 			return false;
-		} else if(damagee.getScoreboardTags().contains("600Crystal") && hp - landed < 600) {
+		}
+		for(int crystal : crystals(damagee)) {
+			if(damagee.getScoreboardTags().contains(crystal + "Crystal") && hp - landed < crystal) {
+				data.feedbackOnly = true;
+				spawnCrystal((Wither) damagee, crystal);
+				Utils.changeName(damagee);
+				return false;
+			}
+		}
+		if(hp - landed < 1) {
 			data.feedbackOnly = true;
-			spawnCrystal((Wither) damagee, 600);
-			Utils.changeName(damagee);
-			return false;
-		} else if(damagee.getScoreboardTags().contains("300Crystal") && hp - landed < 300) {
-			data.feedbackOnly = true;
-			spawnCrystal((Wither) damagee, 300);
-			Utils.changeName(damagee);
-			return false;
-		} else if(hp - landed < 1) {
-			data.feedbackOnly = true;
+			boolean hard = WitherLords.hard(damagee);
 			damagee.addScoreboardTag("Invulnerable");
 			damagee.addScoreboardTag("Dead");
 			damagee.setHealth(1.0);
 			damagee.setSilent(true);
 			damagee.setAI(false);
 			Utils.changeName(damagee);
-			WitherBoss nmsWither = ((CraftWither) damagee).getHandle();
-			nmsWither.bossEvent.setProgress(nmsWither.getHealth() / 800);
+			WitherLords.progress(damagee);
+			crystalsSpawned.remove(damagee.getUniqueId());
 			Bukkit.broadcast(Utils.msg(name + "<red><bold>: HOW DID YOU DEFEAT ME?!?!?!"));
 			Utils.playGlobalSound(Sound.ENTITY_WITHER_AMBIENT);
+			WitherLords.dropStar(damagee, damager);
 			damagee.remove();
 			Utils.playGlobalSound(Sound.ENTITY_WITHER_DEATH);
 			Utils.spawnTNT(damagee, damagee.getLocation(), 0, 32, 50, new ArrayList<>());
@@ -174,10 +171,7 @@ public class Maxor implements CustomWither {
 				Utils.playGlobalSound(Sound.ENTITY_WITHER_AMBIENT);
 				Bukkit.broadcast(Utils.msg("<gold><bold>﴾ <red><bold>Storm<gold><bold> ﴿<red><bold>: No worries, the party is just getting started!"));
 			}, 140);
-			Utils.scheduleTask(() -> {
-				Wither wither = (Wither) damagee.getWorld().spawnEntity(damagee.getLocation(), EntityType.WITHER);
-				CustomMob.getMob("Storm", true).onSpawn((damager instanceof Player p ? p : Utils.getNearestPlayer(damagee)), wither);
-			}, 160);
+			Utils.scheduleTask(() -> WitherLords.spawnNext(damagee, damager, "Storm", hard), 160);
 			return false;
 		}
 		return true;

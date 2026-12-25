@@ -645,7 +645,7 @@ public class Utils {
 		l.getWorld().spawnParticle(Particle.EXPLOSION, l, 0, 2.0 - radius, 0.0, 0.0, 1.0, null, true);
 	}
 
-	public static void spawnTNT(Entity spawner, Location l, int fuse, int radius, int damage, List<EntityType> immune) {
+	public static void spawnTNT(Entity spawner, Location l, int fuse, int radius, double damage, List<EntityType> immune) {
 		if(fuse == 0) {
 			List<Entity> entities = (List<Entity>) l.getWorld().getNearbyEntities(l, radius, radius, radius);
 			for(Entity entity : entities) {
@@ -656,8 +656,17 @@ public class Utils {
 			bigExplosion(spawner.getLocation(), radius);
 			spawner.getWorld().playSound(spawner.getLocation(), Sound.ENTITY_GENERIC_EXPLODE, 2.0F, 0.6F);
 		} else {
-			TNTPrimed tnt = (TNTPrimed) l.getWorld().spawnEntity(l, EntityType.TNT);
-			tnt.setFuseTicks(fuse + 20);
+			BlockDisplay tnt = l.getWorld().spawn(l, BlockDisplay.class, d -> {
+				d.setBlock(Material.TNT.createBlockData());
+				d.setTransformation(new org.bukkit.util.Transformation(new org.joml.Vector3f(-0.5F, 0, -0.5F),
+						new org.joml.AxisAngle4f(), new org.joml.Vector3f(1, 1, 1), new org.joml.AxisAngle4f()));
+				d.setGlowColorOverride(Color.WHITE);
+				d.setPersistent(false);
+			});
+			for(long flash = 0; flash < fuse; flash += 5) {
+				boolean on = flash % 10 == 0;
+				Utils.scheduleTask(() -> tnt.setGlowing(on), flash);
+			}
 			spawner.getWorld().playSound(spawner.getLocation(), Sound.ENTITY_TNT_PRIMED, 2.0F, 1.0F);
 
 			Utils.scheduleTask(() -> {
@@ -966,7 +975,7 @@ public class Utils {
 			e.getAttribute(Attribute.MAX_HEALTH).setBaseValue(50.0);
 			e.setHealth(50.0);
 			Utils.changeName(e, "<gold><bold>﴾ <red><bold>Wither Guard<gold><bold> ﴿");
-			e.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(0.5);
+			e.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(mobs.hardmode.withers.WitherLords.GUARD_SPEED);
 			e.getAttribute(Attribute.FALL_DAMAGE_MULTIPLIER).setBaseValue(0.0);
 			Utils.setupBoss(e, Utils.getNearestPlayer(entity), "GuardSkeleton");
 		}
@@ -1052,6 +1061,10 @@ public class Utils {
 	 * (+10% damage taken / -15% dealt) on the same timer. No-op without the attribute.
 	 */
 	public static void iceSpraySlow(LivingEntity entity, long ticks) {
+		iceSpraySlow(entity, ticks, 0.5);
+	}
+
+	public static void iceSpraySlow(LivingEntity entity, long ticks, double amount) {
 		var speed = entity.getAttribute(Attribute.MOVEMENT_SPEED);
 		if(speed != null) {
 			NamespacedKey key = new NamespacedKey(Plugin.getInstance(), "IceSpraySlow");
@@ -1059,7 +1072,7 @@ public class Utils {
 			if(stale != null) {
 				speed.removeModifier(stale);
 			}
-			AttributeModifier slow = new AttributeModifier(key, -0.5, AttributeModifier.Operation.MULTIPLY_SCALAR_1);
+			AttributeModifier slow = new AttributeModifier(key, -amount, AttributeModifier.Operation.MULTIPLY_SCALAR_1);
 			speed.addTransientModifier(slow);
 			scheduleTask(() -> speed.removeModifier(slow), ticks);
 		}

@@ -3,7 +3,7 @@ entries:
     item: minecraft:crafting_table
     title: "How to Get"
     text:
-      - "Dropped by the Zealot at 5% and the Zealot Bruiser at 25% (base chances, Looting raises them)."
+      - "Dropped by the Voidgloom Seraph and the Voidcrazed Seraph at a 25% base chance. Looting raises it."
   - slot: 14
     item: minecraft:iron_ingot
     title: "Uses"

@@ -3,7 +3,7 @@ entries:
     item: minecraft:crafting_table
     title: "How to Get"
     text:
-      - "Dropped by the Revenant Horror at 5% and the Atoned Horror at 25% (base chances, Looting raises them)."
+      - "Dropped by the Revenant Horror and the Atoned Horror at a 20% base chance. Looting raises it."
   - slot: 14
     item: minecraft:iron_ingot
     title: "Uses"

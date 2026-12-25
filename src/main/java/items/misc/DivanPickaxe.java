@@ -1,5 +1,6 @@
 package items.misc;
 
+import items.Fragged;
 import items.CustomItem;
 import misc.Plugin;
 import misc.SkyblockId;
@@ -18,22 +19,28 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DivanPickaxe implements CustomItem {
+	public static final String ID = "skyblock/combat/divan_pickaxe";
+
 	public static ItemStack getItem() {
+		return getItem(false);
+	}
+
+	public static ItemStack getItem(boolean fragged) {
 		ItemStack divanPickaxe = new ItemStack(Material.NETHERITE_PICKAXE);
 
 		ItemMeta data = divanPickaxe.getItemMeta();
 		data.setUnbreakable(true);
-		data.displayName(Utils.mm("<aqua>Divan's Pickaxe"));
+		data.displayName(Utils.mm(Fragged.name("<aqua>Divan's Pickaxe", fragged)));
 		AttributeModifier attackDamage = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "DivanModifier"), -1000, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.MAINHAND);
-		AttributeModifier miningSpeed = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "DivanSpeed"), 0.35, AttributeModifier.Operation.MULTIPLY_SCALAR_1, EquipmentSlotGroup.MAINHAND);
-		AttributeModifier miningReach = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "DivanReach"), 1, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.MAINHAND);
+		AttributeModifier miningSpeed = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "DivanSpeed"), fragged ? 0.4 : 0.35, AttributeModifier.Operation.MULTIPLY_SCALAR_1, EquipmentSlotGroup.MAINHAND);
+		AttributeModifier miningReach = new AttributeModifier(new NamespacedKey(Plugin.getInstance(), "DivanReach"), fragged ? 1.5 : 1, AttributeModifier.Operation.ADD_NUMBER, EquipmentSlotGroup.MAINHAND);
 		data.addAttributeModifier(Attribute.ATTACK_DAMAGE, attackDamage);
 		data.addAttributeModifier(Attribute.BLOCK_BREAK_SPEED, miningSpeed);
 		data.addAttributeModifier(Attribute.BLOCK_INTERACTION_RANGE, miningReach);
 		data.addItemFlags(ItemFlag.HIDE_UNBREAKABLE, ItemFlag.HIDE_ATTRIBUTES);
 
 		List<Component> lore = new ArrayList<>();
-		lore.add(Utils.mm("skyblock/combat/divan_pickaxe"));
+		lore.add(Utils.mm(Fragged.id(ID, fragged)));
 		lore.add(Utils.mm(""));
 		lore.addAll(Utils.statLore(data));
 		lore.add(Utils.mm(""));

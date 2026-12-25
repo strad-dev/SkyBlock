@@ -1,0 +1,16 @@
+entries:
+  - slot: 12
+    item: minecraft:chest
+    title: "How to Get"
+    text:
+      - "It has no recipe and no drop. You can find it in the creative item menu."
+  - slot: 20
+    item: minecraft:writable_book
+    title: "Item Stats"
+    stats: true
+  - slot: 19
+    item: minecraft:nether_star
+    title: "What Changes"
+    text:
+      - "Damage bonus: 20% to 25%."
+      - "Bonus duration: 5 to 5.5 seconds."

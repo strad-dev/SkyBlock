@@ -28,8 +28,8 @@ public class WitherSkeletonMartial implements CustomMob {
 		witherSkeleton.addScoreboardTag("Martial");
 
 		ItemStack sword = new ItemStack(Material.NETHERITE_SWORD);
-		sword.addUnsafeEnchantment(Enchantment.SHARPNESS, 7);
-		sword.addUnsafeEnchantment(Enchantment.KNOCKBACK, 10);
+		sword.addUnsafeEnchantment(Enchantment.SHARPNESS, WitherKing.HENCHMAN_SHARPNESS);
+		sword.addUnsafeEnchantment(Enchantment.KNOCKBACK, 20);
 		witherSkeleton.getEquipment().setItemInMainHand(sword);
 
 		return "";
@@ -42,7 +42,7 @@ public class WitherSkeletonMartial implements CustomMob {
 			List<EntityType> immune = new ArrayList<>();
 			immune.add(EntityType.WITHER_SKELETON);
 			immune.add(EntityType.WITHER);
-			Utils.spawnTNT(damagee, damagee.getLocation(), 0, 12, 25, immune);
+			Utils.spawnTNT(damagee, damagee.getLocation(), 0, 12, WitherKing.HENCHMAN_DEATH_DAMAGE, immune);
 			WitherKing.defeatHenchman("Martial");
 			damagee.remove();
 			return false;

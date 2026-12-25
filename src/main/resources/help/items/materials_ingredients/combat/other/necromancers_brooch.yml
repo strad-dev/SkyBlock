@@ -3,7 +3,7 @@ entries:
     item: minecraft:crafting_table
     title: "How to Get"
     text:
-      - "Only dropped by Sadan on hard mode (The Giant One), at a 25% base chance. Looting raises it. Normal Sadan never drops it."
+      - "Dropped by Sadan, normal or hard mode, at a 10% base chance. Looting raises it."
   - slot: 14
     item: minecraft:iron_ingot
     title: "Uses"

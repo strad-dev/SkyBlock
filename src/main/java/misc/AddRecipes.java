@@ -2,6 +2,7 @@ package misc;
 
 import items.armor.*;
 import items.ingredients.mining.*;
+import items.ingredients.Fragment;
 import items.ingredients.misc.*;
 import items.ingredients.witherLords.*;
 import items.misc.*;
@@ -48,6 +49,7 @@ public class AddRecipes {
 		allRecipes.add(new NamespacedKey(plugin, "efficiency6"));
 		allRecipes.add(new NamespacedKey(plugin, "divanPickaxe"));
 		for(Recipe recipe : addRawBlockSmelting(plugin)) allRecipes.add(((Keyed) recipe).getKey());
+		for(Recipe recipe : addFraggedRecipes(plugin)) allRecipes.add(((Keyed) recipe).getKey());
 		return allRecipes;
 	}
 
@@ -440,6 +442,72 @@ public class AddRecipes {
 		return featherFalling5Recipe;
 	}
 
+
+	private record FraggedRecipe(String name, String baseId, Fragment fragment, ItemStack result, Material... centre) {}
+
+	private static List<FraggedRecipe> fraggedRecipes() {
+		return List.of(
+				new FraggedRecipe("hyperion", Scylla.ID, Fragment.WITHER, Scylla.getItem(java.util.Map.of(), null, true), Material.NETHERITE_SWORD),
+				new FraggedRecipe("dark_claymore", Claymore.ID, Fragment.NECROMANCER, Claymore.getItem(java.util.Map.of(), true), Material.STONE_SWORD),
+				new FraggedRecipe("terminator", Terminator.ID, Fragment.ENDERMAN, Terminator.getItem(java.util.Map.of(), true), Material.BOW),
+				new FraggedRecipe("warden_helmet", "skyblock/combat/warden_helmet", Fragment.ZOMBIE, WardenHelmet.getItem(true), Material.NETHERITE_HELMET),
+				new FraggedRecipe("wither_king_crown", "skyblock/combat/wither_king_crown", Fragment.WITHER, WitherKingCrown.getItem(true), Material.GOLDEN_HELMET),
+				new FraggedRecipe("necron_elytra", NecronElytra.ID, Fragment.WITHER, NecronElytra.getItem(false, true), NecronElytra.ELYTRA_FORM, NecronElytra.CHESTPLATE_FORM),
+				new FraggedRecipe("primal_chestplate", "skyblock/combat/primal_chestplate", Fragment.DRAGON, PrimalDragonChestplate.getItem(true), Material.NETHERITE_CHESTPLATE),
+				new FraggedRecipe("goldor_pants", "skyblock/combat/goldor_pants", Fragment.WITHER, GoldorLeggings.getItem(true), Material.NETHERITE_LEGGINGS),
+				new FraggedRecipe("necromancer_pants", "skyblock/combat/necromancer_pants", Fragment.NECROMANCER, NecromancerLordLeggings.getItem(true), Material.NETHERITE_LEGGINGS),
+				new FraggedRecipe("maxor_boots", "skyblock/combat/maxor_boots", Fragment.WITHER, MaxorBoots.getItem(true), Material.NETHERITE_BOOTS),
+				new FraggedRecipe("aspect_of_the_void", AOTV.ID, Fragment.ENDERMAN, AOTV.getItem(true), Material.NETHERITE_SHOVEL),
+				// TODO: change to a more appropriate fragment when one is added
+				new FraggedRecipe("ice_spray_wand", IceSpray.ID, Fragment.GOLEM, IceSpray.getItem(true), Material.STICK),
+				new FraggedRecipe("divan_pickaxe", DivanPickaxe.ID, Fragment.GOLEM, DivanPickaxe.getItem(true), Material.NETHERITE_PICKAXE),
+				new FraggedRecipe("wand_of_atonement", WandOfAtonement.ID, Fragment.ZOMBIE, WandOfAtonement.getItem(true), Material.STICK),
+				// TODO: change to a more appropriate fragment when one is added
+				new FraggedRecipe("holy_ice", HolyIce.ID, Fragment.GOLEM, HolyIce.getItem(true), Material.DIAMOND),
+				new FraggedRecipe("gyro", GyrokineticWand.ID, Fragment.ENDERMAN, GyrokineticWand.getItem(true), Material.BLAZE_ROD));
+	}
+
+	private static NamespacedKey fraggedKey(Plugin plugin, String name) {
+		return new NamespacedKey(plugin, "fragged_" + name);
+	}
+
+	public static List<Recipe> addFraggedRecipes(Plugin plugin) {
+		List<Recipe> out = new ArrayList<>();
+		for(FraggedRecipe r : fraggedRecipes()) {
+			FRAGGED_CENTRES.put(r.name(), r.baseId());
+			ShapedRecipe recipe = new ShapedRecipe(fraggedKey(plugin, r.name()), r.result());
+			recipe.shape("FFF", "FIF", "FFF");
+			recipe.setIngredient('F', RecipeChoice.exactChoice(r.fragment().getItem()));
+			recipe.setIngredient('I', new RecipeChoice.MaterialChoice(r.centre()));
+			out.add(recipe);
+		}
+		out.add(bookUpgrade(plugin, "smite7", Enchantment.SMITE, 7, Fragment.ZOMBIE));
+		out.add(bookUpgrade(plugin, "bane7", Enchantment.BANE_OF_ARTHROPODS, 7, Fragment.SPIDER));
+		return out;
+	}
+
+	private static Recipe bookUpgrade(Plugin plugin, String key, Enchantment enchantment, int level, Fragment fragment) {
+		ShapedRecipe recipe = new ShapedRecipe(new NamespacedKey(plugin, key), book(enchantment, level));
+		recipe.shape("FFF", "FBF", "FFF");
+		recipe.setIngredient('F', RecipeChoice.exactChoice(fragment.getItem()));
+		recipe.setIngredient('B', RecipeChoice.exactChoice(book(enchantment, level - 1)));
+		return recipe;
+	}
+
+	private static ItemStack book(Enchantment enchantment, int level) {
+		ItemStack book = new ItemStack(Material.ENCHANTED_BOOK);
+		EnchantmentStorageMeta meta = (EnchantmentStorageMeta) book.getItemMeta();
+		meta.addStoredEnchant(enchantment, level, true);
+		book.setItemMeta(meta);
+		return book;
+	}
+
+	private static final java.util.Map<String, String> FRAGGED_CENTRES = new java.util.HashMap<>();
+
+	public static String fraggedCentre(Recipe recipe) {
+		if(!(recipe instanceof Keyed keyed) || !keyed.getKey().getKey().startsWith("fragged_")) return null;
+		return FRAGGED_CENTRES.get(keyed.getKey().getKey().substring("fragged_".length()));
+	}
 
 	public static Recipe addGodAppleRecipe(Plugin plugin) {
 		NamespacedKey godAppleKey = new NamespacedKey(plugin, "enchanted_golden_apple");

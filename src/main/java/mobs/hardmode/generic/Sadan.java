@@ -31,26 +31,45 @@ public class Sadan implements CustomMob {
 	private static final double GOLEM_HEIGHT = 2.7;
 	private static final double GIANT_HEIGHT = 1.95 * 6.0;   // zombie at SCALE 6
 
+	public record Stats(int terracottaBase, int terracottaPerPlayer, double terracottaHealth, double terracottaDamage,
+			double terracottaSpeed, int golemBase, int golemPerPlayer, double golemHealth, double golemDamage,
+			double golemSpeed, double giantHealth, double giantDamage, double giantSpeed, double diamondGiantDamage,
+			double bigfootDamage, double lasrDamage, double sadanHealth, double sadanDamage, double sadanSpeed,
+			double swordSwingDamage, double groundSlamDamage, double laserEyesDamage, boolean doubleAnvilRain) {}
+
+	public static final Stats NORMAL = new Stats(8, 2, 100, 15, 0.5, 4, 0, 150, 25, 0.5,
+			250, 30, 0.6, 40, 30, 4, 400, 39, 0.8, 50, 40, 6, false);
+	public static final Stats HARD = new Stats(16, 4, 500, 40, 0.6, 5, 1, 800, 60, 0.6,
+			1200, 60, 0.75, 90, 70, 8, 3000, 94, 1.0, 120, 90, 11, true);
+
+	private final boolean hard;
+
+	public Sadan(boolean hard) {
+		this.hard = hard;
+	}
+
+	private static Stats stats(Entity sadan) {
+		return sadan.getScoreboardTags().contains("HardMode") ? HARD : NORMAL;
+	}
+
 	@Override
 	public String onSpawn(Player p, Mob e) {
 		e.setCanPickupItems(false);
-		Zombie zombie;
-		if(e instanceof Zombie) {
-			zombie = (Zombie) e;
-		} else {
+		if(!(e instanceof Zombie zombie)) {
 			throw new IllegalStateException("Uh oh!  Wrong mob type!");
 		}
 
 		zombie.getEquipment().clear();
 		zombie.setAdult();
 		zombie.eject();
-		zombie.getAttribute(Attribute.MAX_HEALTH).setBaseValue(2000.0);
-		zombie.setHealth(2000.0);
+		zombie.getAttribute(Attribute.MAX_HEALTH).setBaseValue(100.0);
+		zombie.setHealth(100.0);
 		zombie.getAttribute(Attribute.KNOCKBACK_RESISTANCE).setBaseValue(1.0);
 		zombie.getAttribute(Attribute.SCALE).setBaseValue(0.625);
-		Utils.setupBoss(zombie, p, "DummySadan", "HardMode", "Invulnerable");
+		Utils.setupBoss(zombie, p, "DummySadan", "Invulnerable");
+		if(hard) zombie.addScoreboardTag("HardMode");
 		zombie.addPotionEffect(new PotionEffect(PotionEffectType.INVISIBILITY, -1, 255));
-		Bukkit.getLogger().info(p.getName() + " has initiated the M6 boss fight!");
+		Bukkit.getLogger().info(p.getName() + " has initiated the " + (hard ? "Hard Mode " : "") + "Sadan fight!");
 		zombie.setAI(false);
 		zombie.setSilent(true);
 		BossBarManager.createBossBar(zombie, BarColor.RED, BarStyle.SOLID);
@@ -76,56 +95,49 @@ public class Sadan implements CustomMob {
 	}
 
 	private static void spawnSwarmMobs(Zombie sadan) {
+		Stats stats = stats(sadan);
 		List<Entity> players = sadan.getNearbyEntities(64, 64, 64).stream().filter(e -> e instanceof Player).toList();
 		List<Husk> terracottas = new ArrayList<>();
 		List<IronGolem> golems = new ArrayList<>();
 
-		int terracottaCount = players.size() * 4 + 16;
-		int golemCount = players.size() + 5;
+		int terracottaCount = stats.terracottaBase() + players.size() * stats.terracottaPerPlayer();
+		int golemCount = stats.golemBase() + players.size() * stats.golemPerPlayer();
 
 		if(players.isEmpty()) {
 			// Everything piles onto one spot, so make room for the tallest of them (the golems).
 			Location l = sadan.getLocation();
 			l.setY(Utils.getNearestValidBlockYAt(l, GOLEM_HEIGHT));
-			for(int i = 0; i < 20; i++) {
-				terracottas.add(spawnTerracotta(l));
+			for(int i = 0; i < terracottaCount; i++) {
+				terracottas.add(spawnTerracotta(l, stats));
 			}
 
-			for(int i = 0; i < 6; i++) {
-				golems.add(spawnGolem(l));
+			for(int i = 0; i < golemCount; i++) {
+				golems.add(spawnGolem(l, stats));
 			}
 		} else {
 			int index = 0;
 			for(int i = 0; i < terracottaCount; i++) {
 				Location l = Utils.randomLocation(players.get(index).getLocation(), 8, TERRACOTTA_HEIGHT);
-				terracottas.add(spawnTerracotta(l));
-				if(index + 1 == players.size()) {
-					index = 0;
-				} else {
-					index++;
-				}
+				terracottas.add(spawnTerracotta(l, stats));
+				index = (index + 1) % players.size();
 			}
 			index = 0;
 			for(int i = 0; i < golemCount; i++) {
 				Location l = Utils.randomLocation(players.get(index).getLocation(), 8, GOLEM_HEIGHT);
-				golems.add(spawnGolem(l));
-				if(index + 1 == players.size()) {
-					index = 0;
-				} else {
-					index++;
-				}
+				golems.add(spawnGolem(l, stats));
+				index = (index + 1) % players.size();
 			}
 		}
 
 		Utils.playGlobalSound(Sound.ENTITY_ZOMBIE_VILLAGER_CURE, 2.0F, 2.0F);
-		double maxHealth = terracottas.size() * 300 + golems.size() * 500;
-		sadan.getAttribute(Attribute.MAX_HEALTH).setBaseValue(100.0);
-		sadan.setHealth(100.0);
+		double maxHealth = terracottas.size() * stats.terracottaHealth() + golems.size() * stats.golemHealth();
+		sadan.getAttribute(Attribute.MAX_HEALTH).setBaseValue(maxHealth);
+		sadan.setHealth(maxHealth);
 		Utils.changeName(sadan);
-		updateHealthSwarm(sadan, maxHealth, terracottas, golems, 0);
+		updateHealthSwarm(sadan, terracottas, golems, 0);
 	}
 
-	private static Husk spawnTerracotta(Location l) {
+	private static Husk spawnTerracotta(Location l, Stats stats) {
 		Husk terracotta = (Husk) l.getWorld().spawnEntity(l, EntityType.HUSK);
 		terracotta.setCanPickupItems(false);
 		terracotta.setAdult();
@@ -135,38 +147,39 @@ public class Sadan implements CustomMob {
 		equipment.clear();
 		equipment.setItemInMainHand(new ItemStack(Material.POPPY));
 
-		terracotta.getAttribute(Attribute.MAX_HEALTH).setBaseValue(300.0);
-		terracotta.setHealth(300.0);
+		terracotta.getAttribute(Attribute.MAX_HEALTH).setBaseValue(stats.terracottaHealth());
+		terracotta.setHealth(stats.terracottaHealth());
 		Utils.changeName(terracotta, "<gold><bold>﴾ <red><bold>Terracotta<gold><bold> ﴿");
-		terracotta.getAttribute(Attribute.ATTACK_DAMAGE).setBaseValue(40.0);
-		terracotta.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(0.6);
-		Utils.setupBoss(terracotta, Utils.getNearestPlayer(terracotta), "Terracotta", "HardMode");
+		terracotta.getAttribute(Attribute.ATTACK_DAMAGE).setBaseValue(stats.terracottaDamage());
+		terracotta.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(stats.terracottaSpeed());
+		Utils.setupBoss(terracotta, Utils.getNearestPlayer(terracotta), "Terracotta");
+		if(stats == HARD) terracotta.addScoreboardTag("HardMode");
 
 		return terracotta;
 	}
 
-	private static IronGolem spawnGolem(Location l) {
+	private static IronGolem spawnGolem(Location l, Stats stats) {
 		IronGolem ironGolem = (IronGolem) l.getWorld().spawnEntity(l, EntityType.IRON_GOLEM);
 		ironGolem.setCanPickupItems(false);
 
 		EntityEquipment equipment = ironGolem.getEquipment();
 		equipment.setItemInMainHand(new ItemStack(Material.POPPY));
 
-		ironGolem.getAttribute(Attribute.MAX_HEALTH).setBaseValue(500.0);
-		ironGolem.setHealth(500.0);
+		ironGolem.getAttribute(Attribute.MAX_HEALTH).setBaseValue(stats.golemHealth());
+		ironGolem.setHealth(stats.golemHealth());
 		Utils.changeName(ironGolem, "<gold><bold>﴾ <red><bold>Woke Golem<gold><bold> ﴿");
-		ironGolem.getAttribute(Attribute.ATTACK_DAMAGE).setBaseValue(60.0);
-		ironGolem.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(0.6);
-		Utils.setupBoss(ironGolem, Utils.getNearestPlayer(ironGolem), "WokeGolem", "HardMode");
+		ironGolem.getAttribute(Attribute.ATTACK_DAMAGE).setBaseValue(stats.golemDamage());
+		ironGolem.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(stats.golemSpeed());
+		Utils.setupBoss(ironGolem, Utils.getNearestPlayer(ironGolem), "WokeGolem");
+		if(stats == HARD) ironGolem.addScoreboardTag("HardMode");
 
 		return ironGolem;
 	}
 
-	private static void updateHealthSwarm(Zombie sadan, double maxHealth, List<Husk> terracottas, List<IronGolem> golems, int dead) {
+	private static void updateHealthSwarm(Zombie sadan, List<Husk> terracottas, List<IronGolem> golems, int dead) {
 		if(dead >= terracottas.size() + golems.size()) {
 			sendChatMessage("ENOUGH!");
-			sadan.getAttribute(Attribute.MAX_HEALTH).setBaseValue(100.0);
-			sadan.setHealth(100.0);
+			sadan.setHealth(1.0);
 			Utils.changeName(sadan);
 			Utils.scheduleTask(() -> sendChatMessage("My giants!  Unleashed!"), 60);
 			Utils.scheduleTask(() -> spawnGiants(sadan), 120);
@@ -189,18 +202,19 @@ public class Sadan implements CustomMob {
 					leashToSadan(golem, sadan);
 				}
 			}
-			sadan.setHealth(Math.max(1, currentHP * 100 / maxHealth));
+			sadan.setHealth(Math.max(1, Math.min(currentHP, sadan.getAttribute(Attribute.MAX_HEALTH).getValue())));
 			Utils.changeName(sadan);
 			int finalDead = dead;
-			Utils.scheduleTask(() -> updateHealthSwarm(sadan, maxHealth, terracottas, golems, finalDead), 1);
+			Utils.scheduleTask(() -> updateHealthSwarm(sadan, terracottas, golems, finalDead), 1);
 		}
 	}
 
 	private static void spawnGiants(Zombie sadan) {
+		Stats stats = stats(sadan);
 		List<Zombie> giants = new ArrayList<>();
 
 		for(int i = 0; i < 4; i++) {
-			Zombie giant = spawnGiant(sadan);
+			Zombie giant = spawnGiant(sadan, stats);
 			giants.add(giant);
 			switch(i) {
 				case 0 -> Utils.scheduleTask(() -> jollyPinkGiant(giant, false), 80);
@@ -209,11 +223,15 @@ public class Sadan implements CustomMob {
 				case 3 -> Utils.scheduleTask(() -> lasr(giant, false), 320);
 			}
 		}
+		double maxHealth = giants.size() * stats.giantHealth();
+		sadan.getAttribute(Attribute.MAX_HEALTH).setBaseValue(maxHealth);
+		sadan.setHealth(maxHealth);
+		Utils.changeName(sadan);
 		Utils.playGlobalSound(Sound.ENTITY_ZOMBIE_VILLAGER_CURE, 2.0F, 2.0F);
 		updateHealthGiants(sadan, giants, 0);
 	}
 
-	private static Zombie spawnGiant(Zombie sadan) {
+	private static Zombie spawnGiant(Zombie sadan, Stats stats) {
 		Zombie zombie = (Zombie) sadan.getWorld().spawnEntity(Utils.randomLocation(sadan.getLocation(), 12, GIANT_HEIGHT), EntityType.ZOMBIE);
 		zombie.setCanPickupItems(false);
 		zombie.setAdult();
@@ -230,21 +248,23 @@ public class Sadan implements CustomMob {
 		equipment.setLeggingsDropChance(0);
 		equipment.setBootsDropChance(0);
 
-		zombie.getAttribute(Attribute.MAX_HEALTH).setBaseValue(800.0);
-		zombie.setHealth(800.0);
+		zombie.getAttribute(Attribute.MAX_HEALTH).setBaseValue(stats.giantHealth());
+		zombie.setHealth(stats.giantHealth());
 		Utils.changeName(zombie, "<gold><bold>﴾ <red><bold>Mutant Giant<gold><bold> ﴿");
-		zombie.getAttribute(Attribute.ATTACK_DAMAGE).setBaseValue(60.0);
-		zombie.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(0.75);
+		zombie.getAttribute(Attribute.ATTACK_DAMAGE).setBaseValue(stats.giantDamage());
+		zombie.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(stats.giantSpeed());
 		zombie.getAttribute(Attribute.ARMOR).setBaseValue(-7.0);
 		zombie.getAttribute(Attribute.KNOCKBACK_RESISTANCE).setBaseValue(1.0);
 		zombie.getAttribute(Attribute.SCALE).setBaseValue(6.0);
-		Utils.setupBoss(zombie, Utils.getNearestPlayer(zombie), "MutantGiant", "HardMode");
+		Utils.setupBoss(zombie, Utils.getNearestPlayer(zombie), "MutantGiant");
+		if(stats == HARD) zombie.addScoreboardTag("HardMode");
 
 		return zombie;
 	}
 
 	private static void jollyPinkGiant(Zombie giant, boolean finalPhase) {
 		if(!giant.isDead()) {
+			boolean doubleLayer = finalPhase && stats(giant).doubleAnvilRain();
 			Player p = Utils.getNearestPlayer(giant, 64);
 			if(p != null) {
 				Block b = p.getLocation().getBlock();
@@ -256,7 +276,7 @@ public class Sadan implements CustomMob {
 					for(int j = z; j < z + (finalPhase ? 7 : 5); j++) {
 						Block temp = p.getWorld().getBlockAt(i, y, j);
 						Utils.spawnAnvil(temp.getLocation());
-						if(finalPhase) {
+						if(doubleLayer) {
 							Utils.spawnAnvil(temp.getRelative(0, 21, 0).getLocation());
 						}
 					}
@@ -269,11 +289,12 @@ public class Sadan implements CustomMob {
 
 	private static void diamondGiant(Zombie giant, boolean finalPhase) {
 		if(!giant.isDead()) {
+			Stats stats = stats(giant);
 			Player p = Utils.getNearestPlayer(giant, 64);
 			if(p != null) {
 				p.playSound(p, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1.0F, 1.0F);
 				giant.swingMainHand();
-				CustomDamage.customMobs(p, giant, finalPhase ? 120 : 90, DamageType.MELEE);
+				CustomDamage.customMobs(p, giant, finalPhase ? stats.swordSwingDamage() : stats.diamondGiantDamage(), DamageType.MELEE);
 			}
 			Utils.scheduleTask(() -> diamondGiant(giant, finalPhase), finalPhase ? 200 : 320);
 		}
@@ -281,11 +302,12 @@ public class Sadan implements CustomMob {
 
 	private static void bigfoot(Zombie giant, boolean finalPhase) {
 		if(!giant.isDead()) {
+			Stats stats = stats(giant);
 			Utils.applyToAllNearbyPlayers(giant, 64, p -> {
 				Location l = p.getLocation();
 				l.setY(l.getY() - 1);
 				p.teleport(l);
-				CustomDamage.customMobs(p, giant, finalPhase ? 90 : 70, DamageType.PLAYER_MAGIC);
+				CustomDamage.customMobs(p, giant, finalPhase ? stats.groundSlamDamage() : stats.bigfootDamage(), DamageType.PLAYER_MAGIC);
 			});
 			Utils.playGlobalSound(Sound.ENTITY_ZOMBIE_VILLAGER_CURE, 1.0F, 2.0F);
 			Utils.scheduleTask(() -> bigfoot(giant, finalPhase), finalPhase ? 200 : 320);
@@ -293,13 +315,14 @@ public class Sadan implements CustomMob {
 	}
 
 	private static void lasr(Zombie giant, boolean finalPhase) {
-		// Giants Phase: Every 10 ticks for 80 ticks (9 total procs), dealing 8 damage (72 total damage)
-		// Sadan Phase: Every 5 ticks for 40 ticks (9 total procs), dealing 11 damage (99 total damage)
+		// Giants Phase: Every 10 ticks for 80 ticks (9 total procs)
+		// Sadan Phase: Every 5 ticks for 40 ticks (9 total procs)
 		if(!giant.isDead()) {
+			Stats stats = stats(giant);
+			double damage = finalPhase ? stats.laserEyesDamage() : stats.lasrDamage();
 			for(int i = 0; i <= (finalPhase ? 40 : 80); i += (finalPhase ? 5 : 10)) {
 				Utils.scheduleTask(() -> {
-					Utils.shootBeam(giant, Utils.getNearestPlayer(giant, 64), Color.RED, 64, 1, finalPhase ? 11 : 8);
-
+					Utils.shootBeam(giant, Utils.getNearestPlayer(giant, 64), Color.RED, 64, 1, damage);
 					Utils.playGlobalSound(Sound.ENTITY_GUARDIAN_DEATH, 1.0F, 2.0F);
 				}, i);
 			}
@@ -308,7 +331,8 @@ public class Sadan implements CustomMob {
 	}
 
 	private static void updateHealthGiants(Zombie sadan, List<Zombie> giants, int dead) {
-		if(dead >= 4) {
+		if(dead >= giants.size()) {
+			Stats stats = stats(sadan);
 			ItemStack sword = new ItemStack(Material.DIAMOND_SWORD);
 			sword.addEnchantment(Enchantment.KNOCKBACK, 2);
 
@@ -324,12 +348,12 @@ public class Sadan implements CustomMob {
 			equipment.setLeggingsDropChance(0);
 			equipment.setBootsDropChance(0);
 
-			sadan.getAttribute(Attribute.MAX_HEALTH).setBaseValue(2000.0);
-			sadan.setHealth(2000.0);
+			sadan.getAttribute(Attribute.MAX_HEALTH).setBaseValue(stats.sadanHealth());
+			sadan.setHealth(stats.sadanHealth());
 			sadan.getAttribute(Attribute.ARMOR).setBaseValue(-7.0);
-			sadan.getAttribute(Attribute.ATTACK_DAMAGE).setBaseValue(94.0);
+			sadan.getAttribute(Attribute.ATTACK_DAMAGE).setBaseValue(stats.sadanDamage());
 			sadan.getAttribute(Attribute.SCALE).setBaseValue(6.0);
-			sadan.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(1.0);
+			sadan.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(stats.sadanSpeed());
 			sadan.removePotionEffect(PotionEffectType.INVISIBILITY);
 
 			Utils.changeName(sadan);
@@ -339,7 +363,7 @@ public class Sadan implements CustomMob {
 			l.setY(Utils.getNearestBlockYAt(l) - 12);
 			sadan.teleport(l);
 			Utils.playGlobalSound(Sound.ENTITY_HORSE_ARMOR, 2.0F, 0.5F);
-			for(int i = 10; i < 280; i += 10) {
+			for(int i = 10; i < 260; i += 10) {
 				Utils.scheduleTask(() -> {
 					l.setY(l.getY() + 0.5);
 					sadan.teleport(l);
@@ -364,7 +388,7 @@ public class Sadan implements CustomMob {
 				Utils.scheduleTask(() -> bigfoot(sadan, true), 150);
 				Utils.scheduleTask(() -> lasr(sadan, true), 200);
 				Utils.playGlobalSound(Sound.ENTITY_WITHER_SPAWN, 1.0F, 1.0F);
-			}, 340);
+			}, 320);
 		} else {
 			double currentHP = 0;
 			dead = 0;
@@ -376,7 +400,7 @@ public class Sadan implements CustomMob {
 					leashToSadan(zombie, sadan);
 				}
 			}
-			sadan.setHealth(Math.max(1, currentHP * 100 / 3200));
+			sadan.setHealth(Math.max(1, Math.min(currentHP, sadan.getAttribute(Attribute.MAX_HEALTH).getValue())));
 			Utils.changeName(sadan);
 			int finalDead = dead;
 			Utils.scheduleTask(() -> updateHealthGiants(sadan, giants, finalDead), 1);

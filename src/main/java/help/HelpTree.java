@@ -86,7 +86,9 @@ public final class HelpTree {
 											item("Tarantula Silk", TarantulaSilk::getItem),
 											item("Revenant Viscera", Viscera::getItem),
 											item("Remnant of the Giant's Sword", GiantSwordRemnant::getItem),
-											item("Necromancer's Brooch", NecromancerBrooch::getItem)))),
+											item("Necromancer's Brooch", NecromancerBrooch::getItem)),
+							category("Fragments", Material.QUARTZ, fragments()))),
+					category("Fragged Items", Material.NETHER_STAR, fragged()),
 					category("Boss Summoning", Material.ZOMBIE_SPAWN_EGG,
 							item("Atoned Flesh", AtonedFlesh::getItem),
 							item("Spider Relic", SpiderRelic::getItem),
@@ -94,7 +96,6 @@ public final class HelpTree {
 							item("Corrupted Pearl", CorruptPearl::getItem),
 							item("Antimatter", Antimatter::getItem),
 							item("Giant Zombie Flesh", GiantZombieFlesh::getItem),
-							item("Remnant of the Superior Dragon", SuperiorRemnant::getItem),
 							item("Highly Infuriated Wither Skeleton Spawn Egg", HighlyInfuriatedWitherSkeletonSpawnEgg::getItem))),
 			category("Mobs", Material.ZOMBIE_HEAD,
 					category("Normal Mode", Material.IRON_SWORD,
@@ -108,15 +109,11 @@ public final class HelpTree {
 									leaf("Holy Dragon", Material.ENDER_DRAGON_SPAWN_EGG).lockedBy("minecraft:end/kill_dragon"),
 									leaf("Superior Dragon", Material.ENDER_DRAGON_SPAWN_EGG).lockedBy("minecraft:end/kill_dragon")),
 							category("Withers", Material.WITHER_SKELETON_SKULL,
-									leaf("Maxor", Material.WITHER_SPAWN_EGG).lockedBy("minecraft:nether/summon_wither"),
-									leaf("Storm", Material.WITHER_SPAWN_EGG).lockedBy("minecraft:nether/summon_wither"),
-									leaf("Goldor", Material.WITHER_SPAWN_EGG).lockedBy("minecraft:nether/summon_wither"),
-									leaf("Necron", Material.WITHER_SPAWN_EGG).lockedBy("minecraft:nether/summon_wither")),
+									leaf("Wither Lords", Material.NETHER_STAR).lockedBy("minecraft:nether/summon_wither")),
 							category("Other Mobs", Material.ZOMBIE_HEAD,
 									leaf("Revenant Horror", Material.ZOMBIE_SPAWN_EGG).lockedBy("skyblock:defeat_revenant_horror"),
 									leaf("Tarantula Broodfather", Material.SPIDER_SPAWN_EGG).lockedBy("skyblock:defeat_tarantula_broodfather"),
 									leaf("Chickzilla", Material.CHICKEN_SPAWN_EGG).lockedBy("skyblock:defeat_chickzilla"),
-									leaf("Zealot", Material.ENDERMAN_SPAWN_EGG).lockedBy("skyblock:defeat_zealot"),
 									leaf("meloGnorI", Material.IRON_GOLEM_SPAWN_EGG).lockedBy("skyblock:defeat_melog_nori"),
 									leaf("Sadan", Material.ZOMBIE_HEAD).lockedBy("skyblock:defeat_sadan"),
 									leaf("Voidgloom Seraph", Material.ENDER_EYE).lockedBy("skyblock:defeat_voidgloom_seraph"),
@@ -125,12 +122,11 @@ public final class HelpTree {
 							category("Ender Dragons", Material.DRAGON_HEAD,
 									leaf("Primal Dragon", Material.ENDER_DRAGON_SPAWN_EGG).lockedBy("skyblock:defeat_primal_dragon")),
 							category("Withers", Material.WITHER_SKELETON_SKULL,
-									leaf("Wither Lords", Material.NETHER_STAR).lockedBy("skyblock:defeat_wither_lords")),
+									leaf("Wither Lords (Hard Mode)", Material.NETHER_STAR).lockedBy("skyblock:defeat_wither_lords")),
 							category("Other Mobs", Material.ZOMBIE_HEAD,
 									leaf("Atoned Horror", Material.ZOMBIE_SPAWN_EGG).lockedBy("skyblock:defeat_atoned_horror"),
 									leaf("Primordial Broodfather", Material.SPIDER_SPAWN_EGG).lockedBy("skyblock:defeat_primordial_broodfather"),
 									leaf("Enraged Chickzilla", Material.CHICKEN_SPAWN_EGG).lockedBy("skyblock:defeat_hard_chickzilla"),
-									leaf("Zealot Bruiser", Material.ENDERMAN_SPAWN_EGG).lockedBy("skyblock:defeat_zealot_brusier"),
 									leaf("Obfuscated meloGnorI", Material.IRON_GOLEM_SPAWN_EGG).lockedBy("skyblock:defeat_hard_melog_nori"),
 									leaf("Sadan (Hard Mode)", Material.ZOMBIE_HEAD).lockedBy("skyblock:defeat_hard_sadan"),
 									leaf("Voidcrazed Seraph", Material.ENDER_EYE).lockedBy("skyblock:defeat_voidcrazed_seraph")))),
@@ -163,6 +159,46 @@ public final class HelpTree {
 	private static ItemStack fresh(ItemStack item, Player viewer) {
 		ItemStack rebuilt = ItemReloader.refreshItem(item, viewer);
 		return rebuilt == null ? item : rebuilt;
+	}
+
+	private static List<HelpPage> fragments() {
+		List<HelpPage> out = new ArrayList<>();
+		for (items.ingredients.Fragment fragment : items.ingredients.Fragment.values()) {
+			out.add(item(fragment.displayName(), fragment::getItem));
+		}
+		return out;
+	}
+
+	private static List<HelpPage> fragged() {
+		List<HelpPage> out = new ArrayList<>();
+		fragged(out, "Hyperion", Scylla::getItem);
+		fragged(out, "Dark Claymore", Claymore::getItem);
+		fragged(out, "Terminator", Terminator::getItem);
+		fragged(out, "Sword of Bad Health", SwordOfBadHealth::getItem);
+		fragged(out, "Ragnarock Axe", RagnarockAxe::getItem);
+		fragged(out, "Warden Helmet", WardenHelmet::getItem);
+		fragged(out, "Crown of the Wither King", WitherKingCrown::getItem);
+		fragged(out, "Necron's Elytra", NecronElytra::getItem);
+		fragged(out, "Primal Dragon Chestplate", PrimalDragonChestplate::getItem);
+		fragged(out, "Goldor's Leggings", GoldorLeggings::getItem);
+		fragged(out, "Necromancer Lord Leggings", NecromancerLordLeggings::getItem);
+		fragged(out, "Maxor's Boots", MaxorBoots::getItem);
+		fragged(out, "Divan's Pickaxe", DivanPickaxe::getItem);
+		fragged(out, "Aspect of the Void", AOTV::getItem);
+		fragged(out, "Ice Spray Wand", IceSpray::getItem);
+		fragged(out, "Wand of Atonement", WandOfAtonement::getItem);
+		fragged(out, "Holy Ice", HolyIce::getItem);
+		fragged(out, "Bonzo's Staff", BonzoStaff::getItem);
+		fragged(out, "Tactical Insertion", TacticalInsertion::getItem);
+		fragged(out, "Gyrokinetic Wand", GyrokineticWand::getItem);
+		return out;
+	}
+
+	private static void fragged(List<HelpPage> out, String name, Supplier<ItemStack> item) {
+		out.add(leaf("Fragged " + name, p -> {
+			ItemStack fragged = ItemReloader.toFragged(item.get(), p);
+			return fragged == null ? item.get() : fragged;
+		}));
 	}
 
 	private static List<HelpPage> enchanting() {

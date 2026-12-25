@@ -417,7 +417,7 @@ public class BetterAnvil implements Listener {
 	}
 
 	private boolean canApplyToItem(ItemStack item, Enchantment enchantment) {
-		if(enchantment == Enchantment.PROTECTION && Utils.firstLorePlain(item).equals("skyblock/combat/necron_elytra")) {
+		if(enchantment == Enchantment.PROTECTION && items.Fragged.matches(item, items.armor.NecronElytra.ID)) {
 			return true;
 		}
 		return enchantment.canEnchantItem(item);

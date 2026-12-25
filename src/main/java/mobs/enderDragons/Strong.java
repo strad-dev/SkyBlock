@@ -1,14 +1,20 @@
 package mobs.enderDragons;
 
+import listeners.CustomDamage;
 import listeners.DamageType;
 import misc.DamageData;
+import misc.Random;
 import misc.Utils;
 import org.bukkit.Bukkit;
+import org.bukkit.attribute.Attribute;
 import org.bukkit.entity.*;
 
-import listeners.CustomDamage;
+import static listeners.CustomMobs.spawnLightning;
 
 public class Strong implements CustomDragon {
+	public static final double BONUS_DAMAGE = 4;
+	public static final double FIRST_TIME_BONUS_DAMAGE = 3;
+
 	@Override
 	public void whenShootingFireball(DragonFireball fireball) {
 
@@ -17,14 +23,13 @@ public class Strong implements CustomDragon {
 	@Override
 	public String onSpawn(Player p, Mob e) {
 		e.setCanPickupItems(false);
-		EnderDragon dragon;
-		if(e instanceof EnderDragon) {
-			dragon = (EnderDragon) e;
-		} else {
+		if(!(e instanceof EnderDragon dragon)) {
 			throw new IllegalStateException("Uh oh!  Wrong mob type!");
 		}
+		boolean first = CustomDragon.firstTime(dragon);
 
 		String name = "<gold><bold>﴾ <red><bold>Strong Dragon<gold><bold> ﴿";
+
 		dragon.addScoreboardTag("StrongDragon");
 		Bukkit.broadcast(Utils.msg("<red><bold>The STRONG DRAGON has arrived to pulverize you!"));
 		Bukkit.getLogger().info("The Strong Dragon has been summoned!");
@@ -38,7 +43,8 @@ public class Strong implements CustomDragon {
 
 	@Override
 	public boolean whenDamaging(LivingEntity damagee, Entity damager, double originalDamage, DamageType type, DamageData data) {
-		data.onLanded = () -> CustomDamage.dealBonus(damagee, damager, 4);
+		double bonus = CustomDragon.firstTime(damager) ? FIRST_TIME_BONUS_DAMAGE : BONUS_DAMAGE;
+		data.onLanded = () -> CustomDamage.dealBonus(damagee, damager, bonus);
 		return true;
 	}
 }

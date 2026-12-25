@@ -1,5 +1,6 @@
 package items.weapons;
 
+import items.Fragged;
 import items.AbilityItem;
 import misc.SkyblockId;
 import misc.Utils;
@@ -41,22 +42,27 @@ public class Terminator implements AbilityItem {
 
 	/** Before Power. */
 	private static final double ARROW_BASE = 2.5;
+	private static final double FRAGGED_ARROW_BASE = 2.75;
 	/** Before Power. */
 	private static final double SALVATION_BASE = 4;
+	private static final double FRAGGED_SALVATION_BASE = 4.5;
+	public static final String ID = "skyblock/combat/terminator";
 
 	/**
 	 * Before Strength. Lore and {@link #onRightClick} both read this; written twice, Salvation drifted (lore 4,
 	 * beam 4.5) and the beam came down to the lore. Level 7 rounds to +2, not 1.75, like melee enchants.
 	 */
-	public static double arrowDamage(int power) {
-		if(power <= 0) return ARROW_BASE;
-		return ARROW_BASE + (power == 7 ? 2.0 : power * 0.25);
+	public static double arrowDamage(int power, boolean fragged) {
+		double base = fragged ? FRAGGED_ARROW_BASE : ARROW_BASE;
+		if(power <= 0) return base;
+		return base + (power == 7 ? 2.0 : power * 0.25);
 	}
 
 	/** Before Strength. See {@link #arrowDamage}. */
-	public static double salvationDamage(int power) {
-		if(power <= 0) return SALVATION_BASE;
-		return SALVATION_BASE + (power == 7 ? 4.0 : power * 0.5);
+	public static double salvationDamage(int power, boolean fragged) {
+		double base = fragged ? FRAGGED_SALVATION_BASE : SALVATION_BASE;
+		if(power <= 0) return base;
+		return base + (power == 7 ? 4.0 : power * 0.5);
 	}
 
 	public static ItemStack getItem() {
@@ -65,19 +71,23 @@ public class Terminator implements AbilityItem {
 
 	/** Enchants go on here, not by the caller after; that was the lore desync. */
 	public static ItemStack getItem(Map<Enchantment, Integer> enchants) {
+		return getItem(enchants, false);
+	}
+
+	public static ItemStack getItem(Map<Enchantment, Integer> enchants, boolean fragged) {
 		int powerLevel = enchants == null ? 0 : enchants.getOrDefault(Enchantment.POWER, 0);
 		ItemStack term = new ItemStack(Material.BOW);
 
 		ItemMeta data = term.getItemMeta();
 		data.setUnbreakable(true);
-		data.displayName(Utils.mm("<light_purple>Terminator"));
+		data.displayName(Utils.mm(Fragged.name("<light_purple>Terminator", fragged)));
 		data.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_UNBREAKABLE);
 
-		String loreDamage = Utils.damageNumber(arrowDamage(powerLevel));
-		String salvationDamage = Utils.damageNumber(salvationDamage(powerLevel));
+		String loreDamage = Utils.damageNumber(arrowDamage(powerLevel, fragged));
+		String salvationDamage = Utils.damageNumber(salvationDamage(powerLevel, fragged));
 
 		List<Component> lore = new ArrayList<>();
-		lore.add(Utils.mm("skyblock/combat/terminator"));
+		lore.add(Utils.mm(Fragged.id(ID, fragged)));
 		lore.add(Utils.mm(""));
 		lore.add(Utils.mm("<gray>Damage: <red>+" + loreDamage));
 		// +1: spamming can fire at 3 ticks, but holding right click lands at 4, which is what most get.
@@ -173,7 +183,8 @@ public class Terminator implements AbilityItem {
 		Arrow middle = (Arrow) nmsMiddle.getBukkitEntity();
 		Arrow right = (Arrow) nmsRight.getBukkitEntity();
 
-		double damage = arrowDamage(p.getInventory().getItemInMainHand().getEnchantmentLevel(Enchantment.POWER));
+		ItemStack held = p.getInventory().getItemInMainHand();
+		double damage = arrowDamage(held.getEnchantmentLevel(Enchantment.POWER), Fragged.is(held));
 
 		double strengthBonus;
 		try {
@@ -200,7 +211,8 @@ public class Terminator implements AbilityItem {
 	@Override
 	public boolean onLeftClick(Player p) {
 		// Main hand. getItem(getHeldItemSlot()) could return null, and its try/catch fired an unenchanted beam.
-		double damage = salvationDamage(p.getInventory().getItemInMainHand().getEnchantmentLevel(Enchantment.POWER));
+		ItemStack held = p.getInventory().getItemInMainHand();
+		double damage = salvationDamage(held.getEnchantmentLevel(Enchantment.POWER), Fragged.is(held));
 
 		double strengthBonus;
 		try {

@@ -16,6 +16,12 @@ import org.bukkit.util.Vector;
 import java.time.Duration;
 
 public class ObfuscatedmeloGnorI implements CustomMob {
+	public static final int THROW_RADIUS = 32;
+	public static final double THROW_DAMAGE = 60;
+	public static final double THROW_UP = 0.8;
+	public static final double THROW_OUT = 0.2;
+	public static final long THROW_TICKS = 100;
+
 	@Override
 	public String onSpawn(Player p, Mob e) {
 		e.setCanPickupItems(false);
@@ -29,27 +35,17 @@ public class ObfuscatedmeloGnorI implements CustomMob {
 		String newName = "<gold><bold>﴾ <red><bold><obfuscated>meloG-norI</obfuscated><gold><bold> ﴿";
 		e.getAttribute(Attribute.MAX_HEALTH).setBaseValue(250.0);
 		Utils.setupBoss(e, p, "ObfuscatedmeloGnorI", "HardMode");
-		ironGolem.getAttribute(Attribute.ATTACK_DAMAGE).setBaseValue(50.0);
+		ironGolem.getAttribute(Attribute.ATTACK_DAMAGE).setBaseValue(60.0);
+		ironGolem.getAttribute(Attribute.MOVEMENT_SPEED).setBaseValue(0.5);
 		e.setHealth(250.0);
 		p.sendMessage(Utils.msg("<red><bold>The Antimatter has done strange things to this Iron Golem..."));
 		Bukkit.getLogger().info(p.getName() + " has summoned the meloG norI!");
 		p.playSound(p.getLocation(), Sound.ENTITY_WITHER_SPAWN, 1.0F, 1.0F);
 
-		Utils.scheduleTask(() -> launch(ironGolem), 100);
+		Utils.scheduleTask(() -> mobs.generic.meloGnorI.launch(ironGolem, THROW_RADIUS, THROW_DAMAGE, THROW_UP, THROW_OUT, THROW_TICKS), THROW_TICKS);
 		Utils.changeName(ironGolem, newName);
 
 		return newName;
-	}
-
-	private static void launch(IronGolem ironGolem) {
-		if(!ironGolem.isDead()) {
-			Utils.applyToAllNearbyPlayers(ironGolem, 32, p -> {
-				CustomDamage.customMobs(p, ironGolem, 50, DamageType.PLAYER_MAGIC);
-				p.setVelocity(new Vector(0, 1, 0));
-			});
-			ironGolem.getWorld().playSound(ironGolem.getLocation(), Sound.BLOCK_ANVIL_PLACE, 2.0F, 0.5F);
-			Utils.scheduleTask(() -> launch(ironGolem), 100);
-		}
 	}
 
 	@Override
