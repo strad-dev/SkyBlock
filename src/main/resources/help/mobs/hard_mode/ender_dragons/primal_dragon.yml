@@ -57,7 +57,7 @@ entries:
     title: "Smack"
     locked: true
     text:
-      - "Below 800 HP it slaps every gliding player within 128 blocks downward, every 10 seconds, or every 8 seconds below 400."
+      - "Below 800 HP it slaps every gliding player within 128 blocks out of the sky, every 10 seconds, or every 8 seconds below 400: it closes their elytra, cancels their firework rocket and throws them downward."
   - slot: 21
     item: minecraft:ender_pearl
     title: "Zealots"

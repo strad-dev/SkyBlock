@@ -421,6 +421,10 @@ public class PrimalDragon implements CustomDragon {
 			for(Player p : dragon.getWorld().getPlayers()) {
 				if(!p.isGliding() || p.getLocation().distanceSquared(dragon.getLocation()) >= SEARCH_RADIUS_SQUARED) continue;
 				Vector v = p.getVelocity();
+				for(Firework rocket : p.getWorld().getEntitiesByClass(Firework.class)) {
+					if(p.equals(rocket.getAttachedTo())) rocket.remove();
+				}
+				p.setGliding(false);
 				p.setVelocity(new Vector(v.getX(), SMACK_VELOCITY, v.getZ()));
 				p.playSound(p, Sound.ENTITY_PLAYER_ATTACK_KNOCKBACK, 2.0F, 0.5F);
 				p.playSound(p, Sound.ENTITY_ENDER_DRAGON_FLAP, 2.0F, 0.8F);

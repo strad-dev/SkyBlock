@@ -224,9 +224,13 @@ public class Plugin extends JavaPlugin implements Listener {
 	}
 
 	private static int keptAdvancements;
+	private static int rewrittenAdvancements;
+	private static final java.util.List<String> RETIRED_ADVANCEMENTS = java.util.List.of("defeat_zealot", "defeat_zealot_brusier");
 
 	private static void setupAdvancements() {
 		keptAdvancements = 0;
+		rewrittenAdvancements = 0;
+		retireAdvancements();
 
 		// Root advancement
 		loadAdvancement("root", null, "minecraft:nether_star", "SkyBlock", "Can you beat all the bosses?", "task", false, false, 0, 3, "minecraft:block/light_blue_concrete");
@@ -257,9 +261,8 @@ public class Plugin extends JavaPlugin implements Listener {
 		loadAdvancement("defeat_voidcrazed_seraph", "skyblock:defeat_voidgloom_seraph", "minecraft:beacon", "The Line Between Genius and Insanity", "??????????!!!!!!!!!!", "challenge", true, true, 2, 1, null);
 		loadAdvancement("defeat_primal_dragon", "skyblock:defeat_voidgloom_seraph", "minecraft:dragon_egg", "The Beginning.", "The start of something new.", "challenge", true, true, 2, 0, null);
 
-		if(keptAdvancements > 0) {
-			instance.getLogger().info("Reused " + keptAdvancements + " advancement(s) already in the server's registry. "
-				+ "To pick up edits to them, delete world/datapacks/bukkit/data/skyblock and restart.");
+		if(rewrittenAdvancements > 0) {
+			instance.getLogger().info("Rewrote " + rewrittenAdvancements + " advancement file(s) in world/datapacks/bukkit; restart to apply them.");
 		}
 	}
 
@@ -269,13 +272,8 @@ public class Plugin extends JavaPlugin implements Listener {
 
 		// loadAdvancement saves json into world/datapacks/bukkit, which newer Paper loads at boot, so ours can be
 		// registered before onEnable. removeAdvancement only deletes the file, never the registry entry, so the old
-		// remove-then-reload threw "already exists" and took the plugin down. Keep what's registered; keys and the
-		// "requirement" criterion never change. Delete the datapack folder and restart to pick up edits here.
-		if(Bukkit.getAdvancement(key) != null) {
-			keptAdvancements++;
-			return;
-		}
-
+		// remove-then-reload threw "already exists" and took the plugin down. Keep what's registered and rewrite its
+		// file instead (`rewriteAdvancement`), so an edit here applies on the next restart.
 		StringBuilder json = new StringBuilder();
 		json.append("{");
 
@@ -301,16 +299,77 @@ public class Plugin extends JavaPlugin implements Listener {
 		json.append("\"criteria\":{\"requirement\":{\"trigger\":\"minecraft:impossible\"}}");
 		json.append("}");
 
+		if(Bukkit.getAdvancement(key) != null) {
+			keptAdvancements++;
+			if(rewriteAdvancement(name, json.toString())) rewrittenAdvancements++;
+			return;
+		}
+
 		try {
 			Bukkit.getUnsafe().loadAdvancement(key, json.toString());
 		} catch(IllegalArgumentException exception) {
 			// Registered already, just not through anything getAdvancement can see. Never fatal.
 			keptAdvancements++;
+			if(rewriteAdvancement(name, json.toString())) rewrittenAdvancements++;
 		}
+	}
+
+	private static java.io.File advancementFile(String name) {
+		return new java.io.File(Bukkit.getWorlds().getFirst().getWorldFolder(),
+				"datapacks/bukkit/data/" + instance.getName().toLowerCase(java.util.Locale.ROOT) + "/advancement/" + name + ".json");
+	}
+
+	private static boolean rewriteAdvancement(String name, String json) {
+		java.io.File file = advancementFile(name);
+		try {
+			com.google.gson.JsonElement wanted = com.google.gson.JsonParser.parseString(json);
+			if(file.isFile() && com.google.gson.JsonParser.parseString(java.nio.file.Files.readString(file.toPath())).equals(wanted)) return false;
+			file.getParentFile().mkdirs();
+			java.nio.file.Files.writeString(file.toPath(), new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(wanted));
+			return true;
+		} catch(java.io.IOException | RuntimeException exception) {
+			instance.getLogger().warning("Could not rewrite advancement " + name + ": " + exception);
+			return false;
+		}
+	}
+
+	private static void revokeRetired(Player p) {
+		for(String name : RETIRED_ADVANCEMENTS) {
+			Advancement adv = Bukkit.getAdvancement(new NamespacedKey(instance, name));
+			if(adv == null) continue;
+			org.bukkit.advancement.AdvancementProgress progress = p.getAdvancementProgress(adv);
+			for(String criterion : progress.getAwardedCriteria()) progress.revokeCriteria(criterion);
+		}
+	}
+
+	private static void retireAdvancements() {
+		for(Player p : Bukkit.getOnlinePlayers()) revokeRetired(p);
+		for(String name : RETIRED_ADVANCEMENTS) {
+			java.io.File file = advancementFile(name);
+			if(file.isFile() && file.delete()) instance.getLogger().info("Removed retired advancement skyblock:" + name + ".");
+		}
+		java.io.File[] progressFiles = new java.io.File(Bukkit.getWorlds().getFirst().getWorldFolder(), "players/advancements").listFiles((dir, file) -> file.endsWith(".json"));
+		if(progressFiles == null) return;
+		int scrubbed = 0;
+		for(java.io.File file : progressFiles) {
+			try {
+				java.util.UUID id = java.util.UUID.fromString(file.getName().substring(0, file.getName().length() - 5));
+				if(Bukkit.getPlayer(id) != null) continue;
+				com.google.gson.JsonObject progress = com.google.gson.JsonParser.parseString(java.nio.file.Files.readString(file.toPath())).getAsJsonObject();
+				boolean changed = false;
+				for(String name : RETIRED_ADVANCEMENTS) changed |= progress.remove(instance.getName().toLowerCase(java.util.Locale.ROOT) + ":" + name) != null;
+				if(!changed) continue;
+				java.nio.file.Files.writeString(file.toPath(), new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(progress));
+				scrubbed++;
+			} catch(java.io.IOException | RuntimeException ignored) {
+			}
+		}
+		if(scrubbed > 0) instance.getLogger().info("Removed retired advancement progress from " + scrubbed + " offline player file(s).");
 	}
 
 	@EventHandler
 	public void onPlayerJoin(PlayerJoinEvent event) {
+		revokeRetired(event.getPlayer());
 		// Grant root advancement on join so the tab is visible
 		Advancement root = Bukkit.getAdvancement(new NamespacedKey(instance, "root"));
 		if(root != null) {
